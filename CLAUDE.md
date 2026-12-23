@@ -51,10 +51,10 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
 0. ✅ **Risiko zuerst:** Testseite mit QR-Codes, deren Link 500, 900, 1.500 und 3.000 Zeichen lang ist. Mit dem Handy scannen. Kommt der Link vollständig an? Erst danach weiterbauen.
    **Ergebnis 23.12.2026:** Alle vier Längen kamen mit einem Android-Handy (Chrome 159) vollständig an, 3.000 Zeichen zweimal; dazwischen wurde einmal „nicht erkannt“ gemeldet. Gescannt vom Bildschirm, nicht von Papier. iPhone und andere Kamera-Apps sind ungetestet. Wiederholen: `node testserver.mjs`, dann `schritt0/codes.html`.
 1. ✅ **Packer und Entpacker in JavaScript**, nur ganze Zahlen, ohne Pakete. Fertig, wenn 1.000 zufällige und 20 echte Texte exakt wieder herauskommen, auch leere Texte, Emojis und Umlaute, und die Größen höchstens 5 % über der Tabelle liegen.
-   **Erledigt 23.12.2026:** `kapsel.js`, geprüft mit `node --test`. Aufbau der Bytes: 4 Bit Stellenzahl, Länge + 1 ohne führende 1, Text, 16 Bit Prüfsumme (CRC-16). Höchstens 65.534 Bytes Text. Die Basis 43 fehlt noch, sie gehört zu Schritt 3.
+   **Erledigt 23.12.2026:** `kapsel.js`, geprüft mit `node --test`. Aufbau der Bytes: 4 Bit Stellenzahl, Länge + 1 ohne führende 1, Text, 16 Bit Prüfsumme (CRC-16). Höchstens 65.534 Bytes Text.
    Ausprobiert und verworfen: doppelt so große Tabellen (rund 1 % kleiner, aber 49 statt 25 MB Speicher), halb so große (gut 1 % größer).
-2. **Gleiches Ergebnis überall:** Node, Chrome, Firefox und Safari (oder iPhone) müssen dieselben Bytes liefern. Feste Prüfwerte einchecken.
-   **Erledigt 23.12.2026:** Node 24, Chrome 159, Firefox 162, WebKit 27.2, ein Android-Handy und ein iPhone liefern für 23 Texte dieselben Bytes und denselben Lernstand (die Handys noch mit der ersten Fassung). Prüfen: \`node testserver.mjs\`, dann \`schritt2/start.html\`.
+2. ✅ **Gleiches Ergebnis überall:** Node, Chrome, Firefox und Safari (oder iPhone) müssen dieselben Bytes liefern. Feste Prüfwerte einchecken.
+   **Erledigt 23.12.2026:** Node 24, Chrome 159, Firefox 162, WebKit 27.2, ein Android-Handy und ein iPhone liefern für 23 Texte dieselben Bytes und denselben Lernstand (die Handys noch mit der ersten Fassung). Prüfen: `node testserver.mjs`, dann `schritt2/start.html`.
    Das iPhone brauchte 10,5 s zum Lernen, das Android-Handy 1,4 s. WebKit ohne JIT kommt am PC auf 10,9 s, vermutlich war am iPhone der Blockierungsmodus an. Die zweite Fassung braucht ohne JIT 2,1 s, mit JIT 0,2 bis 0,3 s.
    `schritt2/pruefwerte.json` ab dem ersten gedruckten Code nie mehr ändern: Weichen die Bytes ab, sind gedruckte Codes unlesbar. Dann braucht es eine neue Formatversion.
 3. ✅ **Seite:** Text eingeben, QR-Code sehen und als SVG speichern. Beim Öffnen einer Kapsel den Text groß anzeigen, vorlesen lassen und kopieren.
@@ -73,7 +73,8 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 
 ## Lizenzen
 - `vorwissen.txt`: zufällige Auswahl aus `sentence-collector.txt` (Deutsch) von Mozilla Common Voice, laut Projekt CC0. https://github.com/common-voice/common-voice
-- `messen.c` und die Texte in `test/`: für dieses Projekt geschrieben, frei verwendbar.
+- `messen.c`, `test/heizung.txt` und `test/stromausfall.txt`: für dieses Projekt geschrieben, wie der übrige Code noch ohne Lizenz.
+- `test/fremd/`: gemeinfrei, siehe `test/fremd/QUELLEN.md`.
 - Der Name `textkapsel` war am 23.12.2026 in der GitHub-Suche frei.
 
 ## Veröffentlichung
