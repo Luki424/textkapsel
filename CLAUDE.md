@@ -60,10 +60,18 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
 3. ✅ **Seite:** Text eingeben, QR-Code sehen und als SVG speichern. Beim Öffnen einer Kapsel den Text groß anzeigen, vorlesen lassen und kopieren.
    **Erledigt 23.12.2026:** `index.html`, `stil.css`, `seite.js` (Bedienung), `arbeiter.js` (rechnet im Hintergrund), `code.js` (Text zu Link und QR-Code und zurück), `basis43.js`, `qr.js`. Der ganze Weg ist in Chrome und WebKit geprüft. **Offen:** Bedienung in Firefox, echte Handys, Papierausdruck. Die Druckbreite (0,5 mm je Kästchen) ist eine ungetestete Faustregel.
    Die Seite baut den Link aus ihrer eigenen Adresse. Codes aus dem Testserver zeigen also ins Heimnetz und sind nur zum Ausprobieren.
-4. **Offline:** Service Worker, damit die Leseseite nach dem ersten Besuch ohne Netz läuft.
+4. ✅ **Offline:** Service Worker, damit die Leseseite nach dem ersten Besuch ohne Netz läuft.
+   **Erledigt 23.12.2026:** `dienst.js` legt alle Dateien samt Prüfsummen auf dem Gerät ab. **Nach jeder Änderung an der Seite `node dienst-anlegen.mjs` ausführen**, sonst schlägt ein Test fehl und die Geräte behalten die alte Fassung. Geprüft in Chrome und WebKit mit ausgeschaltetem Server. **Offen:** echte Handys im Flugmodus.
+   Grenzen: Der erste Besuch braucht Netz. Safari löscht gespeicherte Seiten laut Berichten nach 7 Tagen Nutzung ohne Besuch der Seite. Ob es im Blockierungsmodus geht, ist unklar.
+   Der Speicher gilt für alle Seiten unter `luki424.github.io`: nur Fächer anfassen, die mit `textkapsel-` beginnen.
 5. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
+
+## Vorlesen
+- `stimme.js` wählt die beste deutsche Stimme auf dem Gerät und lässt Apples acht blecherne Stimmen (Eddy, Flo, Großmutter …) weg. Bei mehreren gibt es eine Auswahl.
+- Stimmen aus dem Internet werden nie benutzt, weil sie den Text an den Anbieter schicken.
+- Chrome auf Android meldet nur „Deutsch“, keine einzelnen Stimmen. Dort lässt sich die Stimme nur in den Android-Einstellungen ändern.
 
 ## Vorarbeiten
 - Itty Bitty (2018): Webseite komplett im Link, gepackt mit LZMA. https://github.com/arfct/itty-bitty

@@ -49,12 +49,14 @@
     <button id="vorlesen" type="button" class="wichtig">Vorlesen</button>
     <button id="kopieren" type="button">Kopieren</button>
   </div>
+  <p id="stimmwahl" hidden><label for="stimme">Stimme</label> <select id="stimme"></select></p>
   <footer id="fuss">
     <p>Dieser Text stammt aus dem QR-Code, nicht vom Betreiber der Seite.</p>
     <p><a href="./">Eigene Kapsel schreiben</a></p>
   </footer>
 </main>
 
+<p id="ohnenetz" role="status" hidden>Diese Seite funktioniert auf diesem Gerät jetzt auch ohne Netz.</p>
 <div id="laden" role="progressbar" aria-label="Wird vorbereitet" aria-valuemin="0" aria-valuemax="100" hidden><div class="wegweiser">Wird vorbereitet</div></div>
 <noscript><p class="fehler">Zum Lesen und Schreiben von Kapseln muss JavaScript eingeschaltet sein.</p></noscript>
 <script type="module" src="seite.js"></script>

@@ -69,7 +69,12 @@ textarea::placeholder { color: var(--leise); opacity: 1; }
 #text:focus { outline: none; }
 #lesewerkzeug { position: sticky; bottom: 0; margin: 1.5rem 0 0; padding: .9rem 0 calc(.9rem + env(safe-area-inset-bottom)); background: var(--grund); }
 #lesewerkzeug button { flex: 1; min-height: 3.5rem; font-size: 1.25rem; }
-#fuss { display: grid; gap: .5rem; padding: 1rem 0 2rem; color: var(--leise); }
+#stimmwahl { display: flex; align-items: center; gap: .75rem; padding: 1rem 0 .5rem; }
+select { min-height: 3rem; padding: .4rem .8rem; color: inherit; background: var(--flaeche); border: 2px solid var(--rand); border-radius: 3px; font: inherit; }
+#fuss { display: grid; gap: .5rem; padding: 1rem 0; color: var(--leise); }
+
+#ohnenetz { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem; color: var(--leise); }
+body[data-ansicht=lesen] #ohnenetz { max-width: 44rem; padding-inline: clamp(1.1rem, 5vw, 2rem); }
 
 #laden { position: fixed; left: 0; right: 0; bottom: 0; }
 #laden .wegweiser { width: calc(13.5rem + (100% - 13.5rem) * var(--anteil, 0)); white-space: nowrap; }

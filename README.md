@@ -8,7 +8,7 @@ Gedacht für Anleitungen am Gerät, Tafeln am Wanderweg, Aushänge und Notizen. 
 
 ## Stand
 
-Versuch, noch nicht für dauerhafte Aushänge. Das Format kann sich noch ändern, dann werden alte Codes unlesbar. Die Leseseite muss im Moment noch aus dem Netz geladen werden. Dass sie nach dem ersten Besuch auch ohne Netz läuft, ist geplant.
+Versuch, noch nicht für dauerhafte Aushänge. Das Format kann sich noch ändern, dann werden alte Codes unlesbar. Nach dem ersten Besuch läuft die Seite auf demselben Gerät auch ohne Netz. Der allererste Besuch braucht Netz, und Browser können gespeicherte Seiten wieder löschen, Safari zum Beispiel nach längerer Zeit ohne Besuch.
 
 ## Wie es funktioniert
 
@@ -29,6 +29,7 @@ Es braucht nur Node, keine Pakete.
 ```
 node --test            # alle Tests
 node testserver.mjs    # Seite im Heimnetz ausprobieren
+node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf den Geräten die alte Fassung
 ```
 
 ## Vorarbeiten

@@ -1,3 +1,5 @@
+import { deutsche, nurOnline, kurzname, abschnitte } from './stimme.js';
+
 const $ = (id) => document.getElementById(id);
 const zahl = (n) => n.toLocaleString('de-DE');
 
@@ -21,7 +23,11 @@ function beauftrage(auftrag, wennFertig) {
 }
 
 arbeiter.addEventListener('message', ({ data }) => {
-  if (data.anteil !== undefined) return zeigeFortschritt(data.anteil);
+  if (data.anteil !== undefined) {
+    zeigeFortschritt(data.anteil);
+    if (data.anteil === 1) macheOffline();
+    return;
+  }
   if (data.nr === nr) antworte(data);
 });
 arbeiter.addEventListener('error', () => {
@@ -89,6 +95,7 @@ function liesKapsel() {
   $('text').textContent = '';
   $('lesefehler').textContent = '';
   $('lesewerkzeug').hidden = true;
+  $('stimmwahl').hidden = true;
   $('fuss').hidden = true;
   beauftrage({ raute: location.hash }, ({ ergebnis, fehler }) => {
     $('fuss').hidden = false;
@@ -99,33 +106,77 @@ function liesKapsel() {
     $('text').textContent = ergebnis; // immer als Text, nie als HTML
     document.title = ergebnis.trim().split('\n')[0].slice(0, 60) || 'Textkapsel';
     $('lesewerkzeug').hidden = false;
-    $('vorlesen').hidden = !('speechSynthesis' in window);
+    zeigeStimmen();
     $('text').focus({ preventScroll: true });
     scrollTo(0, 0);
   });
 }
 
+const sprecher = window.speechSynthesis;
+let stimmen = [];
+
+let wunsch;
+try { wunsch = localStorage.getItem('textkapsel-stimme'); } catch { /* der Speicher kann gesperrt sein */ }
+
+function zeigeStimmen() {
+  const alle = sprecher?.getVoices() ?? [];
+  stimmen = deutsche(alle);
+  $('vorlesen').hidden = !sprecher || nurOnline(alle);
+  $('stimmwahl').hidden = stimmen.length < 2 || $('lesewerkzeug').hidden;
+  $('stimme').replaceChildren(...stimmen.map((s) => new Option(kurzname(s), s.voiceURI)));
+  if (stimmen.some((s) => s.voiceURI === wunsch)) $('stimme').value = wunsch;
+}
+
 function schweige() {
-  window.speechSynthesis?.cancel();
+  sprecher?.cancel();
   $('vorlesen').textContent = 'Vorlesen';
 }
 
 function liesVor() {
-  if ($('vorlesen').textContent === 'Stopp') return schweige();
-  // Satz für Satz, weil manche Browser lange Texte mittendrin abbrechen.
-  const saetze = $('text').textContent.match(/[^.!?\n]+[.!?]*(?=\s|$)|\S+/g) ?? [];
-  saetze.forEach((satz, i) => {
-    const ansage = new SpeechSynthesisUtterance(satz.trim());
+  // Ohne passende Stimme in der Liste entscheidet das Gerät.
+  const stimme = stimmen.find((s) => s.voiceURI === $('stimme').value);
+  const stuecke = abschnitte($('text').textContent);
+  stuecke.forEach((stueck, i) => {
+    const ansage = new SpeechSynthesisUtterance(stueck);
     ansage.lang = 'de-DE';
-    if (i === saetze.length - 1) ansage.onend = schweige;
-    speechSynthesis.speak(ansage);
+    if (stimme) ansage.voice = stimme;
+    if (i === stuecke.length - 1) ansage.onend = schweige;
+    sprecher.speak(ansage);
   });
-  if (saetze.length) $('vorlesen').textContent = 'Stopp';
+  if (stuecke.length) $('vorlesen').textContent = 'Stopp';
 }
 
-$('vorlesen').addEventListener('click', liesVor);
+const liestGerade = () => $('vorlesen').textContent === 'Stopp';
+
+$('vorlesen').addEventListener('click', () => (liestGerade() ? schweige() : liesVor()));
+$('stimme').addEventListener('change', () => {
+  wunsch = $('stimme').value;
+  try { localStorage.setItem('textkapsel-stimme', wunsch); } catch { /* gilt dann nur bis zum Schließen */ }
+  if (!liestGerade()) return;
+  schweige();
+  liesVor();
+});
+if (sprecher) sprecher.onvoiceschanged = zeigeStimmen; // manche Browser liefern die Liste erst später
 $('kopieren').addEventListener('click', () => kopiere($('text').textContent, $('kopieren')));
 addEventListener('pagehide', schweige);
+
+// --- Ohne Netz: dienst.js legt die Seite auf dem Gerät ab, sobald sie fertig geladen ist. ---
+
+async function macheOffline() {
+  const { serviceWorker: dienst } = navigator; // fehlt ohne https und in manchen Browsern
+  if (!dienst) return;
+  try {
+    const anmeldung = await dienst.register('dienst.js');
+    // Eine neue Fassung darf sofort übernehmen: Diese Seite hat schon alles geladen.
+    const uebernimm = () => anmeldung.waiting?.postMessage('übernimm');
+    const beobachte = () => anmeldung.installing?.addEventListener('statechange', uebernimm);
+    uebernimm();
+    beobachte();
+    anmeldung.addEventListener('updatefound', beobachte);
+    await dienst.ready;
+    $('ohnenetz').hidden = false;
+  } catch { /* dann läuft die Seite eben nur mit Netz */ }
+}
 
 // --- Gemeinsames ---
 
