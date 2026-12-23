@@ -1,0 +1,100 @@
+{
+ "lernstand": -1154186741,
+ "kapseln": [
+  {
+   "name": "test/heizung.txt",
+   "daten": "U6JrvDsDH0lIOpWUGiw36e8kD1yv/yd+BZ+nb5YwUJq2/H8fkiIfzeOmOCBhC/AZ1Sdzpq71j4hPNRZ/ZjU++xZjmzbyvMLTK51oYHu7eRmy09f/qHUvDrJ98cZIv8AaJjrRmJl8cMxkCHpInw0gu9QfPFJlH+JCp1oH2SUEO2T5kxQavO9JMqke4417SD1ylzdI9kj2tFfC6/jlZ+8hkCuxqbsC96WNLdY2IeHmdd5zpoHkDHnX1OtXUj1SmD9PC2Xj9TDGhgANNMLh51W2+Z1l1sYLWCgOIkiWxrTidiMfkwr9T8+eB9DfLl0MLi1hRirWv0ljfOQNS7ue53kR5K9v8Jv/eEdge5E2nwtH9G3RptWNLzU+Fr2Me9pIcBwYs/SnqQpz9wvIsGJadGYZAnLgosiL6jZQYZZW42J3gzsSqOEeN234T/hGFEKR8ppXMo+4h9F3wpUZwgZbZn8m6HvlZohd+6kOvjHh6VOfudiWVYtupwSQ6IWAiBCuzphH1e4GNWHoA4BqcrxpqO+Pm6QTmsaA/jnsBOKJgp78+HxQBeBpvA2jOBr+8Ae4iuR6eELj+JpR4Zz/vlIoawm1hd7YDbzx5rSKSlnWVc0L7EeKASEyL00J2GaMFTPsNb/+KZyb75z7FtPoVqaGXy3+d7SXrkArqLOcxSucGyKAnCXvwwuIyeU4wAA39q7XTpzt2g5cyT75Nq6GBC5mHWp6jEO21xuLCDv1Dg=="
+  },
+  {
+   "name": "test/stromausfall.txt",
+   "daten": "Ucy89yC2Tscm3AxUPisrSUpC8cIu+CWIVqxVccKcdMKor6cc/SRHVKY9fWIZPPsRrh//gywb1I4pZXy/9p0KQkP9ABm6NEO194lqh470yUuGMlqKqC6QFi+wYqwX+z1GmOBd3pG3Z0BeIEThO5zBW0/pIJ5zci2YukUG0eSzrsYHNVV7xZcEY8KtPdx8K6kMK5ffbZvATpTncdHg2VSKdQOMyLJvEgRLlHOgIhElQtb+h3qNFz3Psahotv2Uo6C78ZJ2StPVDZjzDVFHPD4qiM/D9c7NoeeiBPHn90ORZhdt+gersBBukJJlB+YggIbewsE8RqRHNkCwG3cZ/axmfvI2+8MxuwHLk67OsqZYtdHY/YjrvHy05pdX+bj3+IcXyewrRLcBrsoEcyl4M23KA6T8OUAQ9SFXYwpsjyynVUAddRJXFBxA5uxs8Y3Si91kQsmkBDN/8j3JwTamV+vrPBr67HiF1fOaL0bJ0W6b3qbZY78g2xncmVukWBvoHrdAaZ2Ja+jDgs9r473Mu00MTgFFq+mfAHdUO7l5ns7OxbCg3bhN084Mhb+O9X32VMgN7COsVciSNFJOvphv7zj9RNFvu8y6KxG36jU9HBfpOV0o1TYhsx4EeKrtDNQDjik/9DpzbY082D9p+pMxOBFl1mN9bgiQjpcJ0xxtLYDpiyUbjP3VVUVRujutKO7H"
+  },
+  {
+   "name": "test/fremd/arbzg-4.txt",
+   "daten": "dExn155tiwGB/TAg/oy35VOdSIB6cbfjBa2SHRFCgqkGWUwk7mmG9xPXye6zkCzLRr8SF9LiQIYeGoNMsTbuXKqeBhWrMkjATCv73SbVQpREHaNdn86FiYDB+AJZgURltgweB0TT6KZhgLS6jdIrdIxDP6ZG/wUGxe223PGPxg=="
+  },
+  {
+   "name": "test/fremd/bgb-433.txt",
+   "daten": "eQ//kebrHsbbVDrpNZM5ehHvLCp324iqSZQjtC32pkpe+Su3BVy2vP96RmmF3mxU5s1NopbOF7QIikntBHup3kzQ2QPWoAAKxi/YTsOpsGgzP2OJ6C3yriy20jBxjmTDhY/3MPT2TAQ="
+  },
+  {
+   "name": "test/fremd/bgb-535.txt",
+   "daten": "c7//kebrHsbbVDbf/RMxtMwwyEyKQD1K86yiYG5DFXhxye39C3XiHvucvFC8/GuLMwQujZnzp3clX+naAHZ7JeEm1tagUh2Cq47b+v+3Ab747+WCasWtOItmkstsJy1hRACEO3FCIW3+6nTH9UG86JgzgttHfdTLjQ=="
+  },
+  {
+   "name": "test/fremd/bgb-573.txt",
+   "daten": "W5//5Hm6x3K2MPI3HDaqhK7AgHG9fkBOk4nOlobFEO487sZXDW02Oi4ZEircAsvZUNOc94arKBxz7v7dLsfSOHHdsVnP7BHZHjJUhRzMenI3G13gXoEBxV4jF5LcwCnvXf/ecKFxQ68vXhjxC5uDXTyAbueGn8pHgTHge4gT3Kk/tUhcBImzOeS4wAjD6BRkpVZHBjpwu61LDePy/0VYLdcse4zYidoiRxwaMXLjy8UwT/g3QVRUSittMLLo2taQ8kraWv6Bv6RMIGFJ4zOx0yexf9Y3bkekhGuecibLkDswhR3b4cCunD/io0+XQhYA8d+v2iTHfjSy63PDYy2IdChLYNYKXWWee/BeA0uyu6TR78iRGeyStqDCKYAXVqdIQwK23F7M0X8Tv7sShGOXGLczA2GzKB44J7VLpyJufWA9/6TL1hakfg1CynRrf6JwLwjN6mMPGy9GWj1JBS150ADo0z0gPM2tkIc="
+  },
+  {
+   "name": "test/fremd/bremer.txt",
+   "daten": "Ul6vbwKwQLsH2Wh29OF+gutoFS5tmkvnTb0KrbUEImsVt9Yv2DXFnyGlJzAvtkshoWXM1SwhY7kiZqopBNB3/SrBJDYeDvoNAf3Ft8RdhQvZTZzDqEqAV8P4A+XtyScOEKCiQwAOc5XsGky3+Y/5tUYVwjLDWNmYN54zV++HWIFE2ndM0N88fBZ69IAC/EEEY3/Mmt3vvyFcOSiwxTTIwjyoxHDmv8avQ6mxzx96ZeNGUlCwxBV8CbIJ6zWdLiuWmR6kTje8BSmbdNP0lUrMsPjPeYG2bLQDbwgq3hkFJ5pGwHTLZPEkn0y/r2djowZQuhgeaQLU86K6WrlW5kQlAIyHXiju7In81YgznkYyz0RYP8RiKzbwp+na3zZ32cMoHU7H0htnKo38/GTs6ZzxlSAjqqK6VykyN/q4c44265LeteWiw6eLjR9bx8PgPm/nfZ/PTpzjt2TY2cE0WoAZngal93kVwvJmvKiMofAsC9rV+JTNGBm5S1dc/30m7yZy2BfmWL7C57zBIfqL+To3WveyMiXmD5BYQFPydeBUM8+LlOpG2R3iMtZ+Oet/ZkJV6s5qRo+MIRzvGTNWJu7hLKM5M9mc1ZYRB0OPDgDVwK1e9u+HvWRrZP57xoO4tdrm+B9HPMeqH0vx/t5p+Q/DkU6BiFCkDu9XIaRM6XMp9fnW8KwvUYJNANqlR/V9NkuZnd6eyyhnz/sqTaXVeZ4JEwcrDwNuHnrOta9dJk1QqkIKhCwd4HjqFWlg/WQnX5nFHAo1UYli2ACa8A=="
+  },
+  {
+   "name": "test/fremd/enwg-1.txt",
+   "daten": "Tkf/8jxvSFIIFT4s0JABxJfwEA9s9wzulhlDabf9f1OgVCmXnmY2ffBT6USZGFHrktCdqCoMhjUofVwaGWyPY2LSVZMlAoO0eZrmet3920mqv8ogVfRycjEcz2to5L3wJMoRn29s58C2F20T5CQnDvTYte9V0t0wFrsC8hFu/Kr9XXYh50ZvuLXeCldGrmaeg7flyU/+f0flDXDozyML0Gg1mxJjffrWYII5ubvAMehDKmfTkqK7e/i95k5fdd6HTO0DIxTCeOUwkWB2xWtUUiXN0IdeESdZDizZ0856UloR/cP/vuBV8abpz572U45eFl5zwh2BuCj4fUcgAyNfoE4I1bZmRVBjulaAVL3lyp03iBtHZBYwt6WVmcMi02q8ZzS4hvk/ufW5HS4NlVQesW9tmNyaUV9Fd3OGlNJKTYF7Io7YR8qd3TPBmroZIz1iLkDBna6m672Q8A0zoaxpVgUkdYpbjPBX0ULOqaJ4ilrcsB6JKgsBm4ltD+Ikp/DoiLIJbzP9tba4WinuSYCUwCo0gQ9ycP14kG/Mp67HBsf0f/1Aog+ZqLRVXzdB8Ua1tL3xlJZQ7nilSFUFYJwNeGxIe5bqnFJRfVroL7ofqtl86hcRnysLsCzILodaNjznTW0I21KtkQCvrRfkaw+usJ+JMRbFE8VMwlLevdktYLI6V0gGQc3GiedEF8F8fUHc5R7fpNA6wzC1Q5/uLjZoREdK0VjEZNoFnq8Ty8DtSNruz+p0SQiRw+vp3x5/DeByyxLvziSvGdKYnijAg+Cn4+1lzzMXCm61R0CH9t/Mb9THH0ZLVghyfdOP8aCS"
+  },
+  {
+   "name": "test/fremd/erlkoenig.txt",
+   "daten": "WohDaAR6gpR0zBgBoF2xyORRQqY1SVOsX++JRfq8F7S8bS6YAUDuTZCkEKiE33jXNS6TWGX+ZD2fuUOBJ3pecaepWTMI08y/9+tm0Grkp70FBEZ0RsZj98haWKj2wZhVzU5L8qdTZI7Wvt5kJvI/skYWUUINl3ntA+Q08KirRVkGOmCsigNn9JxlUnrxxrU7dkZ3wgTiwZcBUqZ+rY7axjf9omqMNi/P73EMSTNYL8buxlJqVYQFSLCVwiY3CgtVnN7+7FP2Z6QYuZrcTykHMe9urtVmDYRZB7xPjKmbRPpMaQuWdSH3/6f73pr4OAVMI5vbP6JSI0Ksb+QR0iZMYA3NrtEp0ItjKXvOWf1BT0a9GZ8rOT6YS1QyMIgf8OPf2UnWB5W9QRqakgnjBj8JSC5wXKjGm0FudcktZXPJUgI/QAMcJVGw2CHp9FlBpq11LbKjCXuh/qWS8SQHz7JTDJY0CMMUK//TBwpKUH8tSpUpqP5s+LmUEJfUqba2SJphDXUhoMIcKg9l6i43ue/1G/RJBrVueUllxZ8+5rRkptfAS/+suX9DPL/rgEQTfb56EHqXSk4/FeeRmGtejcd9"
+  },
+  {
+   "name": "test/fremd/froschkoenig.txt",
+   "daten": "Tpj2Tzdra7bJeDeoU88W5wIO88XR2VUlHumGowRBtEDFdXXKS517EN7XwMiQBuxj+VSAIQTJeyAQxwRih56+06wP1kDq6g6zyPzpsu09nzXZGgwVOpL9rI5DeE5tdZVosmqHv53kvDhfM09SWDhSnQhkJvo2ti7UbTpy5fr2I8/ExA8SLf8OEqdte17BoF/MEChxvnl3xSJXGMJJNh0RnuS/LyjtmIQvu0aV3id+1lQQr3lsUEh7jPonazCSkgVs7wOmg4nSxNSoiJGW+8TYBspOeXv6qqDxhzC/8jbZ7/YkbtC4Q/Y4Zo9irAuumseaNRMR50bEyHmwSGklaALtwM0jj0m53lnHFojpWTUnXLzLvd4GQicyFGx1F19Ij31s3yHAprCu4Usg12ICOkqpvJYZHMPPCI1zus2GjalyvA/DHVhgWBgI+Z3ULvU3wVS1BTR5VQsDqdG0Zz54VQxpweuL0LsSSZI9exz9WEeOIiFnL3BjM/kOOXH/efyfmYjdXAN0q6xXT38CSTq31+3Op8fNK11OQiqkgXEBvCgemKIKhFUwnMt7De0eikphjyABgoXvKhQQprZvqiyGjSjVn9O82mU1adxvCCvsGMTl2AFIwPeDvU22nLzS1oGIJToO51ct+9smdCWKpEWs2H4k3r3lCSzp6gVl1XZY//3eb3o1mMRKr55Z4M8/eueRSU4BEbS9smw6Fwd9LMmbYBfKDiEXN2uhovtkmI7l4Y6iy6mQ8oBKIDKRxtl6szAfgnxUwYyzz3cbkXLZQSAYFOIJelX1AwKyXMHuNFQaDiLGjvcqJO/WbB7T4+ypU3VYTO0UY0Y7DjXdI/QA7QTz"
+  },
+  {
+   "name": "test/fremd/gg-art-1.txt",
+   "daten": "dF//kebrHsbbtDPBf9jSdlRQCls/eH55u1ZdIyK4udujN7f6h5/jDRc7xXFnW6ehb/S2yg4lz8QeYHZ/Nl8BpZPyNatJQhjMWm6GIavcdyX0M+ap5H2oLxmfjHFQPj4rgnZNgVxYAP+M+EeN3RKFSLyX0H3naapbfhpXP9oa/kElQMryemdt9s2YfWc="
+  },
+  {
+   "name": "test/fremd/gg-art-20.txt",
+   "daten": "bh//yPN1j+RtU8H+JE0vBZAa7JF8EjG93IN/unlNiNolwmQzEcczpJlltgwaWvUciiOLK7OJTyhWxS8T2Vp6gdG29t0lQ1zsXWfB9p5CKrizJ5blMMJnY1uAt7SQUCxbXpKY3DqDE1ATWnzw50/AY2N84C9FOTomjuDwX957y1G2OeCyucW4Tn9XkuADcfWOj3/8PtXhy+W1mO+1uFucAGey"
+  },
+  {
+   "name": "test/fremd/gg-art-5.txt",
+   "daten": "bK//yPN1j+RrS//VIR7YBcHktzBkJsn3VLj9r4oHGCuUdz8/wAdOlg5zMypEOQPBZ4NdWCirrBg901dC73OQXG/tZrl1mdVery62j7jng6TSqb8erYxYBXSuU4ML8tUqbAVeRYhLOh7XBOyW3DhmZs15PTPNger3H9g2IFvYddhmIAdvsuSR/prERrSFwsCP8xrK+uMT9WVlUpXPrYn5bVejQRyvtJp9qTy34Bsl"
+  },
+  {
+   "name": "test/fremd/goldener-schluessel.txt",
+   "daten": "YLAG14jQQtXMmWn756qxIu4LhDWsGIzMh2Ha4rBJk+Enlm6QGIjqhV1cVNMCRNV9MVvRwtYD4XD+ER3hpiKTgb2CrAHcLd6uSwQNSTpgOzvPIaAxXCYwkqsDTdb4+c+DGKTAb5L4ll7L3sT5cRs+AKI6lpSsZ1bLyJv+Wmw8laLZJjBuD98ea+rT5huBEZgkFJ1LW1PCmqdab9gff8zN04t25VBfWtGokJneUreEdAR/opKKyyyKKr9wayI/7kkQmoxpA5gKX+Kt3DtdCJ7MA8bJNheFrKiYUvZ9E9RVdJ2fA2E35GkDbf/TjacFD2+dbcEsmtHeNORYSL5bxRv7frhvuYDtTXVbVhIi0je6vpC4ezH3IpiTgtbTXJQCQkTdM1fx+yObS8eJ/2c="
+  },
+  {
+   "name": "test/fremd/panther.txt",
+   "daten": "bqc6ZxhS66HVWYk+Jyw8bSvELvLpwiz4e/USazy8HkaLuhuc2VfaS35uorVamm7tsbg3nHKIeF4tHcvrtQpFlK7NJ100un8NmaD4ru0+S8ffl40mI3KcsWAH6Gk698Ja5q8OBNdnXR5ZgpAG5AIM8G00Sax6B9DYWV86I6WphW2Y+lIYp5JBi/q79Ar5F9w2w6YrJpAHUfmMl1H+6sv5DjZcTNOFgemtWhBuX5KsBgkThRdL90+LYhFAopqH99xCQnK7ruigB4gOL1FJJp4="
+  },
+  {
+   "name": "test/fremd/sternthaler.txt",
+   "daten": "VyKngx073P5420y0HHwfiAN1a/HeNcrKkh8ZB7Gm3mufaUC31ZZLdILgLA0vjEcLNqbSc95eEIJrzwJOhMgGytEnRdCWZeGbjsrOef9AFJZLPjo/Q7tyssShMAMjNx3/470jOEi0zAkcdqptfIubtThckpOT8X9J9p+98wWOH3CcapcU1GiFD83XPglpCYEZTYKw5QBgcJIFEsPf5Gr3PlcxbA+rRj54zI4jMnW7aVH5vjPGakyTB+eP8GzQCardzQLUvKm8BL7/Y1jA33ZO3HtfYZ0cYbkOVvPHt6gK+k8Z+bsyT2sN4Q0AvAOwjINIIwGgzUf4bQDJrpixE6zG4dm6J6L6tM2HHwim5PqCfP1D4XGD2joOa0K+PkbswAIIcrQ0KGcVKTo+UIC8iIwh0CodnTygMHP/L9MLjk78HGpaUvoaxf+ZqOSaXHGxyy357Q1y4wbpZfo5Sj/Jv/VFJXJ/z9lcMTY4XK+++kIqhhvBscct2ijXoJ1sXHIhHgwdGICQhdpd63f+4C/NncwfOKW960jZqNjv2ju+mZOvStI/5Jccycq9nWZIWSEzahvc4ZAWH4CJUKYitpa8WEScN03sEfrch5hh5vCf8lsoYl5vFxy0CMI/Dsj4elquyw=="
+  },
+  {
+   "name": "test/fremd/stgb-323c.txt",
+   "daten": "c+//kebrHsbQF1zMkx95hQo6u94S3iS+7DW8QsD7IVYj9S2QWaZfWLxN7WriEEDbgSzFGZx+pelLMIgePr6wbEbbvLEsEUo6gbIKueTHQ1lJ6rswABa0Fr2BorUwpnq3+CWjtM+Nu5L2ta3eC0notU/Y30WmEZSNETDGwmS5uDKBhGOZb/eL"
+  },
+  {
+   "name": "test/fremd/stvo-1.txt",
+   "daten": "ft//kebrHsbbtHWT3z9u/wTh3zPmjoAUb4MFdDnqnL/fpnu0zjSlLq5xzWzbqsD/u9iEOScfe7TrZHErragu5H4Wy8Ng3P5WY/B2zRrWpFsTjAkROtcQOCE="
+  },
+  {
+   "name": "test/fremd/stvo-12.txt",
+   "daten": "SIX/8jxvSFIJyHVJKmxZ9HHf82Jux5vbGYFqkI6czshSl3D8oYyK5fdwPUDxx7wlmPFcXLm1pEfyuZB5MzSkDER+X6niFLs7shPOLifuxYwbjTaqRvCOrca1ONhqZjMxQcAKZsMd5bQrJYblm6cVDHqd3FBTYpema46exRz1mS5tlqhdfBQQst1U0BeszeO4BnzxDCtGsXPqigVBRiJtpE2soAWx2rqBuZOeO9/uPBDFftzcoFcJ4g7UK+TD0NtswDUJ/XUii7i0hCK8j96JD4Obno283yRRyo/WuRGkIS1Gt++quQFxTO5b/OMYez/Nwz0rIYIIrRmQRePa1EoUhzj41T5BjGAxN24X9bUED3cePiqV+qXFmaREHlU0Oxfd/Sxo/azsSs0lw1UVYOdwedero+5WJHI0RubCYZ9mVScBlFqWevoXGO6Q0Nb/YE2csmRfqqsMcT2emSeCsKlCxLZTJ6AX0cxV8W8OfTgnPBQJ2a19Fp2rizRM8IgPoEiizFuvdKlrGaS5MD07uFKYmNQera5hxRjnCwtbBe6tO4H3j1y/2AJXIKlPSuo52x6ahIZGbYveMvmRxFQ603ReWgsqh7CmKErrLA6T7xy73ut3lmh7rZdTXHXsfL2MqU4k0vRtO1snflK0O/JFL+O/PVF7jmTbcU7JIthMN+L6Qy5iR3B8Wt8LiF9u1qErZztJasm5ww45f993k3y1o4H85xBsriq8u/we0/tAVrP2Hg9y4YGV7+dS+YIKwfyX9Ja586hmO7T1SD7/UiNG1+z49EbgRrwYwM+V2b5vTaj71xNQs3IdHZ9tkFwZoaLH+CQpuvlnLlThviZ6vXFyFGdIxD3g77DKdrzu/uoiuXBobwPN573zbBZF1HbfD/cL5XfF+RriUSvILqpvjd4Lixqh0DA+LaAY+JvHC9Ihed3iaJNKOHGlycIbQZSfpTpyd8skjyxvA+8O/tfzHEGRO2aE5RGn0zQvhwhn4lsD81rteUcTwpUDf/0068fg5Dq9bsBtTCK4K9PJpnSBLGRYXL5i2urHVX7Xw+J55IqyoJAYWEOmhxuZbwuaoo5NuRn2Eq6zIvu7sYNaNipt5Ydb1KjwrDPJvxbvwPOKsfOhEbAaS1TaXMUDF2DqtP+8grNUFg=="
+  },
+  {
+   "name": "test/fremd/suesser-brei.txt",
+   "daten": "XFangx1Dr8MmOIZ9VEs5KpgHo9+mZrtepaMvdlge5MLnmtl6f1qUXno0blt6XVdV4ugio1dxhGk32FDzEuRkKTz/YHp56rVhli6aZzl9w0npN2jGVPNcoHkhEgGEigPW77GMNRGghWpHUzZyJwjXopLf4rYlDtn+u+xgaQ2AQBumgWNzzeeEgImSX2eq6e7iM02YbeDRWXmDQNcPXJnPP8Pxm19bpgNmcqa4HxD5y6tAo4RFyWRpuaWGUi7Us7tA9+FLphpoOVFuE9EbcUG1qmPlf7f+lDBrfgia+rwuXo2hvBkX6pSuWKTZXMXzHL/y6KoLMcVWBaTAAWAJTY6kiiM12YsVBEYUuZr8KfGRbyW+bhEKvDt6iI+oHiU6NMOtOr2s5I0lB1lAZjIUIDTR9vhSAPzNs/rQ4daLUQ8tXY3RnTInegxg5CHZUgGZtIiJmsPiO/6enLEeJ9KeZ8Bptx1SEeeTBHg="
+  },
+  {
+   "name": "leerer Text",
+   "text": "",
+   "daten": "8AA="
+  },
+  {
+   "name": "Emojis und Schriften",
+   "text": "🔋⚡👨‍👩‍👧‍👦 Größe 5 m² „süß“ 漢字 עברית\u0000\r\n",
+   "daten": "m8AAAAK5dHTQjAT92XxKQCuS0e2gy9NQieISG1FeKYf7/0EScY7pxFKXCNuvUpstdXHvtj0EcHjCBC40HO4nQX3Erk0zpJE="
+  },
+  {
+   "name": "Wiederholung",
+   "text": "Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! Tür zu! ",
+   "daten": "Q9xW2wwW+GlKbn878M5BgG4mdAKyZyXFgIjQ8efH"
+  }
+ ]
+}

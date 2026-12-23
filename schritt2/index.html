@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textkapsel: Rechnet dieses Gerät gleich?</title>
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; gap: 1rem;
+    padding: 1.5rem; box-sizing: border-box; text-align: center; color: #fff; background: #444;
+    font: 1.25rem/1.45 system-ui, sans-serif; }
+  body.ok { background: #14692f; }
+  body.schlecht { background: #a3231d; }
+  #zeichen { font-size: 6rem; line-height: 1; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  p { margin: 0; white-space: pre-line; }
+  #meldung { font-size: 1rem; }
+</style>
+</head>
+<body>
+<div id="zeichen" aria-hidden="true">…</div>
+<h1 id="titel" role="status">Einen Moment …</h1>
+<p id="text"></p>
+<p id="meldung"></p>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const zahl = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  const lade = async (pfad) => {
+    const antwort = await fetch(`../${pfad}`);
+    if (!antwort.ok) throw new Error(`${pfad} fehlt`);
+    return new Uint8Array(await antwort.arrayBuffer());
+  };
+  // Kurze Pause, damit der Text erscheint, bevor das Rechnen die Seite anhält.
+  const melde = (text) => { $('titel').textContent = text; return new Promise((r) => setTimeout(r, 60)); };
+
+  let e;
+  try {
+    const { pruefe } = await import('./pruefung.js');
+    e = await pruefe(lade, melde);
+  } catch (fehler) {
+    e = { fehler: [`Abbruch: ${fehler.message}`], anzahl: 0, lernzeit: 0, packzeit: 0, lesezeit: 0 };
+  }
+  const gut = e.fehler.length === 0;
+  document.body.className = gut ? 'ok' : 'schlecht';
+  $('zeichen').textContent = gut ? '✓' : '✗';
+  $('titel').textContent = gut ? 'Dieses Gerät rechnet genau gleich' : 'Hier stimmt etwas nicht';
+  $('text').textContent = gut
+    ? `Alle ${e.anzahl} Texte ergeben dieselben Bytes.\nLernen: ${zahl(e.lernzeit / 1000)} Sekunden\nLesen: ${zahl(e.lesezeit)} Millisekunden je Text`
+    : e.fehler.slice(0, 6).join('\n');
+  $('meldung').textContent = 'Melde das Ergebnis an den PC …';
+  const runde = (n) => Math.round(n * 10) / 10;
+  try {
+    const antwort = await fetch('../ergebnisse/schritt2', { method: 'POST', body: JSON.stringify({ ...e,
+      lernzeit: runde(e.lernzeit), packzeit: runde(e.packzeit), lesezeit: runde(e.lesezeit), browser: navigator.userAgent }) });
+    if (!antwort.ok) throw new Error();
+    $('meldung').textContent = 'Der PC hat das Ergebnis.';
+  } catch {
+    $('meldung').textContent = 'Der PC hat das Ergebnis nicht bekommen. Bitte merken.';
+  }
+</script>
+</body>
+</html>

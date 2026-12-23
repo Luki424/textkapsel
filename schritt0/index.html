@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textkapsel: Link angekommen?</title>
+<style>
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-content: center; gap: 1rem;
+    padding: 1.5rem; box-sizing: border-box; text-align: center; color: #fff; background: #444;
+    font: 1.25rem/1.45 system-ui, sans-serif; }
+  body.ok { background: #14692f; }
+  body.schlecht { background: #a3231d; }
+  #zeichen { font-size: 6rem; line-height: 1; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+  p { margin: 0; }
+  #meldung { font-size: 1rem; }
+</style>
+</head>
+<body>
+<div id="zeichen" aria-hidden="true">…</div>
+<h1 id="titel">Prüfe den Link …</h1>
+<p id="text"></p>
+<p id="meldung"></p>
+<script type="module">
+  import { beurteile } from './testlink.js';
+
+  const $ = (id) => document.getElementById(id);
+  const zahl = (n) => n.toLocaleString('de-DE');
+
+  async function zeige() {
+    const e = beurteile(location.href);
+    const texte = {
+      ok: ['Vollständig angekommen', `Alle ${zahl(e.laenge)} Zeichen sind richtig.`],
+      abgeschnitten: ['Link abgeschnitten', `Nach ${zahl(e.heil)} von ${zahl(e.soll ?? 0)} Zeichen war Schluss.`],
+      veraendert: ['Link verändert', `Ab Zeichen ${zahl(e.heil + 1)} von ${zahl(e.soll ?? 0)} stimmt der Inhalt nicht mehr.`],
+      fehlt: ['Daten fehlen', 'Der Teil hinter dem # ist nicht angekommen.'],
+    };
+    document.body.className = e.status === 'ok' ? 'ok' : 'schlecht';
+    $('zeichen').textContent = e.status === 'ok' ? '✓' : '✗';
+    [$('titel').textContent, $('text').textContent] = texte[e.status];
+    $('meldung').textContent = 'Melde das Ergebnis an den PC …';
+    try {
+      const antwort = await fetch('../ergebnisse/schritt0', { method: 'POST', body: JSON.stringify({ ...e, browser: navigator.userAgent }) });
+      if (!antwort.ok) throw new Error();
+      $('meldung').textContent = 'Der PC hat das Ergebnis. Du kannst den nächsten Code scannen.';
+    } catch {
+      $('meldung').textContent = 'Der PC hat das Ergebnis nicht bekommen. Bitte merken.';
+    }
+  }
+
+  addEventListener('hashchange', zeige);
+  zeige();
+</script>
+</body>
+</html>

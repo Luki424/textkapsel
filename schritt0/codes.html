@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textkapsel: Schritt 0</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 19rem 1fr;
+    font: 1rem/1.45 system-ui, sans-serif; color: #1c1c1c; background: #fff; }
+  nav { padding: 1.25rem; background: #f0f0ee; overflow: auto; }
+  h1 { margin: 0 0 .25rem; font-size: 1.3rem; }
+  p { margin: 0 0 1rem; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+  .wahl { display: block; width: 100%; margin: 0 0 .5rem; padding: .7rem .9rem; text-align: left;
+    background: #fff; border: 2px solid #c9c9c5; border-radius: .5rem; }
+  .wahl[aria-pressed=true] { border-color: #1c1c1c; }
+  .wahl b { display: block; font-size: 1.1rem; }
+  .ok { color: #14692f; }
+  .schlecht { color: #a3231d; }
+  #kaputt { width: 100%; margin-top: .75rem; padding: .6rem; background: none; border: 1px solid #8a8a85; border-radius: .5rem; }
+  #fehler { color: #a3231d; }
+  main { min-width: 0; height: 100vh; display: grid; place-content: center; justify-items: center; }
+  svg { display: block; }
+  #info { margin: 0; font-size: .85rem; color: #555; }
+  @media (max-width: 700px) { body { display: block; height: auto; } main { height: auto; } }
+</style>
+</head>
+<body>
+<nav>
+  <h1>Kommt der Link an?</h1>
+  <p>Scanne jeden Code mit der normalen Kamera-App und öffne den Link. Das Handy muss im selben WLAN sein.</p>
+  <div id="liste"></div>
+  <button id="kaputt" type="button">Kamera erkennt diesen Code nicht</button>
+  <p id="fehler" role="alert"></p>
+</nav>
+<main>
+  <div id="code"></div>
+  <p id="info"></p>
+</main>
+<script type="module">
+  import { LAENGEN, link } from './testlink.js';
+  import { qrCode, bytes, alnum } from '../qr.js';
+
+  const $ = (id) => document.getElementById(id);
+  const zahl = (n) => n.toLocaleString('de-DE');
+  const RAND = 4; // vorgeschriebene helle Zone in Kästchen
+  const basis = `${(await (await fetch('../adresse')).json()).basis}schritt0/`;
+
+  const codes = LAENGEN.map((soll) => {
+    const adresse = link(soll, basis);
+    const trenn = basis.length + 1;
+    return { soll, qr: qrCode([bytes(adresse.slice(0, trenn)), alnum(adresse.slice(trenn))]) };
+  });
+  let aktiv = 0;
+
+  const knoepfe = codes.map(({ soll }, i) => {
+    const knopf = document.createElement('button');
+    knopf.type = 'button';
+    knopf.className = 'wahl';
+    const titel = document.createElement('b');
+    titel.textContent = `${zahl(soll)} Zeichen`;
+    const stand = document.createElement('span');
+    stand.textContent = 'noch nicht gescannt';
+    knopf.append(titel, stand);
+    knopf.onclick = () => { aktiv = i; zeichne(); };
+    $('liste').append(knopf);
+    return { knopf, stand };
+  });
+
+  function zeichne() {
+    const { qr, soll } = codes[aktiv];
+    knoepfe.forEach(({ knopf }, i) => knopf.setAttribute('aria-pressed', String(i === aktiv)));
+    const felder = qr.groesse + 2 * RAND;
+    // Ganze Bildschirmpixel je Kästchen, sonst werden die Kanten unscharf.
+    const main = document.querySelector('main');
+    const platz = Math.min(main.clientWidth, innerHeight - 30);
+    const pixel = Math.max(1, Math.floor((platz * devicePixelRatio) / felder));
+    const breite = (pixel * felder) / devicePixelRatio;
+
+    let pfad = '';
+    for (let y = 0; y < qr.groesse; y++) for (let x = 0; x < qr.groesse; x++) {
+      if (qr.dunkel(x, y)) pfad += `M${x + RAND} ${y + RAND}h1v1h-1z`;
+    }
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${felder} ${felder}`);
+    svg.setAttribute('width', breite);
+    svg.setAttribute('height', breite);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', `QR-Code mit ${zahl(soll)} Zeichen langem Link`);
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', pfad);
+    svg.append(p);
+    $('code').replaceChildren(svg);
+    $('info').textContent = `${zahl(soll)} Zeichen · Version ${qr.version} · ${qr.groesse} × ${qr.groesse} Kästchen`;
+  }
+
+  const TEXTE = {
+    ok: () => 'vollständig angekommen',
+    abgeschnitten: (e) => `nach ${zahl(e.heil)} Zeichen abgeschnitten`,
+    veraendert: (e) => `ab Zeichen ${zahl(e.heil + 1)} verändert`,
+    nicht_erkannt: () => 'von der Kamera nicht erkannt',
+  };
+
+  async function aktualisiere() {
+    try {
+      const alle = await (await fetch('../ergebnisse/schritt0')).json();
+      codes.forEach(({ soll }, i) => {
+        const e = alle.findLast((x) => x.soll === soll);
+        if (!e) return;
+        knoepfe[i].stand.textContent = TEXTE[e.status](e);
+        knoepfe[i].stand.className = e.status === 'ok' ? 'ok' : 'schlecht';
+      });
+      $('fehler').textContent = alle.at(-1)?.status === 'fehlt'
+        ? 'Beim letzten Scan fehlte alles hinter dem #.' : '';
+    } catch {
+      $('fehler').textContent = 'Der Testserver antwortet nicht mehr.';
+    }
+  }
+
+  $('kaputt').onclick = async () => {
+    const { soll } = codes[aktiv];
+    await fetch('../ergebnisse/schritt0', { method: 'POST',
+      body: JSON.stringify({ status: 'nicht_erkannt', soll, laenge: 0, heil: 0, browser: '' }) });
+    aktualisiere();
+  };
+
+  addEventListener('resize', zeichne);
+  zeichne();
+  aktualisiere();
+  setInterval(aktualisiere, 1500);
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* Farben vom Wanderweg: gelber Wegweiser, Tanne, Nebel, rote Markierung */
+:root {
+  --gelb: #ffc800;
+  --auf-gelb: #14211d;
+  --schrift: #14322a;
+  --leise: #48635b;
+  --grund: #e6edea;
+  --flaeche: #ffffff;
+  --rand: #6b857d;
+  --rot: #b00e24;
+  --schild: Bahnschrift, 'DIN Alternate', 'Roboto', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --schrift: #e9f1ee;
+    --leise: #a9c0b8;
+    --grund: #0d1b17;
+    --flaeche: #172923;
+    --rand: #7d988f;
+    --rot: #ff9a94;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--schrift); background: var(--grund);
+  font: 1.0625rem/1.5 system-ui, sans-serif; }
+h1, p, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--schrift); outline-offset: 3px; }
+.fehler { color: var(--rot); font-weight: 600; }
+.fehler:empty { display: none; }
+
+/* Der Wegweiser: Angaben zum Code und zugleich Ladebalken */
+.wegweiser { padding: .7rem 3rem .7rem 1.1rem; color: var(--auf-gelb); background: var(--gelb);
+  font: 600 1.25rem/1.35 var(--schild);
+  clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 50%, calc(100% - 1.75rem) 100%, 0 100%); }
+.wegweiser > div { display: flex; justify-content: space-between; gap: 1rem; }
+.wegweiser dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.knoepfe { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+button { min-height: 3rem; padding: .5rem 1.1rem; color: var(--schrift); background: transparent; border: 2px solid var(--schrift);
+  border-radius: 3px; font: 600 1.0625rem/1.2 var(--schild); cursor: pointer; }
+button:hover { background: color-mix(in srgb, var(--schrift) 12%, transparent); }
+button.wichtig { color: var(--grund); background: var(--schrift); }
+button.wichtig:hover { background: color-mix(in srgb, var(--schrift) 85%, var(--grund)); }
+.knoepfe a { padding: .75rem .5rem; }
+
+/* Schreiben */
+#schreiben { max-width: 76rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  grid-template: 'kopf kopf' auto 'eingabe ausgabe' 1fr / minmax(0, 1fr) minmax(0, 24rem); }
+#schreiben header { grid-area: kopf; }
+h1 { font: 700 clamp(2.25rem, 6vw, 3.5rem)/1.05 var(--schild); letter-spacing: -.01em; }
+header p { margin-top: .4rem; color: var(--leise); }
+.eingabe { grid-area: eingabe; display: flex; flex-direction: column; gap: .4rem; }
+label { font: 600 1.125rem/1.3 var(--schild); }
+textarea { flex: 1; width: 100%; min-height: 26rem; padding: 1rem 1.1rem; resize: vertical; color: inherit; background: var(--flaeche);
+  border: 2px solid var(--rand); border-radius: 3px; font: inherit; font-size: 1.125rem; }
+textarea::placeholder { color: var(--leise); opacity: 1; }
+.ausgabe { grid-area: ausgabe; padding-top: 1.9rem; }
+#leer { display: grid; gap: 1rem; justify-items: start; color: var(--leise); }
+#code svg { display: block; width: 100%; height: auto; }
+#fertig { display: grid; gap: 1rem; }
+
+/* Lesen: groß und ruhig, auch bei schlechtem Licht */
+#lesen { max-width: 44rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 5vw, 2rem) 0; }
+#text { font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.75rem); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+#text:focus { outline: none; }
+#lesewerkzeug { position: sticky; bottom: 0; margin: 1.5rem 0 0; padding: .9rem 0 calc(.9rem + env(safe-area-inset-bottom)); background: var(--grund); }
+#lesewerkzeug button { flex: 1; min-height: 3.5rem; font-size: 1.25rem; }
+#fuss { display: grid; gap: .5rem; padding: 1rem 0 2rem; color: var(--leise); }
+
+#laden { position: fixed; left: 0; right: 0; bottom: 0; }
+#laden .wegweiser { width: calc(13.5rem + (100% - 13.5rem) * var(--anteil, 0)); white-space: nowrap; }
+body[data-ansicht=lesen] #laden { position: absolute; top: 38vh; bottom: auto; }
+
+@media (max-width: 780px) {
+  #schreiben { grid-template: 'kopf' auto 'eingabe' auto 'ausgabe' auto / minmax(0, 1fr); }
+  textarea { min-height: 15rem; }
+  .ausgabe { padding-top: 0; padding-bottom: 4rem; }
+}
+
+.kopierfeld { position: fixed; top: 0; left: 0; min-height: 0; width: 1px; height: 1px; opacity: 0; }

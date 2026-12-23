@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ein QR-Code, der den ganzen Text selbst enthält.">
+<title>Textkapsel</title>
+<link rel="icon" href="symbol.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="schreiben" hidden>
+  <header>
+    <h1>Textkapsel</h1>
+    <p>Dein Text steckt vollständig im QR-Code. Er wird nirgends hochgeladen.</p>
+  </header>
+  <section class="eingabe">
+    <label for="eingabe">Dein Text</label>
+    <textarea id="eingabe" placeholder="Zum Beispiel eine Anleitung, die am Gerät hängen soll."></textarea>
+  </section>
+  <section class="ausgabe" aria-label="QR-Code">
+    <div id="leer">
+      <p>Hier erscheint der QR-Code, sobald du etwas schreibst.</p>
+      <button id="beispiel" type="button">Beispiel einsetzen</button>
+    </div>
+    <p id="schreibfehler" class="fehler" role="alert"></p>
+    <div id="fertig" hidden>
+      <div id="code" role="img" aria-label="QR-Code mit deinem Text"></div>
+      <dl class="wegweiser">
+        <div><dt id="zeichen"></dt><dd id="bytes"></dd></div>
+        <div><dt>Drucken ab</dt><dd id="breite"></dd></div>
+      </dl>
+      <div class="knoepfe">
+        <button id="speichern" type="button" class="wichtig">Als SVG speichern</button>
+        <button id="linkkopieren" type="button">Link kopieren</button>
+        <a id="ansehen" target="_blank" rel="noopener">Kapsel ansehen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="lesen" hidden>
+  <article id="text" dir="auto" tabindex="-1"></article>
+  <p id="lesefehler" class="fehler" role="alert"></p>
+  <div class="knoepfe" id="lesewerkzeug" hidden>
+    <button id="vorlesen" type="button" class="wichtig">Vorlesen</button>
+    <button id="kopieren" type="button">Kopieren</button>
+  </div>
+  <footer id="fuss">
+    <p>Dieser Text stammt aus dem QR-Code, nicht vom Betreiber der Seite.</p>
+    <p><a href="./">Eigene Kapsel schreiben</a></p>
+  </footer>
+</main>
+
+<div id="laden" role="progressbar" aria-label="Wird vorbereitet" aria-valuemin="0" aria-valuemax="100" hidden><div class="wegweiser">Wird vorbereitet</div></div>
+<noscript><p class="fehler">Zum Lesen und Schreiben von Kapseln muss JavaScript eingeschaltet sein.</p></noscript>
+<script type="module" src="seite.js"></script>
+</body>
+</html>

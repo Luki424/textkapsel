@@ -1,0 +1,83 @@
+# Textkapsel: Notizen zur Entwicklung
+
+Sprache im Projekt: Deutsch.
+
+## Worum es geht
+Ein QR-Code, der den **ganzen Text selbst enthält**, statt nur auf eine Webseite zu zeigen. Er funktioniert ohne Server und nach dem ersten Laden auch ohne Netz.
+Einsatz: Anleitungen direkt am Gerät, Wandertafeln im Funkloch, Aushänge für den Stromausfall, private Notizen.
+
+**Der Kniff:** Beide Seiten kennen denselben kleinen deutschen Beispieltext (`vorwissen.txt`, 300 kB, gepackt etwa 109 kB). Ein Vorhersageverfahren ahnt damit das nächste Zeichen voraus und speichert nur die Überraschungen.
+
+## Gemessen am 23.12.2026
+| Text | Original | LZMA (nutzt Itty Bitty) | brotli | ohne Vorwissen | mit Vorwissen |
+|---|---|---|---|---|---|
+| test/heizung.txt | 1.814 Bytes | 1.016 | 924 | 795 | **562** |
+| test/stromausfall.txt | 1.931 Bytes | 1.086 | 979 | 872 | **527** |
+
+- Die letzten zwei Spalten sind **berechnete Größen** aus `messen.c`.
+- Der echte Packer `kapsel.js` braucht **553 und 525 Bytes**, mit Länge und Prüfsumme.
+- 18 fremde Texte (`test/fremd/`, zusammen 20.077 Bytes): brotli 10.100, `kapsel.js` ohne Vorwissen 8.694, mit Vorwissen **5.908**. Alle gemeinfrei, meist Gesetze und Märchen, also nicht typisch für Aushänge.
+- QR-Größe bei Fehlerkorrektur L: etwa 85 statt 109 Kästchen je Seite (Heizung).
+- Hochrechnung für den größten QR-Code (Version 40-L): rund 2.850 Bytes Nutzlast, also grob 9.000 Zeichen. Nicht getestet.
+- Mehr Vorwissen half in Versuchen kaum: 600 kB und sogar 50 MB brachten nur wenige Bytes.
+- Zwei selbst geschriebene Texte sind ein kleiner Test. Vor jeder öffentlichen Aussage mit mindestens 20 fremden Texten prüfen.
+
+Nachmessen: `gcc -O3 messen.c -o messen -lm`, dann `./messen vorwissen.txt test/heizung.txt`. Ohne Compiler unter Windows: gleich in JavaScript nachbauen und mit diesen Zahlen vergleichen.
+
+## Verfahren
+Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
+1. Sechs Modelle sagen das nächste Bit voraus: die letzten 0 bis 4 Zeichen und das laufende Wort. (`messen.c` hat zehn, die übrigen vier brachten nichts.)
+2. Dazu ein Wiederholungsmodell, das die längste frühere Übereinstimmung fortsetzt.
+3. Ein kleiner lernender Mischer gewichtet alle Vorhersagen. Er lernt nur am letzten Zehntel des Vorwissens, das spart die meiste Zeit und kostet nichts.
+4. Vor dem eigentlichen Text läuft `vorwissen.txt` einmal durch. Danach haben Packer und Entpacker denselben Wissensstand.
+
+## Die wichtigsten Fallstricke
+1. **Nur ganze Zahlen verwenden.** `messen.c` rechnet mit Kommazahlen. Verschiedene Browser runden bei `Math.exp` und `Math.log` unterschiedlich, und ein einziges anderes Bit zerstört den Rest des Textes. Also `Int32Array`, `Math.imul` und fest eingecheckte Tabellen für stretch/squash.
+2. **Das Vorwissen ist Teil des Formats.** Ändert sich ein Byte, sind alle gedruckten Codes unlesbar. SHA-256: `98dd877b2875ff1cdce304388dab02463611af2ae34d6266a785293c483070d0`. In `.gitattributes` als `vorwissen.txt -text` eintragen, sonst macht Git unter Windows andere Zeilenenden daraus.
+3. **Die Adresse im QR-Code muss für immer bleiben.** Sie wird gedruckt. Vor der Veröffentlichung endgültig festlegen.
+4. **Kamera-Apps schneiden Links womöglich ab.** Deshalb zuerst Schritt 0 testen.
+5. **Text immer als Text anzeigen** (`textContent`), nie als HTML. Sonst kann ein fremder QR-Code Schadcode einschleusen.
+6. **Prüfsumme speichern**, damit beschädigte Kapseln eine klare Meldung zeigen und keinen Buchstabensalat.
+
+## Format (umgesetzt in `code.js`, ändern nur bis zum ersten gedruckten Code)
+`https://luki424.github.io/textkapsel/#1<Daten>`
+- `1` ist die Formatversion samt Vorwissen.
+- `<Daten>`: Bytes zur Basis 43 mit `0-9 A-Z $ * + - . / :`. Diese Zeichen sind im Link erlaubt und im QR-Code besonders sparsam (nur 1,3 % Verlust). Leerzeichen und `%` weglassen.
+- Das letzte Zeichen muss ein Buchstabe oder eine Ziffer sein, weil manche Apps Satzzeichen am Linkende abschneiden.
+- QR-Code in zwei Abschnitten: Adresse im Byte-Modus, Daten im alphanumerischen Modus.
+- Alles hinter `#` schickt der Browser nicht an den Server. Der Inhalt bleibt also privat.
+
+## Schritte
+0. ✅ **Risiko zuerst:** Testseite mit QR-Codes, deren Link 500, 900, 1.500 und 3.000 Zeichen lang ist. Mit dem Handy scannen. Kommt der Link vollständig an? Erst danach weiterbauen.
+   **Ergebnis 23.12.2026:** Alle vier Längen kamen mit einem Android-Handy (Chrome 159) vollständig an, 3.000 Zeichen zweimal; dazwischen wurde einmal „nicht erkannt“ gemeldet. Gescannt vom Bildschirm, nicht von Papier. iPhone und andere Kamera-Apps sind ungetestet. Wiederholen: `node testserver.mjs`, dann `schritt0/codes.html`.
+1. ✅ **Packer und Entpacker in JavaScript**, nur ganze Zahlen, ohne Pakete. Fertig, wenn 1.000 zufällige und 20 echte Texte exakt wieder herauskommen, auch leere Texte, Emojis und Umlaute, und die Größen höchstens 5 % über der Tabelle liegen.
+   **Erledigt 23.12.2026:** `kapsel.js`, geprüft mit `node --test`. Aufbau der Bytes: 4 Bit Stellenzahl, Länge + 1 ohne führende 1, Text, 16 Bit Prüfsumme (CRC-16). Höchstens 65.534 Bytes Text. Die Basis 43 fehlt noch, sie gehört zu Schritt 3.
+   Ausprobiert und verworfen: doppelt so große Tabellen (rund 1 % kleiner, aber 49 statt 25 MB Speicher), halb so große (gut 1 % größer).
+2. **Gleiches Ergebnis überall:** Node, Chrome, Firefox und Safari (oder iPhone) müssen dieselben Bytes liefern. Feste Prüfwerte einchecken.
+   **Erledigt 23.12.2026:** Node 24, Chrome 159, Firefox 162, WebKit 27.2, ein Android-Handy und ein iPhone liefern für 23 Texte dieselben Bytes und denselben Lernstand (die Handys noch mit der ersten Fassung). Prüfen: \`node testserver.mjs\`, dann \`schritt2/start.html\`.
+   Das iPhone brauchte 10,5 s zum Lernen, das Android-Handy 1,4 s. WebKit ohne JIT kommt am PC auf 10,9 s, vermutlich war am iPhone der Blockierungsmodus an. Die zweite Fassung braucht ohne JIT 2,1 s, mit JIT 0,2 bis 0,3 s.
+   `schritt2/pruefwerte.json` ab dem ersten gedruckten Code nie mehr ändern: Weichen die Bytes ab, sind gedruckte Codes unlesbar. Dann braucht es eine neue Formatversion.
+3. ✅ **Seite:** Text eingeben, QR-Code sehen und als SVG speichern. Beim Öffnen einer Kapsel den Text groß anzeigen, vorlesen lassen und kopieren.
+   **Erledigt 23.12.2026:** `index.html`, `stil.css`, `seite.js` (Bedienung), `arbeiter.js` (rechnet im Hintergrund), `code.js` (Text zu Link und QR-Code und zurück), `basis43.js`, `qr.js`. Der ganze Weg ist in Chrome und WebKit geprüft. **Offen:** Bedienung in Firefox, echte Handys, Papierausdruck. Die Druckbreite (0,5 mm je Kästchen) ist eine ungetestete Faustregel.
+   Die Seite baut den Link aus ihrer eigenen Adresse. Codes aus dem Testserver zeigen also ins Heimnetz und sind nur zum Ausprobieren.
+4. **Offline:** Service Worker, damit die Leseseite nach dem ersten Besuch ohne Netz läuft.
+5. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
+
+Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
+
+## Vorarbeiten
+- Itty Bitty (2018): Webseite komplett im Link, gepackt mit LZMA. https://github.com/arfct/itty-bitty
+- Sprachmodell als Packer: https://github.com/Sidaartha/llm-text-compression. Packt stärker, braucht aber ein großes Modell auf dem Gerät.
+- lpaq/paq von Matt Mahoney: Vorbild für das Verfahren. Dessen Code steht unter GPL, deshalb **nicht kopieren**, sondern selbst schreiben.
+- Die Kombination aus kleinem deutschem Vorwissen und QR-Code wurde in einer kurzen Suche nicht gefunden. Das ist kein Beweis für Neuheit. In der README so vorsichtig formulieren.
+
+## Lizenzen
+- `vorwissen.txt`: zufällige Auswahl aus `sentence-collector.txt` (Deutsch) von Mozilla Common Voice, laut Projekt CC0. https://github.com/common-voice/common-voice
+- `messen.c` und die Texte in `test/`: für dieses Projekt geschrieben, frei verwendbar.
+- Der Name `textkapsel` war am 23.12.2026 in der GitHub-Suche frei.
+
+## Veröffentlichung
+- Seit 23.12.2026 öffentlich unter https://luki424.github.io/textkapsel/. Konto und Projekt nie umbenennen oder löschen, sonst öffnen gedruckte Codes die Seite nicht mehr.
+- Eine eigene Domain geht später noch: GitHub Pages leitet die alte Adresse dorthin um. Vor dem Umstieg mit einem echten Code testen.
+- Noch ohne Lizenz, also alle Rechte vorbehalten. Offen ist, ob MIT folgt.
+- Vor dem ersten dauerhaften Aushang: Papiertest, und danach Format und Vorwissen nie mehr ändern.

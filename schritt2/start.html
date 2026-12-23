@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textkapsel: Schritt 2</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem; display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-start;
+    font: 1rem/1.45 system-ui, sans-serif; color: #1c1c1c; background: #fff; }
+  h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  p { margin: 0 0 1rem; max-width: 34rem; }
+  svg { display: block; width: 18rem; height: 18rem; margin-left: -1rem; }
+  #ergebnisse { flex: 1 1 26rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid #d5d5d0; }
+  th { font-weight: 600; }
+  td.zahl, th.zahl { text-align: right; white-space: nowrap; }
+  .ok { color: #14692f; }
+  .schlecht { color: #a3231d; }
+</style>
+</head>
+<body>
+<section>
+  <h1>Rechnet dein Handy genau gleich?</h1>
+  <p>Scanne den Code und warte ein paar Sekunden. Das Handy muss im selben WLAN sein.</p>
+  <div id="code"></div>
+  <p><a id="adresse"></a></p>
+</section>
+<section id="ergebnisse">
+  <h2>Ergebnisse</h2>
+  <p id="leer">Noch kein Gerät hat sich gemeldet.</p>
+  <table hidden>
+    <thead><tr><th>Gerät</th><th>Ergebnis</th><th class="zahl">Lernen</th><th class="zahl">Packen</th><th class="zahl">Lesen</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+<script type="module">
+  import { qrCode, bytes } from '../qr.js';
+
+  const $ = (w) => document.querySelector(w);
+  const zahl = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+  const { basis } = await (await fetch('../adresse')).json();
+  const ziel = `${basis}schritt2/`;
+  $('#adresse').href = ziel;
+  $('#adresse').textContent = ziel;
+
+  const qr = qrCode([bytes(ziel)]);
+  let pfad = '';
+  for (let y = 0; y < qr.groesse; y++) for (let x = 0; x < qr.groesse; x++) if (qr.dunkel(x, y)) pfad += `M${x + 4} ${y + 4}h1v1h-1z`;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `0 0 ${qr.groesse + 8} ${qr.groesse + 8}`);
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'QR-Code zur Prüfseite');
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', pfad);
+  svg.append(p);
+  $('#code').append(svg);
+
+  function geraet(b) {
+    const system = /iPhone|iPad/.test(b) ? 'iPhone/iPad' : /Android/.test(b) ? 'Android' : /Windows/.test(b) ? 'Windows' : /Mac OS/.test(b) ? 'Mac' : 'Gerät';
+    const m = /Firefox\/\d+|FxiOS\/\d+|SamsungBrowser\/\d+|Edg\w*\/\d+|CriOS\/\d+|Chrome\/\d+/.exec(b) ?? /Version\/[\d.]+(?=.*Safari)/.exec(b);
+    return `${system}, ${m ? m[0].replace('Version', 'Safari').replace('/', ' ') : 'unbekannter Browser'}`;
+  }
+
+  setInterval(async () => {
+    const alle = await (await fetch('../ergebnisse/schritt2')).json().catch(() => []);
+    $('#leer').hidden = alle.length > 0;
+    $('table').hidden = alle.length === 0;
+    $('tbody').replaceChildren(...alle.toReversed().map((e) => {
+      const gut = e.fehler.length === 0;
+      const zeile = document.createElement('tr');
+      for (const [text, klasse] of [[geraet(e.browser), ''],
+        [gut ? `alle ${e.anzahl} gleich` : e.fehler.slice(0, 3).join(', '), gut ? 'ok' : 'schlecht'],
+        [`${zahl(e.lernzeit / 1000)} s`, 'zahl'], [`${zahl(e.packzeit)} ms`, 'zahl'], [`${zahl(e.lesezeit)} ms`, 'zahl']]) {
+        const feld = document.createElement('td');
+        feld.className = klasse;
+        feld.textContent = text;
+        zeile.append(feld);
+      }
+      return zeile;
+    }));
+  }, 1500);
+</script>
+</body>
+</html>
