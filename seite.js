@@ -29,7 +29,7 @@ function beauftrage(auftrag, wennFertig) {
 arbeiter.addEventListener('message', ({ data }) => {
   if (data.anteil !== undefined) {
     zeigeFortschritt(data.anteil);
-    if (data.anteil === 1) macheOffline();
+    if (data.anteil === 1) macheOffline(); // beim Lesen erst jetzt, sonst teilen sich beide das langsame Netz
     return;
   }
   if (data.nr === nr) antworte(data);
@@ -280,9 +280,12 @@ function ersetze(f, ersatz) {
 
 // --- Ohne Netz: dienst.js legt die Seite auf dem Gerät ab, sobald sie fertig geladen ist. ---
 
+let angemeldet = false;
+
 async function macheOffline() {
   const { serviceWorker: dienst } = navigator; // fehlt ohne https und in manchen Browsern
-  if (!dienst) return;
+  if (!dienst || angemeldet) return;
+  angemeldet = true;
   try {
     const anmeldung = await dienst.register('dienst.js');
     // Eine neue Fassung darf sofort übernehmen: Diese Seite hat schon alles geladen.
@@ -318,6 +321,7 @@ async function kopiere(text, knopf) {
 }
 
 function zeige() {
+  if (location.hash.startsWith('#2')) { location.replace(`l/${location.hash}`); return; } // liest die Blitzseite
   // '#tafel' kann keine Kapsel sein, die beginnt immer mit der Formatversion.
   const ansicht = location.hash === '#tafel' ? 'tafel' : location.hash.length > 1 ? 'lesen' : 'schreiben';
   messung?.abbrechen();
@@ -332,4 +336,5 @@ function zeige() {
 }
 
 addEventListener('hashchange', zeige);
+addEventListener('load', () => { if (document.body.dataset.ansicht !== 'lesen') macheOffline(); });
 zeige();

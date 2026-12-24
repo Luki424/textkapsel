@@ -9,15 +9,16 @@ import { LAENGEN } from './schritt0/testlink.js';
 
 const PORT = 8043;
 const PFAD = '/textkapsel/'; // gleicher Pfad wie später auf GitHub Pages
-const TYPEN = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', txt: 'text/plain', svg: 'image/svg+xml' };
+const TYPEN = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', txt: 'text/plain', svg: 'image/svg+xml', woff2: 'font/woff2' };
 
 // Feste Liste statt Dateizugriff nach Pfad: andere Dateien sind nicht erreichbar.
 const DATEIEN = new Map([
   ['', 'index.html'],
+  ['l/', 'l/index.html'],
   ['schritt0/', 'schritt0/index.html'],
   ['schritt2/', 'schritt2/index.html'],
   ...['schritt0/codes.html', 'schritt0/testlink.js', 'schritt2/start.html',
-    'schritt2/pruefung.js', 'schritt2/pruefwerte.json', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'stimme.js', 'rechnen.css', 'rechnen.js', 'rechenanzeige.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'dienst.js', 'arbeiter.js', 'code.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt', 'test/heizung.txt', 'test/stromausfall.txt',
+    'schritt2/pruefung.js', 'schritt2/pruefwerte.json', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'stimme.js', 'rechnen.css', 'rechnen.js', 'rechenanzeige.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'dienst.js', 'l/dienst.js', 'blitz/starttext.txt', 'sms.js', 'wahl.js', 'vorlagen.js', 'schrift/lexend.woff2', 'schrift/source-sans-3.woff2', 'arbeiter.js', 'code.js', 'link.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt', 'test/heizung.txt', 'test/stromausfall.txt',
     ...readdirSync(new URL('test/fremd/', import.meta.url)).filter((n) => n.endsWith('.txt')).map((n) => `test/fremd/${n}`),
   ].map((datei) => [datei, datei]),
 ]);

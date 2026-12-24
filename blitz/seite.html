@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '{{SKRIPTSUMME}}'; style-src '{{STILSUMME}}'; img-src data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Textkapsel</title>
+<link rel="icon" href="data:,">
+<style>{{STIL}}</style>
+</head>
+<body>
+<main>
+<article id="text"></article>
+<p id="fehler" role="alert"></p>
+<button id="vorlesen" type="button" hidden>Vorlesen</button>
+<section id="vorteil" hidden>
+<h2>Dieser Text stand im Code</h2>
+<p>Er lag auf keiner Webseite.<span id="ohnenetz" hidden> Dein Handy kann solche Codes jetzt auch ohne Empfang lesen.</span></p>
+<a href="../">Eigenen Aufkleber machen</a>
+</section>
+<p id="fuss" hidden>Geschrieben hat ihn, wer den Aufkleber gemacht hat, nicht der Betreiber dieser Seite.</p>
+</main>
+<noscript><p>Zum Lesen muss JavaScript eingeschaltet sein.</p></noscript>
+<script>{{SKRIPT}}</script>
+</body>
+</html>

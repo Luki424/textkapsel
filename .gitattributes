@@ -2,5 +2,8 @@
 * text=auto eol=lf
 # Das Vorwissen ist Teil des Formats: Git darf kein Byte daran ändern.
 vorwissen.txt -text
+# Dasselbe gilt für den Starttext der Blitzseite.
+blitz/starttext.txt -text
+*.woff2 binary
 # Die Testtexte gehören zu den Messwerten in CLAUDE.md, ihre Größe muss gleich bleiben.
 test/**/*.txt -text

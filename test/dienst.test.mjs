@@ -45,7 +45,7 @@ function starte(netz, lager = new Map()) {
   };
   return { melde, lager, geholt, hole: (pfad, method = 'GET') => melde('fetch', { request: { url: new URL(pfad, BASIS).href, method } }), uebernommen: () => uebernommen };
 }
-const richtig = (name) => lies(name || 'index.html');
+const richtig = (name) => lies(/^$|\/$/.test(name) ? `${name}index.html` : name);
 
 test('die Liste in dienst.js passt zu den Dateien (sonst: node dienst-anlegen.mjs)', () => {
   assert.ok(quelle.startsWith(kopf()), 'Eine Datei hat sich geändert. Führe `node dienst-anlegen.mjs` aus.');
@@ -70,7 +70,7 @@ test('nach dem Einrichten kommt alles ohne Netz, Byte für Byte', async () => {
   const d = starte((name) => (netz ? richtig(name) : undefined));
   await d.melde('install');
   netz = false;
-  for (const [pfad, name] of [['', 'index.html'], ['index.html', 'index.html'], ['#1ABC', 'index.html'], ['?x=1', 'index.html'], ['vorwissen.txt', 'vorwissen.txt'], ['kapsel.js', 'kapsel.js']]) {
+  for (const [pfad, name] of [['', 'index.html'], ['index.html', 'index.html'], ['#1ABC', 'index.html'], ['?x=1', 'index.html'], ['vorwissen.txt', 'vorwissen.txt'], ['kapsel.js', 'kapsel.js'], ['l/', 'l/index.html'], ['l/#2ABC', 'l/index.html']]) {
     const antwort = await d.hole(pfad);
     assert.deepEqual(Buffer.from(await antwort.arrayBuffer()), lies(name), pfad);
   }

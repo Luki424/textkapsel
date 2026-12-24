@@ -1,12 +1,12 @@
 // Hält die Seite auf dem Gerät bereit, damit sie auch ohne Netz läuft.
 // Diese Liste schreibt dienst-anlegen.mjs. Eine neue Liste ist eine neue Fassung der Seite.
-const FASSUNG = 'd08fd281eb8b';
+const FASSUNG = '247c4514d3fe';
 const DATEIEN = {
   '': '406a7e62353beb3a2d864765860aae42fa7063bd5699999218e23a655d5d4dbb',
   'stil.css': '223fe401196473d307cc34e3c70427f8c7cc41ba43034e371557bccf77cab791',
   'tafel.css': '40700e2accefe1a66b44afb9441498b9e64ee85c5a892fb762a2d439615048d0',
   'symbol.svg': 'e761356823065ba24e32ded342205fb364d8622f50cbb56d7230791c9412331a',
-  'seite.js': '37e5d538a09fe8936081c205f196b5da32080c47042a936caf5e0215b255d9dc',
+  'seite.js': '9c65ab9c74897f713337b0886cefacc43fa1eb83885817b5365f5c18ab354802',
   'tafel.js': 'a00bcc48af8f5a5351f7429f6f9a1e01c5d3e564c97b9f89e4fbf04bf03b35ce',
   'tafelseite.js': 'cb47f63a085db1facff072098007775b7d448cf1836a4b649cb0e108d328638b',
   'stimme.js': '1383b1652338243fe0b5862984ed408ece22ce64aa2dbf50277336bbe23eaece',
@@ -22,12 +22,20 @@ const DATEIEN = {
   'bausteine/ibanretter.js': 'df49708c14e849cb9da300e467b0da3f462880e60a260cf8c2ddea5ec18c6b77',
   'bausteine/physikveto.js': '55349a90c3fb0f9a3eb33452a098bf346a9b3fa4e7968c662117ed29c596a666',
   'bausteine/befundcode.js': 'a3e4e11d62d46f55bb6081f062de92249aa8917b7e6c444ce114daf4878091aa',
-  'arbeiter.js': '24b383e0778747b87eac5e5b20e640e6271102e4ad1a70eab9fca0e5646b68cd',
-  'code.js': 'd627cea052a5ef5084b0c244258572a5dfb824a7880ab4127d303db0608ee138',
+  'arbeiter.js': '06d316f88defd44d7d54456251060cf969f5d393836747643411a19223ec876d',
+  'code.js': 'f948d7c458663e9d75d6bcc483c59863e75e2e8596194100baa42589ba38a208',
+  'link.js': 'dc56dcd17ec6ec69ce6789c33521e228f5d1ad158d20491b25e2001c0b475efb',
   'basis43.js': '9e9c4db0eb5d39be739245746e1fd2c3c310aaf555742fb398f7713e0a08bd01',
   'qr.js': '95904cfc375e5a0a00c71f6a6f3da71711054f2dcb2a49659c78f613550f9672',
   'kapsel.js': '878ac64a49e179dd214043825ffcfd3029eef7cf2a880538d47f37a352915a9f',
   'vorwissen.txt': '98dd877b2875ff1cdce304388dab02463611af2ae34d6266a785293c483070d0',
+  'blitz/starttext.txt': 'fdc674766878e6ab1b1a26cbd36448131c4008221fe6e2123c45818724374bfa',
+  'l/': '85d37f7cc0534998dcf1df337d20c3e5cbcd4b5dc3aa4a5e6f5c56f1bfb0babe',
+  'sms.js': '80f53f3129c98cc62312098090d4a00e87243cb18420b6b758aa65c987274703',
+  'wahl.js': '785383cd89a52671c7e29353fec703afd3791f937ac383fe9001003a2ccda031',
+  'vorlagen.js': '3833fd6207688030d7d54289563ec0f9bb63913d6b83a28672cacec9cfe24337',
+  'schrift/lexend.woff2': 'b7e7538f59bff1812841d7627f8e49e70fe86438f9f7b397a028c0d05301c874',
+  'schrift/source-sans-3.woff2': '19143dca075972bc84e3fd9eab7416dd40cc565dccb2435a044bdfabe060c7d5',
 };
 // --- Ende der Liste ---
 

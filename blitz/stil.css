@@ -1,0 +1,23 @@
+/* Dieselben Farben wie stil.css. Keine Schriftdateien: Diese Seite muss in ein paar Kilobyte passen. */
+:root { --schrift: #14322a; --leise: #48635b; --grund: #e6edea; --rot: #b00e24; }
+@media (prefers-color-scheme: dark) {
+  :root { --schrift: #e9f1ee; --leise: #a9c0b8; --grund: #0d1b17; --rot: #ff9a94; }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { color: var(--schrift); background: var(--grund); font: 1.125rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+main { display: flex; flex-direction: column; gap: 1.1rem; max-width: 42rem; min-height: 100vh; min-height: 100dvh; margin: auto; padding: 2rem 1.5rem calc(1.4rem + env(safe-area-inset-bottom)); }
+h1 { font-size: 1.95rem; line-height: 1.18; }
+article { display: grid; gap: .7rem; font-size: 1.3125rem; line-height: 1.36; }
+article p { white-space: pre-wrap; }
+.punkt { display: grid; grid-template-columns: minmax(1.2em, auto) 1fr; gap: .4rem; font-variant-numeric: tabular-nums; }
+.absatz { margin-top: .7rem; }
+button { min-height: 3.625rem; color: var(--grund); background: var(--schrift); border: 0; border-radius: 12px; font: 600 1.25rem/1.2 system-ui, sans-serif; cursor: pointer; }
+section { margin-top: auto; padding: 1rem 1.125rem .4rem; color: #14211d; background: #ffc800; border-radius: 12px; line-height: 1.4; }
+h2 { font-size: 1.125rem; }
+a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--schrift); outline-offset: 3px; }
+#fuss { color: var(--leise); font-size: 1rem; line-height: 1.35; }
+#fehler { color: var(--rot); font-weight: 600; }
+#fehler:empty { display: none; }
