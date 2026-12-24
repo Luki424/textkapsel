@@ -1,6 +1,6 @@
 // Hält die Seite auf dem Gerät bereit, damit sie auch ohne Netz läuft.
 // Diese Liste schreibt dienst-anlegen.mjs. Eine neue Liste ist eine neue Fassung der Seite.
-const FASSUNG = '9ab3a7eebdd1';
+const FASSUNG = 'd4c2b928013a';
 const DATEIEN = {
   '': 'e5d826af330c16a66ee3d3bf2d352db9621b0ab6803b128514a35dce72ce0465',
   'stil.css': 'ecca84bb6c7cb9d6647893e28fee7c60c0155c3878e973b6aff1bc3cb27d04f0',
@@ -37,7 +37,7 @@ const DATEIEN = {
   'vorwissen.txt': '98dd877b2875ff1cdce304388dab02463611af2ae34d6266a785293c483070d0',
   'blitz/starttext.txt': 'fdc674766878e6ab1b1a26cbd36448131c4008221fe6e2123c45818724374bfa',
   'l/': 'efaa2ecd56d61b6b8b25117bfa2433ddcde1dcc566d603cfc197a685be0d3d1a',
-  'sms.js': '43e0c393d79a70e2899ed0617f4cbd2214b434d60528c5180feeba14a6af083e',
+  'sms.js': 'a95086c4f338682385ada20b5032688782624f17e92312d75d0e4cce6dedb0de',
   'wahl.js': '785383cd89a52671c7e29353fec703afd3791f937ac383fe9001003a2ccda031',
   'vorlagen.js': '3833fd6207688030d7d54289563ec0f9bb63913d6b83a28672cacec9cfe24337',
   'schrift/lexend.woff2': 'b7e7538f59bff1812841d7627f8e49e70fe86438f9f7b397a028c0d05301c874',

@@ -75,7 +75,7 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    **Erledigt 24.12.2026:** `vergleich/vergleich.mjs` und `vergleich/ergebnis.json`. Die Textkapsel ist bei allen 40 Texten am kleinsten: 33 % kleiner als brotli allein, 10 % kleiner als LZMA mit demselben Vorwissen (je Text 5 bis 16 %). Öffentlich immer beide Zahlen nennen, sonst klingt der Vorsprung des Verfahrens größer, als er ist.
 9. ✅ **Aufkleber, Blitzseite und SMS-Code:** neue Startseite, in zwei Schritten zum Aufkleber.
    **Erledigt 24.12.2026**, siehe die Abschnitte „Oberfläche und Aufkleber“, „Blitzseite“ und „SMS-Code“. Die Schreibseite aus Schritt 3 heißt jetzt „Mehr für Bastler“ (`#mehr`).
-   Geprüft in Chrome 159: beide Wege mit beiden Antworten, 320 bis 1.280 px, hell und dunkel, Tastatur, Kontraste ab 4,5, ausgeschalteter Server, alle sieben Codes aus dem Papiertest. 20 Druckblätter als PDF: immer genau eine Seite A4, und jeder Code ergibt mit zxing genau den Text. **Offen:** Firefox, Safari, echte Handys, Papier, Länge der SMS.
+   Geprüft in Chrome 159: beide Wege mit beiden Antworten, 320 bis 1.280 px, hell und dunkel, Tastatur, Kontraste ab 4,5, ausgeschalteter Server, alle sieben Codes aus dem Papiertest. 20 Druckblätter als PDF: immer genau eine Seite A4, und jeder Code ergibt mit zxing genau den Text. **Offen:** Firefox, Safari, Leseseite auf echten Handys, Papier.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
 
@@ -111,8 +111,9 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 
 ## SMS-Code
 - Aufbau: `SMSTO:0000:<Text>`, Leerzeile, „Nur lesen, nicht senden.“ Die 0000 ist keine echte Nummer. Gesendet wird nichts.
-- `HOECHSTENS` in `sms.js` steht auf 325 Bytes, dem längsten Code aus dem Handytest vom 24.12.2026. Umlaute zählen doppelt.
-- **Offen:** Handytest 5 mit A (645 Bytes), B (977) und C (1.304), im Flugmodus vom Bildschirm, mit iPhone und Android. Danach `HOECHSTENS` auf den längsten Wert setzen, der auf beiden vollständig ankam, und Datum und Ergebnis in den Kommentar schreiben. Die Zahl in der README mitziehen.
+- `HOECHSTENS` in `sms.js` steht auf 1.304 Bytes, das sind rund 1.200 Zeichen Text. Umlaute zählen doppelt.
+- **Handytest 24.12.2026:** Luki hat im Flugmodus Codes mit 645, 977 und 1.304 Bytes vom Bildschirm gescannt, alle kamen vollständig an. Längere sind nicht getestet, also die Grenze ohne neuen Test nicht erhöhen. **Offen:** dieselbe Länge vom Papier.
+- Je länger die SMS, desto feiner der Code: Ab 426 Bytes fällt der kleine Aufkleber weg, ab 719 auch der mittlere.
 - Rechnen und Fristen gehen in der SMS nicht, dafür gibt es eine Meldung.
 
 ## Bausteine

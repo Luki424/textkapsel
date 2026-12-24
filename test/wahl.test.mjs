@@ -11,6 +11,12 @@ test('Aufbau der SMS wie im Handytest', () => {
   assert.equal(alsSms(' Titel\r\n1. Größe: 5; 6 \n'), 'SMSTO:0000:Titel\n1. Größe: 5; 6\n\nNur lesen, nicht senden.');
 });
 
+test('die SMS darf so lang sein wie der längste Code im Handytest, und auch der passt auf den großen Aufkleber', () => {
+  assert.equal(HOECHSTENS, 1304);
+  const laengster = erstelleSms('x'.repeat(HOECHSTENS - new TextEncoder().encode(alsSms('')).length));
+  assert.equal(groessen(laengster.kaestchen).gross, 80);
+});
+
 test('nie abschneiden: Zu lange Texte werden abgelehnt', () => {
   const luft = HOECHSTENS - new TextEncoder().encode(alsSms('')).length;
   assert.equal(zuLang('x'.repeat(luft)), 0);

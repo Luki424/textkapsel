@@ -21,7 +21,7 @@ Grenzen:
 
 - Der erste Scan einer Leseseite braucht wenigstens schwaches Netz. Danach liest dasselbe Handy solche Codes auch ohne.
 - Safari löscht gespeicherte Seiten laut Berichten, wenn man Safari sieben Tage lang benutzt, ohne die Seite zu besuchen. Dann braucht der nächste Scan wieder Netz. Wo es keins gibt, passt der SMS-Code.
-- In die SMS passen nur kurze Texte, derzeit rund 280 Zeichen. Rechnen und Fristen zeigen kann sie nicht.
+- In die SMS passen rund 1.200 Zeichen. Rechnen und Fristen zeigen kann sie nicht.
 - Auf den großen Aufkleber passen etwa 5.000 Zeichen, auf die kleineren weniger. Ist etwas zu lang, sagt die Seite das und schneidet nichts ab.
 - Texte mit Formel, Frist oder Ortscode öffnen die große Leseseite. Sie lädt beim ersten Mal deutlich länger, bei 50 kbit/s fast 40 Sekunden.
 

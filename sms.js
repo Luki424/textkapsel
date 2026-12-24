@@ -5,7 +5,8 @@ import { alsSvg, KAESTCHEN_MM } from './code.js';
 
 const RAND = 4;
 const SCHLUSS = 'Nur lesen, nicht senden.';
-export const HOECHSTENS = 325; // Bytes, so lang war der längste SMS-Code im Handytest vom 24.12.2026
+/** Bytes samt Vorspann und Schlusssatz. Im Handytest vom 24.12.2026 kamen 645, 977 und 1.304 Bytes vollständig an. Längere sind nicht getestet. */
+export const HOECHSTENS = 1304;
 
 /** Was in der SMS steht. Der Schlusssatz steht unten, wo die Schreibmarke blinkt. */
 export const nachricht = (text) => `${text.trim().replace(/\r\n|\r/g, '\n')}\n\n${SCHLUSS}`;
