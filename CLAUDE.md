@@ -64,9 +64,25 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    **Erledigt 23.12.2026:** `dienst.js` legt alle Dateien samt Prüfsummen auf dem Gerät ab. **Nach jeder Änderung an der Seite `node dienst-anlegen.mjs` ausführen**, sonst schlägt ein Test fehl und die Geräte behalten die alte Fassung. Geprüft in Chrome und WebKit mit ausgeschaltetem Server. **Offen:** echte Handys im Flugmodus.
    Grenzen: Der erste Besuch braucht Netz. Safari löscht gespeicherte Seiten laut Berichten nach 7 Tagen Nutzung ohne Besuch der Seite. Ob es im Blockierungsmodus geht, ist unklar.
    Der Speicher gilt für alle Seiten unter `luki424.github.io`: nur Fächer anfassen, die mit `textkapsel-` beginnen.
-5. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
+5. ✅ **Bausteine:** Die Seite erkennt im Text Ortscodes, deutsche IBANs, Befundcodes und Angaben zu Akkus, Lampen und Solarmodulen. „Hier bin ich“ setzt den eigenen Standort als Ortscode ein.
+   **Erledigt 24.12.2026:** `bausteine.js` (Erkennung), `standort.js` (Messung), `bausteine/` (Kopien aus `patzercode`, siehe `HERKUNFT.md`), `bausteine-holen.mjs`, `test/bausteine.test.mjs`, `test/standort.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome mit Schreiben, Ersetzen, nachgestelltem Standort, Lesen ohne Netz und 320 bis 1.200 px Breite. **Offen:** Firefox, Safari, echte Handys: Standort im Freien messen und auf der Karte vergleichen, dann eine Kapsel im Flugmodus lesen.
+6. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
+
+## Bausteine
+- Dateien in `bausteine/` nie hier ändern, sondern im Projekt `patzercode`, dann `node bausteine-holen.mjs` und `node dienst-anlegen.mjs`. Erst `patzercode` veröffentlichen, dann hier, sonst stimmt die Herkunftsangabe nicht.
+- Ungenau gemessene Standorte nie einsetzen. Die Grenze steht in `standort.js` (`GRENZE_M`) und darf nicht ohne Grund steigen, denn ein falscher Ort auf einer Notfalltafel ist gefährlich.
+- Nichts von selbst ersetzen. Nur wer die Vorlage hat, kann einen Vorschlag bestätigen.
+- Kein Fehlalarm ist wichtiger als jeder Treffer. Neue Erkennung nur mit Gegenbeispielen in `test/bausteine.test.mjs`.
+- „möglich“ nie als „geprüft“ anzeigen, und nie behaupten, ein Konto gehöre dem richtigen Empfänger.
+- Die Quellenangabe der Deutschen Bundesbank muss auf der Seite bleiben.
+- Nur ausgedachte IBANs in Tests und Beispielen.
+- Ortscodes und Befundcodes zählen nur mit dem Wort davor („Ort“, „Ortscode“, „Standort“, „Treffpunkt“, „Befund“, „Befundcode“), denn jeder Befundcode ist auch ein gültiger Ortscode. Reine Ziffern zählen nur fehlerfrei, sonst würde aus einem Datum ein kaputter Code.
+- Technikangaben werden je Absatz geprüft. Stehen Kapazität und Gewicht in verschiedenen Absätzen, bleibt die Seite still.
+- Der Standort geht nur über https. Aus dem Testserver im Heimnetz (http) gibt das Handy ihn nicht heraus.
+- Die Bankliste gilt bis zum 7.3.2027. Danach im Projekt `patzercode` erneuern, holen und veröffentlichen. Die Seite weist sonst selbst auf die veraltete Liste hin.
+- Die Offline-Ablage wächst um rund 190 kB. Geladen werden die Bausteine nur, wenn der Text sie braucht.
 
 ## Vorlesen
 - `stimme.js` wählt die beste deutsche Stimme auf dem Gerät und lässt Apples acht blecherne Stimmen (Eddy, Flo, Großmutter …) weg. Bei mehreren gibt es eine Auswahl.
@@ -83,6 +99,7 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - `vorwissen.txt`: zufällige Auswahl aus `sentence-collector.txt` (Deutsch) von Mozilla Common Voice, laut Projekt CC0. https://github.com/common-voice/common-voice
 - `messen.c`, `test/heizung.txt` und `test/stromausfall.txt`: für dieses Projekt geschrieben, wie der übrige Code noch ohne Lizenz.
 - `test/fremd/`: gemeinfrei, siehe `test/fremd/QUELLEN.md`.
+- `bausteine/`: MIT-Lizenz, Bankliste von der Deutschen Bundesbank, siehe `bausteine/HERKUNFT.md`.
 - Der Name `textkapsel` war am 23.12.2026 in der GitHub-Suche frei.
 
 ## Veröffentlichung

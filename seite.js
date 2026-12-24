@@ -1,4 +1,6 @@
 import { deutsche, nurOnline, kurzname, abschnitte } from './stimme.js';
+import { untersuche, lade } from './bausteine.js';
+import { miss, alsCode, setzeEin } from './standort.js';
 
 const $ = (id) => document.getElementById(id);
 const zahl = (n) => n.toLocaleString('de-DE');
@@ -46,10 +48,14 @@ function zeigeFortschritt(anteil) {
 
 let aktuell = null;
 let wartezeit;
+let denkpause;
 
 function schreibe() {
   const text = $('eingabe').value;
   clearTimeout(wartezeit);
+  clearTimeout(denkpause);
+  // Erst prüfen, wenn das Tippen kurz ruht. Eine halbe IBAN ist noch kein Fehler.
+  denkpause = setTimeout(() => zeigeFunde($('schreibfunde'), text), text ? 800 : 0);
   $('leer').hidden = text !== '';
   if (text === '') {
     nr++; // laufende Aufträge verwerfen
@@ -88,11 +94,45 @@ $('beispiel').addEventListener('click', () => { $('eingabe').value = BEISPIEL; s
 $('speichern').addEventListener('click', speichere);
 $('linkkopieren').addEventListener('click', () => kopiere(aktuell.link, $('linkkopieren')));
 
+// --- Standort beim Schreiben einsetzen ---
+
+let messung = null;
+
+async function hierBinIch() {
+  if (messung) { messung.abbrechen(); return; }
+  const sag = (text, fehler = false) => { $('hierstand').textContent = text; $('hierstand').className = fehler ? 'fehler' : ''; };
+  if (!isSecureContext || !navigator.geolocation) {
+    sag('Dieser Browser gibt hier keinen Standort heraus. Öffne die Seite über https.', true);
+    return;
+  }
+  sag('Fragt der Browser nach dem Standort, dann erlaube ihn.');
+  $('hier').textContent = 'Abbrechen';
+  messung = miss(navigator.geolocation, (genau) => sag(`Messe noch, bisher auf ±${zahl(Math.ceil(genau))} m genau.`));
+  try {
+    const ort = await messung.versprechen;
+    if (!ort) { sag('Abgebrochen.'); return; }
+    await lade(['bausteine/patzercode.js', 'bausteine/ortscode.js']).catch(() => { throw new Error('Der Ortscode ließ sich nicht laden. Lade die Seite neu.'); });
+    const feld = $('eingabe');
+    const neu = setzeEin(feld.value, feld.selectionEnd, alsCode(ort, ortscode));
+    feld.value = neu.text;
+    feld.setSelectionRange(neu.stelle, neu.stelle);
+    schreibe();
+    sag(`Eingesetzt, auf ±${zahl(Math.ceil(ort.genau))} m gemessen. Prüf die Stelle vor dem Drucken auf der Karte.`);
+  } catch (fehler) {
+    sag(fehler.message, true);
+  } finally {
+    messung = null;
+    $('hier').textContent = 'Hier bin ich';
+  }
+}
+$('hier').addEventListener('click', hierBinIch);
+
 // --- Lesen ---
 
 function liesKapsel() {
   schweige();
   $('text').textContent = '';
+  zeigeFunde($('lesefunde'), '');
   $('lesefehler').textContent = '';
   $('lesewerkzeug').hidden = true;
   $('stimmwahl').hidden = true;
@@ -106,6 +146,7 @@ function liesKapsel() {
     $('text').textContent = ergebnis; // immer als Text, nie als HTML
     document.title = ergebnis.trim().split('\n')[0].slice(0, 60) || 'Textkapsel';
     $('lesewerkzeug').hidden = false;
+    zeigeFunde($('lesefunde'), ergebnis);
     zeigeStimmen();
     $('text').focus({ preventScroll: true });
     scrollTo(0, 0);
@@ -160,6 +201,64 @@ if (sprecher) sprecher.onvoiceschanged = zeigeStimmen; // manche Browser liefern
 $('kopieren').addEventListener('click', () => kopiere($('text').textContent, $('kopieren')));
 addEventListener('pagehide', schweige);
 
+// --- Bausteine: Orte, IBANs und Technikangaben im Text prüfen, alles auf dem Gerät ---
+
+const HOECHSTENS_FUNDE = 20;
+const neu = (art, eigenschaften = {}, ...inhalt) => {
+  const e = Object.assign(document.createElement(art), eigenschaften);
+  e.append(...inhalt);
+  return e;
+};
+let suche = 0;
+
+async function zeigeFunde(ziel, text) {
+  const meine = ++suche;
+  let funde = [];
+  let gescheitert = false;
+  try { funde = await untersuche(text); } catch { gescheitert = true; }
+  if (meine !== suche) return; // inzwischen gibt es einen neueren Text
+  const schreibt = ziel.id === 'schreibfunde';
+  const inhalt = funde.slice(0, HOECHSTENS_FUNDE).map((f) => fundkarte(f, schreibt));
+  if (funde.length > HOECHSTENS_FUNDE) inhalt.push(neu('p', { textContent: `Weitere ${funde.length - HOECHSTENS_FUNDE} Stellen werden hier nicht gezeigt.` }));
+  if (gescheitert) inhalt.push(neu('p', { textContent: 'Orte, IBANs und Technikangaben im Text konnten nicht geprüft werden. Lade die Seite neu.' }));
+  if (funde.some((f) => f.art === 'iban')) {
+    inhalt.push(neu('p', { className: 'klein', textContent: `Ob ein Konto dem richtigen Empfänger gehört, lässt sich hier nicht prüfen. Bankdaten: Quelle Deutsche Bundesbank, gültig bis ${ibanretter.bis.split('-').reverse().map(Number).join('.')}.` }));
+  }
+  if (!schreibt && funde.some((f) => f.art === 'ort')) {
+    inhalt.push(neu('p', { className: 'klein', textContent: 'Beim Notruf 112 die Koordinaten nennen. Den Ortscode kennt die Leitstelle nicht.' }));
+  }
+  ziel.replaceChildren(...inhalt);
+  ziel.hidden = !inhalt.length;
+}
+
+function fundkarte(f, schreibt) {
+  const karte = neu('div', { className: `fund ${f.stand}` }, neu('h2', { textContent: f.titel }), ...f.saetze.map((s) => neu('p', { textContent: s })));
+  if (f.ersatz.length > 1) karte.append(neu('p', { textContent: `${f.ersatz.length} Möglichkeiten, die wahrscheinlichste zuerst:` }));
+  for (const { text, grund } of f.ersatz) {
+    if (f.art === 'iban') karte.append(neu('p', {}, `${f.ersatz.length > 1 ? 'Möglich' : 'Vermutlich gemeint'}: `, neu('strong', { textContent: text })), neu('p', { textContent: `${grund}.` }));
+    // Nie von selbst ersetzen: Nur wer die Vorlage hat, kann den Vorschlag bestätigen.
+    if (schreibt) karte.append(neu('button', { type: 'button', textContent: f.ersatz.length > 1 ? 'Diese übernehmen' : 'Im Text ersetzen', onclick: () => ersetze(f, text) }));
+  }
+  if (f.ersatz.length) karte.append(neu('p', { textContent: schreibt ? 'Vergleiche den Vorschlag vorher mit der Vorlage.' : f.art === 'iban' ? 'Frag beim Empfänger nach, bevor du überweist.' : 'Frag im Zweifel nach.' }));
+  const werkzeug = neu('div', { className: 'knoepfe' });
+  if (f.kopie && !schreibt) {
+    const knopf = neu('button', { type: 'button', textContent: f.art === 'iban' ? 'IBAN kopieren' : 'Koordinaten kopieren' });
+    knopf.addEventListener('click', () => kopiere(f.kopie, knopf));
+    werkzeug.append(knopf);
+  }
+  if (f.karte) werkzeug.append(neu('a', { href: f.karte, target: '_blank', rel: 'noopener', textContent: 'Auf der Karte ansehen' }));
+  if (werkzeug.childElementCount) karte.append(werkzeug);
+  return karte;
+}
+
+function ersetze(f, ersatz) {
+  const feld = $('eingabe');
+  if (feld.value.slice(f.von, f.bis) !== f.roh) return; // der Text hat sich seit der Prüfung geändert
+  feld.setRangeText(ersatz, f.von, f.bis, 'end');
+  feld.focus();
+  schreibe();
+}
+
 // --- Ohne Netz: dienst.js legt die Seite auf dem Gerät ab, sobald sie fertig geladen ist. ---
 
 async function macheOffline() {
@@ -201,6 +300,7 @@ async function kopiere(text, knopf) {
 
 function zeige() {
   const liest = location.hash.length > 1;
+  if (liest) messung?.abbrechen();
   document.body.dataset.ansicht = liest ? 'lesen' : 'schreiben';
   $('lesen').hidden = !liest;
   $('schreiben').hidden = liest;

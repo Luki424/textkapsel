@@ -20,6 +20,8 @@
   <section class="eingabe">
     <label for="eingabe">Dein Text</label>
     <textarea id="eingabe" placeholder="Zum Beispiel eine Anleitung, die am Gerät hängen soll."></textarea>
+    <div class="standort"><button id="hier" type="button" aria-describedby="hierstand">Hier bin ich</button> <p id="hierstand" role="status">Setzt deinen Standort als Ortscode in den Text.</p></div>
+    <section class="funde" id="schreibfunde" aria-live="polite" aria-label="Im Text erkannt" hidden></section>
   </section>
   <section class="ausgabe" aria-label="QR-Code">
     <div id="leer">
@@ -44,6 +46,7 @@
 
 <main id="lesen" hidden>
   <article id="text" dir="auto" tabindex="-1"></article>
+  <section class="funde" id="lesefunde" aria-label="Im Text erkannt" hidden></section>
   <p id="lesefehler" class="fehler" role="alert"></p>
   <div class="knoepfe" id="lesewerkzeug" hidden>
     <button id="vorlesen" type="button" class="wichtig">Vorlesen</button>

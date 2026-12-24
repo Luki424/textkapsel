@@ -22,6 +22,16 @@ Beide Seiten kennen denselben deutschen Beispieltext (`vorwissen.txt`, 300 kB). 
 
 Die ersten beiden Texte wurden für dieses Projekt geschrieben, die übrigen sind Gesetze, Märchen und Gedichte. Für andere Textsorten und andere Sprachen sagt die Tabelle wenig aus.
 
+## Was die Seite im Text erkennt
+
+- **Ortscodes**, zum Beispiel `Ort NH3-T2B-SYX`: Beim Lesen erscheinen die Koordinaten zum Durchgeben, auch ohne Netz. Der Knopf „Hier bin ich“ setzt beim Schreiben den eigenen Standort ein, aber nur, wenn er auf höchstens 50 m genau gemessen ist.
+- **Deutsche IBANs:** Tippfehler fallen auf, bevor der QR-Code gedruckt wird.
+- **Akkus, Lampen und Solarmodule:** Angaben, die mit üblicher Technik nicht möglich sind, werden gemeldet. Dazu kommen Befundcodes aus dem Projekt [Patzercode](https://github.com/Luki424/patzercode).
+
+Alles rechnet auf dem Gerät, und ersetzt wird nur auf Knopfdruck.
+
+Grenzen: Orts- und Befundcodes zählen nur mit dem Wort davor. Erkannt werden nur deutsche IBANs und Orte in Deutschland samt Rand der Nachbarländer. Ob ein Konto dem richtigen Empfänger gehört, kann die Seite nicht prüfen. Leitstellen kennen den Ortscode nicht, beim Notruf also die Koordinaten nennen.
+
 ## Entwickeln
 
 Es braucht nur Node, keine Pakete.
@@ -29,6 +39,7 @@ Es braucht nur Node, keine Pakete.
 ```
 node --test            # alle Tests
 node testserver.mjs    # Seite im Heimnetz ausprobieren
+node bausteine-holen.mjs  # neue Fassung aus ../patzercode holen, danach dienst-anlegen.mjs
 node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf den Geräten die alte Fassung
 ```
 
@@ -41,4 +52,5 @@ node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf 
 
 - `vorwissen.txt` ist eine Auswahl aus den deutschen Sätzen des Sentence Collector von [Mozilla Common Voice](https://github.com/common-voice/common-voice), laut Projekt CC0.
 - Die Texte in `test/fremd/` sind gemeinfrei, siehe [QUELLEN.md](test/fremd/QUELLEN.md).
+- Die Dateien in `bausteine/` stammen aus dem Projekt Patzercode (MIT-Lizenz), die Bankliste von der Deutschen Bundesbank. Einzelheiten: [HERKUNFT.md](bausteine/HERKUNFT.md).
 - Für alles Übrige gibt es noch keine Lizenz, alle Rechte sind vorbehalten.

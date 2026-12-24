@@ -1,12 +1,21 @@
 // Hält die Seite auf dem Gerät bereit, damit sie auch ohne Netz läuft.
 // Diese Liste schreibt dienst-anlegen.mjs. Eine neue Liste ist eine neue Fassung der Seite.
-const FASSUNG = 'ba6962787332';
+const FASSUNG = 'af0fb5033938';
 const DATEIEN = {
-  '': '1477d3f37d82fb0cf7b380622ff9d6d10505ae2bb994d06a637bd3c981ea9b4b',
-  'stil.css': '5ff52fe1a399ad6ad5faddbb1920453ff0810beed9a0bdc262ceb155325b0fca',
+  '': '8c01235ddd69ff36c07f7fb8ec961bc8ccf550f05069c3bdb9269535c32fc1b4',
+  'stil.css': '8508c79d442444ac54ce4d31f945f5a0d0d47f1eb011935379724ba672ce9c8b',
   'symbol.svg': 'e761356823065ba24e32ded342205fb364d8622f50cbb56d7230791c9412331a',
-  'seite.js': '630d3ae9fc104e802a9390799dddff2a36b7786168a8ee330234e92c4cebeced',
+  'seite.js': 'e084dc508f39b42e6d1d1dcc226518cfe73f786f2d45895aab9b36b456fbf4d0',
   'stimme.js': '1383b1652338243fe0b5862984ed408ece22ce64aa2dbf50277336bbe23eaece',
+  'standort.js': '63da688c19ce01ba9310a444dcb783516f444baedbe16fe835ea45a1959d92d2',
+  'bausteine.js': '28e552b9ee418dccede580319754d48dd0a65f963d4d8c43cd2c5195be990366',
+  'bausteine/patzercode.js': 'a9afc08ca325c1727232339cf1a33a457b887bafabde4fd4da8964fb24b27493',
+  'bausteine/ortscode.js': '9f6ed12f7b8f3f592ad6a6cedfff72107eba7b8b4bda83237be8dada9e75e432',
+  'bausteine/kontopruefung.js': '6bf39ccb2876e4594e4b149ccc6205325e3529d2d1bb747f6b326577df34e3ec',
+  'bausteine/bankliste.js': '2a62b4dd76941e045eab2ac89ea80be983e0d9e22b4700c4fd31c1f032e41ea3',
+  'bausteine/ibanretter.js': 'df49708c14e849cb9da300e467b0da3f462880e60a260cf8c2ddea5ec18c6b77',
+  'bausteine/physikveto.js': '55349a90c3fb0f9a3eb33452a098bf346a9b3fa4e7968c662117ed29c596a666',
+  'bausteine/befundcode.js': 'a3e4e11d62d46f55bb6081f062de92249aa8917b7e6c444ce114daf4878091aa',
   'arbeiter.js': '24b383e0778747b87eac5e5b20e640e6271102e4ad1a70eab9fca0e5646b68cd',
   'code.js': 'd627cea052a5ef5084b0c244258572a5dfb824a7880ab4127d303db0608ee138',
   'basis43.js': '9e9c4db0eb5d39be739245746e1fd2c3c310aaf555742fb398f7713e0a08bd01',
