@@ -8,7 +8,24 @@ Gedacht für Anleitungen am Gerät, Tafeln am Wanderweg, Aushänge und Notizen. 
 
 ## Stand
 
-Versuch, noch nicht für dauerhafte Aushänge. Das Format kann sich noch ändern, dann werden alte Codes unlesbar. Nach dem ersten Besuch läuft die Seite auf demselben Gerät auch ohne Netz. Der allererste Besuch braucht Netz, und Browser können gespeicherte Seiten wieder löschen, Safari zum Beispiel nach längerer Zeit ohne Besuch.
+Versuch, noch nicht für dauerhafte Aushänge. Das Format kann sich noch ändern, dann werden alte Codes unlesbar.
+
+## Aufkleber machen
+
+Vorlage wählen oder selbst schreiben, dann drucken. Auf dem Blatt A4 stehen bis zu drei Größen zum Ausschneiden. Die Seite fragt nur: „Gibt es dort Handyempfang?“
+
+- **Ja, auch schwach:** Der Code öffnet eine kleine Leseseite. Sie ist gepackt rund 9 kB groß und lädt auch bei schwachem Netz. In Chrome mit gedrosseltem Netz (50 kbit/s) stand der Text nach gut 2 Sekunden da.
+- **Nein oder unsicher:** Der Code öffnet eine vorbereitete SMS, in der der ganze Text steht. Das geht ohne Netz und ohne diese Seite. Sie ist nur zum Lesen da, gesendet wird nichts, solange niemand auf Senden tippt.
+
+Grenzen:
+
+- Der erste Scan einer Leseseite braucht wenigstens schwaches Netz. Danach liest dasselbe Handy solche Codes auch ohne.
+- Safari löscht gespeicherte Seiten laut Berichten, wenn man Safari sieben Tage lang benutzt, ohne die Seite zu besuchen. Dann braucht der nächste Scan wieder Netz. Wo es keins gibt, passt der SMS-Code.
+- In die SMS passen nur kurze Texte, derzeit rund 280 Zeichen. Rechnen und Fristen zeigen kann sie nicht.
+- Auf den großen Aufkleber passen etwa 5.000 Zeichen, auf die kleineren weniger. Ist etwas zu lang, sagt die Seite das und schneidet nichts ab.
+- Texte mit Formel, Frist oder Ortscode öffnen die große Leseseite. Sie lädt beim ersten Mal deutlich länger, bei 50 kbit/s fast 40 Sekunden.
+
+Den Aufkleber vor dem Aufkleben immer einmal scannen. SVG, Link, Formeln und Ortscode gibt es unter „Mehr für Bastler“.
 
 ## Wie es funktioniert
 
@@ -34,7 +51,7 @@ Auswahlregel und Skript zum Nachmessen stehen in [vergleich.mjs](vergleich/vergl
 
 ## Was die Seite im Text erkennt
 
-- **Ortscodes**, zum Beispiel `Ort NH3-T2B-SYX`: Beim Lesen erscheinen die Koordinaten zum Durchgeben, auch ohne Netz. Der Knopf „Hier bin ich“ setzt beim Schreiben den eigenen Standort ein, aber nur, wenn er auf höchstens 50 m genau gemessen ist.
+- **Ortscodes**, zum Beispiel `Ort NH3-T2B-SYX`: Beim Lesen erscheinen die Koordinaten zum Durchgeben, auch ohne Netz. Der Knopf „Hier bin ich“ unter „Mehr für Bastler“ und in der Notfalltafel setzt den eigenen Standort ein, aber nur, wenn er auf höchstens 50 m genau gemessen ist.
 - **Deutsche IBANs:** Tippfehler fallen auf, bevor der QR-Code gedruckt wird.
 - **Akkus, Lampen und Solarmodule:** Angaben, die mit üblicher Technik nicht möglich sind, werden gemeldet. Dazu kommen Befundcodes aus dem Projekt [Patzercode](https://github.com/Luki424/patzercode).
 
@@ -63,7 +80,7 @@ Grenzen: Einheiten werden nur angezeigt, nicht umgerechnet. Ergebnisse sind geru
 
 ## Notfalltafel
 
-Der Knopf „Notfalltafel erstellen“ macht aus wenigen Angaben eine Seite A4 zum Aushängen, zum Beispiel für ein Vereinsheim, eine Hütte oder ein Ferienhaus. Ohne Handy lesbar sind 112, Name, Koordinaten, Anfahrt und was es vor Ort gibt. Im QR-Code stecken dieselben Angaben und auf Wunsch ein längerer Text, bis etwa 4.000 Zeichen.
+Die Vorlage „Notfalltafel“ unter „Aushang für einen Ort“ macht aus wenigen Angaben eine Seite A4 zum Aushängen, zum Beispiel für ein Vereinsheim, eine Hütte oder ein Ferienhaus. Ohne Handy lesbar sind 112, Name, Koordinaten, Anfahrt und was es vor Ort gibt. Im QR-Code stecken dieselben Angaben und auf Wunsch ein längerer Text, bis etwa 4.000 Zeichen.
 
 - Gedruckt wird nur mit gültigem Ortscode. Findet die Seite darin einen Tippfehler, muss der Vorschlag erst bestätigt werden.
 - Auf dem Papier steht auch das Datum der nächsten Prüfung, zwölf Monate nach „Geprüft am“. Ist es vorbei, meldet die Tafel das beim Scannen.
@@ -81,6 +98,7 @@ node --test            # alle Tests
 node testserver.mjs    # Seite im Heimnetz ausprobieren
 node vergleich/vergleich.mjs holen  # Texte für den Vergleich laden, danach ohne „holen“ messen
 node bausteine-holen.mjs  # neue Fassung aus ../patzercode holen, danach dienst-anlegen.mjs
+node blitz-anlegen.mjs    # nach jeder Änderung die kleine Leseseite l/ neu bauen, danach dienst-anlegen.mjs
 node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf den Geräten die alte Fassung
 ```
 
@@ -98,4 +116,5 @@ node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf 
 - `vorwissen.txt` ist eine Auswahl aus den deutschen Sätzen des Sentence Collector von [Mozilla Common Voice](https://github.com/common-voice/common-voice), laut Projekt CC0.
 - Die Texte in `test/fremd/` sind gemeinfrei, siehe [QUELLEN.md](test/fremd/QUELLEN.md).
 - Die Dateien in `bausteine/` stammen aus dem Projekt Patzercode (MIT-Lizenz), die Bankliste von der Deutschen Bundesbank. Einzelheiten: [HERKUNFT.md](bausteine/HERKUNFT.md).
+- Die Schriften Lexend und Source Sans 3 in `schrift/` stehen unter der SIL Open Font License, die Lizenztexte liegen daneben.
 - Für alles Übrige gibt es noch keine Lizenz, alle Rechte sind vorbehalten.

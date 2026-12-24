@@ -46,6 +46,7 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
 - Das letzte Zeichen muss ein Buchstabe oder eine Ziffer sein, weil manche Apps Satzzeichen am Linkende abschneiden.
 - QR-Code in zwei Abschnitten: Adresse im Byte-Modus, Daten im alphanumerischen Modus.
 - Alles hinter `#` schickt der Browser nicht an den Server. Der Inhalt bleibt also privat.
+- Daneben gibt es `…/textkapsel/l/#2<Daten>` für die Blitzseite: gleiches Verfahren, aber `blitz/starttext.txt` als Vorwissen.
 
 ## Schritte
 0. ✅ **Risiko zuerst:** Testseite mit QR-Codes, deren Link 500, 900, 1.500 und 3.000 Zeichen lang ist. Mit dem Handy scannen. Kommt der Link vollständig an? Erst danach weiterbauen.
@@ -72,8 +73,47 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    **Erledigt 24.12.2026:** `rechnen.js` (Regeln), `rechenanzeige.js` (Oberfläche), `rechnen.css`, `test/rechnen.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome 159 mit Vorlagen, Schreiben, Lesen ohne Netz und 320 bis 1.200 px Breite. **Offen:** Firefox, Safari, echte Handys.
 8. ✅ **Ehrlicher Vergleich** mit LZMA, brotli und zstd an 40 ausgelosten fremden Texten, jeweils allein und mit demselben Vorwissen.
    **Erledigt 24.12.2026:** `vergleich/vergleich.mjs` und `vergleich/ergebnis.json`. Die Textkapsel ist bei allen 40 Texten am kleinsten: 33 % kleiner als brotli allein, 10 % kleiner als LZMA mit demselben Vorwissen (je Text 5 bis 16 %). Öffentlich immer beide Zahlen nennen, sonst klingt der Vorsprung des Verfahrens größer, als er ist.
+9. ✅ **Aufkleber, Blitzseite und SMS-Code:** neue Startseite, in zwei Schritten zum Aufkleber.
+   **Erledigt 24.12.2026**, siehe die Abschnitte „Oberfläche und Aufkleber“, „Blitzseite“ und „SMS-Code“. Die Schreibseite aus Schritt 3 heißt jetzt „Mehr für Bastler“ (`#mehr`).
+   Geprüft in Chrome 159: beide Wege mit beiden Antworten, 320 bis 1.280 px, hell und dunkel, Tastatur, Kontraste ab 4,5, ausgeschalteter Server, alle sieben Codes aus dem Papiertest. 20 Druckblätter als PDF: immer genau eine Seite A4, und jeder Code ergibt mit zxing genau den Text. **Offen:** Firefox, Safari, echte Handys, Papier, Länge der SMS.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
+
+## Oberfläche und Aufkleber
+- Ansichten stehen in der Tabelle `ANSICHTEN` in `seite.js`: leer (Start), `#geraet` und `#ort` (Schreiben), `#drucken`, `#sms` (Ansicht der SMS), `#tafel`, `#mehr`, `#1…` (große Leseseite), `#2…` (Umleitung auf `l/`).
+- `aufkleber.js` (Regeln, mit Tests), `aufkleberseite.js` (Bedienung), `aufkleber.css`, `vorlagen.js`, `wahl.js` (welcher Code, welche Größen). Geteilt: `helfer.js`, `funde.js`, `absaetze.js`.
+- Gefragt wird nur nach dem Handyempfang. Die Technik dahinter nie zur Wahl stellen.
+- Kontakt-Code, Termin-Code und „Text lesbar aufs Blatt drucken“ hat Luki verworfen. Nicht wieder vorschlagen.
+- Drucken geht nur, solange `data-druckbar` am `body` steht. Jede Änderung am Text nimmt es sofort weg, und `codewerk` verwirft Codes, die zu einem älteren Text gehören.
+- Nie Text abschneiden und nie die Schrift unter die Entwurfsgröße drücken. Ist die Überschrift lang, rücken erst die Aufkleber zusammen, dann fällt die mittlere Größe weg, und die Seite sagt es. Höchstens 60 Zeichen Überschrift.
+- Lange Wörter trennt der Browser (`hyphens: auto`). Ein frisches Chrome-Profil hat dafür noch kein deutsches Wörterbuch und bricht ohne Strich um, auch beim Prüfen mit Playwright.
+- Vorlagen ersetzen eigenen Text erst nach einer Rückfrage auf der Seite. Gespeichert wird nichts.
+- Schriften liegen in `schrift/` und kommen nie von fremden Servern. Vor dem Ausmessen eines Druckblatts `schriften()` abwarten. Die große Leseseite nutzt absichtlich die Systemschrift, sonst teilen sich Schriften und Vorwissen das langsame Netz.
+- Gemessen an fremden Texten passen auf den großen Aufkleber 5.450 bis 5.850 Zeichen, auf den mittleren 1.700 bis 2.000, auf den kleinen 950 bis 1.150 (Blitzseite).
+
+## Blitzseite
+- `l/index.html` ist eine einzige Datei, gepackt rund 9 kB, erzeugt aus `blitz/`, `kapsel.js`, `basis43.js`, `link.js`, `stimme.js` und `absaetze.js`. Nie von Hand ändern.
+- Reihenfolge nach jeder Änderung: `node blitz-anlegen.mjs`, dann `node dienst-anlegen.mjs`, dann `node --test`.
+- `l/` ist ab dem ersten gedruckten Aufkleber eine Adresse für immer. Ordner nie umbenennen.
+- `blitz/starttext.txt` (3 kB) ist Teil des Formats, `blitz/pruefwerte.json` hält es fest. Nach dem ersten Druck beides nie mehr ändern.
+- Ihr Fach heißt `blitzkapsel-…` und nicht `textkapsel-…`, sonst räumt `dienst.js` es weg.
+- Texte mit Formel, Frist oder Ortscode gehen auf die große Leseseite, alle anderen auf die Blitzseite, auch lange.
+- Zwölf selbst geschriebene Anleitungen brauchen zusammen 10 % mehr Bytes als mit dem großen Vorwissen, längere Texte 20 bis 25 %.
+- Vom Öffnen bis zum Text, Chrome mit gedrosseltem Netz (Verzögerung 500, 300 und 100 ms), gepackt ausgeliefert, ohne Verbindungsaufbau über https, je eine Messung am 24.12.2026:
+
+| Netz | große Leseseite | Blitzseite |
+|---|---|---|
+| 50 kbit/s | 37,3 s | 2,2 s |
+| 200 kbit/s | 10,6 s | 0,8 s |
+| 1,5 Mbit/s | 2,3 s | 0,2 s |
+
+- **Offen:** mit dem Handy über Mobilfunk scannen, danach einen zweiten Aufkleber im Flugmodus.
+
+## SMS-Code
+- Aufbau: `SMSTO:0000:<Text>`, Leerzeile, „Nur lesen, nicht senden.“ Die 0000 ist keine echte Nummer. Gesendet wird nichts.
+- `HOECHSTENS` in `sms.js` steht auf 325 Bytes, dem längsten Code aus dem Handytest vom 24.12.2026. Umlaute zählen doppelt.
+- **Offen:** Handytest 5 mit A (645 Bytes), B (977) und C (1.304), im Flugmodus vom Bildschirm, mit iPhone und Android. Danach `HOECHSTENS` auf den längsten Wert setzen, der auf beiden vollständig ankam, und Datum und Ergebnis in den Kommentar schreiben. Die Zahl in der README mitziehen.
+- Rechnen und Fristen gehen in der SMS nicht, dafür gibt es eine Meldung.
 
 ## Bausteine
 - Dateien in `bausteine/` nie hier ändern, sondern im Projekt `patzercode`, dann `node bausteine-holen.mjs` und `node dienst-anlegen.mjs`. Erst `patzercode` veröffentlichen, dann hier, sonst stimmt die Herkunftsangabe nicht.
@@ -115,7 +155,7 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 ## Papiertest
 - `papiertest/papiertest.pdf`: zwei Seiten A4 zum Drucken bei 100 % und Ankreuzen, für zwei Handys. Seite 1 prüft, wie klein (A1 bis A4: 0,7 / 0,5 / 0,4 / 0,3 mm je Kästchen) und wie lang (B1 bis B3: 230, 1.899 und 5.100 Zeichen) ein Code sein darf. Seite 2: ohne Netz, wenig Licht, schräg, gebogen, Folie, Schmutz und der Standort im Freien.
 - Am 24.12.2026 vom PDF ausgelesen: Alle sieben Codes ergeben den richtigen Text, die Maße stimmen, und `code.js` erzeugt noch dieselben Links. B1 ist eine Rechenkapsel.
-- **Offen:** Ausdruck und Ergebnisse. Danach die Grenzen anpassen: `KAESTCHEN_MM` in `code.js` und `tafel.js` und `GRENZE_M` in `standort.js`. Kleiner als 0,5 mm nur, wenn A3 auch im Härtetest auf beiden Handys klappt.
+- **Offen:** Ausdruck und Ergebnisse. Danach die Grenzen anpassen: `KAESTCHEN_MM` in `code.js`, `tafel.js` und `wahl.js`, `KAESTCHEN_HOECHSTENS` in `aufkleber.js` und `GRENZE_M` in `standort.js`. Kleiner als 0,5 mm nur, wenn A3 auch im Härtetest auf beiden Handys klappt.
 - Das Blatt enthält gedruckte Codes. Bei einer neuen Formatversion braucht es ein neues Blatt.
 
 ## Vorlesen
@@ -133,6 +173,7 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - `vorwissen.txt`: zufällige Auswahl aus `sentence-collector.txt` (Deutsch) von Mozilla Common Voice, laut Projekt CC0. https://github.com/common-voice/common-voice
 - `messen.c`, `test/heizung.txt` und `test/stromausfall.txt`: für dieses Projekt geschrieben, wie der übrige Code noch ohne Lizenz.
 - `test/fremd/`: gemeinfrei, siehe `test/fremd/QUELLEN.md`.
+- `schrift/`: Lexend und Source Sans 3, SIL Open Font License, unverändert von Fontsource, Lizenztexte liegen daneben.
 - `bausteine/`: MIT-Lizenz, Bankliste von der Deutschen Bundesbank, siehe `bausteine/HERKUNFT.md`.
 - Der Name `textkapsel` war am 23.12.2026 in der GitHub-Suche frei.
 
