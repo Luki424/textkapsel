@@ -1,6 +1,6 @@
 // Notfalltafel: Formular, Vorschau und Drucken. Was gültig ist, entscheidet tafel.js.
 import { lade } from './bausteine.js';
-import { pruefeTafel, kapselText, codeBreite, alsDatum } from './tafel.js';
+import { pruefeTafel, kapselText, codeBreite, alsDatum, naechstePruefung } from './tafel.js';
 
 const $ = (id) => document.getElementById(id);
 const zahl = (n) => n.toLocaleString('de-DE');
@@ -102,6 +102,7 @@ export function richteTafelEin({ beauftrage, hierBinIch }) {
     setze('b-ost', ort?.ost, '00,00000 Ost');
     setze('b-ortscode', ort?.code, '…');
     setze('b-geprueft', datumGut && alsDatum(geprueft), '…');
+    setze('b-naechste', datumGut && naechstePruefung(geprueft), '…');
     $('b-anfahrt').replaceChildren(...anfahrt.map((schritt) => neu('li', { textContent: schritt })));
     $('b-findest').hidden = !funde.length;
     $('b-funde').replaceChildren(...funde.map(({ was, wo }) => neu('div', {}, neu('dt', { textContent: was }), neu('dd', { textContent: wo }))));

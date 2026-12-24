@@ -1,4 +1,5 @@
 // Notfalltafel: prüft die Angaben und macht daraus den Text für den QR-Code. Die Bedienung steht in tafelseite.js.
+import { lies } from './rechnen.js';
 
 const CODE_MM = 60;            // Breite des QR-Codes samt hellem Rand
 const CODE_HOECHSTENS_MM = 65; // mehr Platz hat das Blatt neben den Fundstellen nicht
@@ -10,6 +11,12 @@ const grad = (zahl) => zahl.toLocaleString('de-DE', { minimumFractionDigits: 5, 
 
 /** '2026-12-24' wird zu '24.12.2026'. */
 export const alsDatum = (iso) => iso.split('-').reverse().map(Number).join('.');
+
+// Diese Zeile rechnet die Leseseite aus. So meldet eine alte Tafel beim Scannen selbst, dass sie überfällig ist.
+const pruefzeile = (geprueft) => `Nächste Prüfung = ${geprueft.split('-').reverse().join('.')} + 12 Monate`;
+
+/** Dasselbe Datum für das Papier, vom selben Rechenweg wie auf der Leseseite. */
+export const naechstePruefung = (geprueft) => alsDatum(new Date(lies(pruefzeile(geprueft))[0].datum).toISOString().slice(0, 10));
 
 /**
  * stand: 'leer', 'gut', 'bestaetigen' (repariert, nur ein Vorschlag) oder 'fehler'.
@@ -82,7 +89,7 @@ export function kapselText({ name, ort, anfahrt, funde, langtext, geprueft }) {
     `Notruf 112. Diesen Ort nennen:\n${name}\n${ort.nord}\n${ort.ost}\nOrt ${ort.code}`,
     `So finden uns die Retter\n${anfahrt.map((schritt, i) => `${i + 1}. ${schritt}`).join('\n')}`,
     funde.length && `Das findest du hier\n${funde.map(({ was, wo }) => `${was}: ${wo}`).join('\n')}`,
-    `Geprüft am ${alsDatum(geprueft)}. Kein amtlicher Rettungspunkt.`,
+    `Geprüft am ${alsDatum(geprueft)}. Kein amtlicher Rettungspunkt.\n${pruefzeile(geprueft)}`,
     langtext,
   ].filter(Boolean).join('\n\n');
 }

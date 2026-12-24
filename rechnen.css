@@ -1,0 +1,14 @@
+/* Rechenkapsel: Name links, Wert rechts, Rechenweg klein darunter */
+.rechnung { margin-top: 1rem; }
+.rechnung h2 { margin: 0 0 .25rem; font: 600 1.1875rem/1.3 var(--schild); }
+.rechenzeile { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .15rem 1rem; padding: .6rem 0; border-bottom: 1px solid var(--rand); overflow-wrap: anywhere; }
+.rechenwert { font-weight: 700; font-variant-numeric: tabular-nums; }
+.rechenzeile input { width: 6.5em; min-height: 3rem; padding: .3rem .6rem; color: inherit; background: var(--flaeche); border: 2px solid var(--schrift); border-radius: 3px; font: inherit; text-align: right; }
+.rechenzeile small { flex: 1 0 100%; color: var(--leise); font-size: .9375rem; }
+.rechenzeile .rechenfehler { flex: 1 0 100%; }
+.rechenfehler, .ueberfaellig { color: var(--rot); font-weight: 600; }
+.rechenfehler:empty { display: none; }
+.rechentext { margin: 1rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rechenhinweis { margin-top: 1rem; color: var(--leise); font-size: .9375rem; }
+#lesen .rechnung { margin-top: 0; font-size: clamp(1.25rem, 1.05rem + 1vw, 1.5rem); line-height: 1.5; }
+#lesen .rechnung .rechenhinweis, #lesen .rechnung small { font-size: 1rem; }

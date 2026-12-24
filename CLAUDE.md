@@ -68,7 +68,9 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    **Erledigt 24.12.2026:** `bausteine.js` (Erkennung), `standort.js` (Messung), `bausteine/` (Kopien aus `patzercode`, siehe `HERKUNFT.md`), `bausteine-holen.mjs`, `test/bausteine.test.mjs`, `test/standort.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome mit Schreiben, Ersetzen, nachgestelltem Standort, Lesen ohne Netz und 320 bis 1.200 px Breite. **Offen:** Firefox, Safari, echte Handys: Standort im Freien messen und auf der Karte vergleichen, dann eine Kapsel im Flugmodus lesen.
 6. ✅ **Notfalltafel:** Der Knopf „Notfalltafel erstellen“ öffnet ein Formular (`#tafel`) mit Vorschau. Gedruckt wird genau eine Seite A4, die ohne Handy lesbar ist. Der QR-Code enthält alle Angaben und einen Langtext.
    **Erledigt 24.12.2026:** `tafel.js` (Regeln und Kapseltext), `tafelseite.js` (Bedienung), `tafel.css` (Formular und Druckblatt), `test/tafel.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome 159: PDF mit genau einer Seite, auch randvoll und mit breiter Ersatzschrift. Der QR-Code daraus ergibt mit zxing wieder genau den Text, auch in Graustufen mit 150 dpi. Dazu 320 px Breite, ohne Netz und die Grenze von 50 m. Auf Papier gedruckt (HP DeskJet Plus 4100, 0,57 mm je Kästchen) ließ sich der Code mit dem Handy scannen. **Offen:** kleinste Kästchen mit 0,5 mm auf Papier, Drucken aus Safari, Firefox und vom Handy.
-7. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
+7. ✅ **Rechenkapsel:** Ein Text kann rechnen und Fristen zeigen, zum Beispiel `Öl = Benzin * 1000 / 50 ml` und `Wartung = 15.05.2026 + 6 Monate`. Die Notfalltafel meldet damit beim Scannen, wenn ihre Prüfung überfällig ist.
+   **Erledigt 24.12.2026:** `rechnen.js` (Regeln), `rechenanzeige.js` (Oberfläche), `rechnen.css`, `test/rechnen.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome 159 mit Vorlagen, Schreiben, Lesen ohne Netz und 320 bis 1.200 px Breite. **Offen:** Firefox, Safari, echte Handys.
+8. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
 
@@ -94,9 +96,20 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - Text und QR-Code bleiben oben und seitlich mindestens 5 mm und unten 14 mm vom Papierrand weg. Ein HP DeskJet Plus 4100 druckt die untersten 12,7 mm nicht, und im PDF fällt das nicht auf.
 - Reicht der Platz nicht, schaltet `tafelseite.js` die engere Stufe `.eng` ein. Reicht auch die nicht, kommt eine Meldung. Nie abschneiden und die Schrift nie weiter verkleinern.
 - QR-Code: 60 mm mit Rand, höchstens 65 mm, mindestens 0,5 mm je Kästchen. Das reicht für etwa 4.000 Zeichen.
+- Die Zeile `Nächste Prüfung = TT.MM.JJJJ + 12 Monate` steht immer im QR-Code, das Datum auf dem Papier rechnet `naechstePruefung` mit demselben Code aus. Damit ist jede Tafel eine Rechenkapsel: Änderungen an `rechnen.js` immer auch mit Telefonnummern, Türcodes und Öffnungszeiten im Langtext prüfen.
 - Die 112 und die Pflichthinweise stehen fest in `index.html`. Kein Grün, kein weißes Kreuz und keine Nummern wie bei amtlichen Rettungspunkten.
 - Eine ausgehängte Tafel ist ein dauerhafter Aushang: Ab dann gelten die Regeln unter „Veröffentlichung“ für Format und Vorwissen.
 - Den Weg vom PDF zurück zum Text prüft kein Test im Projekt, weil das einen QR-Leser bräuchte. Nach Änderungen am Blatt in Chrome ein PDF erzeugen und den Code auslesen.
+
+## Rechenkapsel
+- Nie `eval` oder etwas Ähnliches. `rechnen.js` kennt nur Zahlen, Namen, Grundrechenarten und Runden.
+- Der Rechenweg bleibt beim Lesen immer sichtbar. Bei leerem Feld oder Teilen durch null steht „–“, nie ein alter Wert.
+- Gewöhnliche Texte dürfen nie zur Rechenkapsel werden. Neue Schreibweisen nur mit Gegenbeispielen in `test/rechnen.test.mjs`.
+- Gerechnet wird nur, wenn der Text eine Eingabe (`5?`) hat. Sonst zählen allein die Fristen. Vorher wurde auf einer Tafel aus „Öffnungszeiten = 9 - 17 Uhr“ der Wert „-8 Uhr“.
+- Zahlen mit einer Null davor (`0815`, `05321 / 4711`) sind nie eine Rechnung, und eine Zahl ohne Rechnung bleibt genau so stehen, wie sie geschrieben wurde.
+- Der Hinweis „Nicht für Medikamente verwenden“ bleibt stehen, und es gibt keine Vorlagen dafür.
+- Die Schreibweise nach dem ersten gedruckten Aufkleber nur noch erweitern, nie ändern. Sonst rechnen gedruckte Aufkleber falsch.
+- Einheiten werden nur angezeigt, nicht umgerechnet. Die Frist richtet sich nach der Uhr des Handys und erscheint erst beim Scannen.
 
 ## Vorlesen
 - `stimme.js` wählt die beste deutsche Stimme auf dem Gerät und lässt Apples acht blecherne Stimmen (Eddy, Flo, Großmutter …) weg. Bei mehreren gibt es eine Auswahl.

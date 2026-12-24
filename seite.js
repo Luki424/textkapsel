@@ -1,5 +1,6 @@
 import { deutsche, nurOnline, kurzname, abschnitte } from './stimme.js';
 import { untersuche, lade } from './bausteine.js';
+import { zeigeRechnung, zeigeVorlagen } from './rechenanzeige.js';
 import { miss, alsCode, setzeEin } from './standort.js';
 import { richteTafelEin } from './tafelseite.js';
 
@@ -56,7 +57,7 @@ function schreibe() {
   clearTimeout(wartezeit);
   clearTimeout(denkpause);
   // Erst prüfen, wenn das Tippen kurz ruht. Eine halbe IBAN ist noch kein Fehler.
-  denkpause = setTimeout(() => zeigeFunde($('schreibfunde'), text), text ? 800 : 0);
+  denkpause = setTimeout(() => { zeigeFunde($('schreibfunde'), text); zeigeRechnung($('schreibrechnung'), text, true); }, text ? 800 : 0);
   $('leer').hidden = text !== '';
   if (text === '') {
     nr++; // laufende Aufträge verwerfen
@@ -92,6 +93,7 @@ function speichere() {
 
 $('eingabe').addEventListener('input', schreibe);
 $('beispiel').addEventListener('click', () => { $('eingabe').value = BEISPIEL; schreibe(); $('eingabe').focus(); });
+zeigeVorlagen($('vorlagen'), (text) => { $('eingabe').value = text; schreibe(); $('eingabe').focus(); });
 $('speichern').addEventListener('click', speichere);
 $('linkkopieren').addEventListener('click', () => kopiere(aktuell.link, $('linkkopieren')));
 
@@ -139,10 +141,15 @@ $('zurtafel').addEventListener('click', () => { location.hash = 'tafel'; });
 
 // --- Lesen ---
 
+let rechnung = null;
+const lesetext = () => rechnung?.text() ?? $('text').textContent;
+
 function liesKapsel() {
   schweige();
   $('text').textContent = '';
   zeigeFunde($('lesefunde'), '');
+  rechnung = zeigeRechnung($('leserechnung'), '');
+  $('text').hidden = false;
   $('lesefehler').textContent = '';
   $('lesewerkzeug').hidden = true;
   $('stimmwahl').hidden = true;
@@ -157,8 +164,10 @@ function liesKapsel() {
     document.title = ergebnis.trim().split('\n')[0].slice(0, 60) || 'Textkapsel';
     $('lesewerkzeug').hidden = false;
     zeigeFunde($('lesefunde'), ergebnis);
+    rechnung = zeigeRechnung($('leserechnung'), ergebnis);
+    $('text').hidden = rechnung !== null;
     zeigeStimmen();
-    $('text').focus({ preventScroll: true });
+    $(rechnung ? 'leserechnung' : 'text').focus({ preventScroll: true });
     scrollTo(0, 0);
   });
 }
@@ -186,7 +195,7 @@ function schweige() {
 function liesVor() {
   // Ohne passende Stimme in der Liste entscheidet das Gerät.
   const stimme = stimmen.find((s) => s.voiceURI === $('stimme').value);
-  const stuecke = abschnitte($('text').textContent);
+  const stuecke = abschnitte(lesetext());
   stuecke.forEach((stueck, i) => {
     const ansage = new SpeechSynthesisUtterance(stueck);
     ansage.lang = 'de-DE';
@@ -208,7 +217,7 @@ $('stimme').addEventListener('change', () => {
   liesVor();
 });
 if (sprecher) sprecher.onvoiceschanged = zeigeStimmen; // manche Browser liefern die Liste erst später
-$('kopieren').addEventListener('click', () => kopiere($('text').textContent, $('kopieren')));
+$('kopieren').addEventListener('click', () => kopiere(lesetext(), $('kopieren')));
 addEventListener('pagehide', schweige);
 
 // --- Bausteine: Orte, IBANs und Technikangaben im Text prüfen, alles auf dem Gerät ---

@@ -11,6 +11,7 @@
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="tafel.css">
+<link rel="stylesheet" href="rechnen.css">
 </head>
 <body>
 <main id="schreiben" hidden>
@@ -23,12 +24,15 @@
     <label for="eingabe">Dein Text</label>
     <textarea id="eingabe" placeholder="Zum Beispiel eine Anleitung, die am Gerät hängen soll."></textarea>
     <div class="standort"><button id="hier" type="button" aria-describedby="hierstand">Hier bin ich</button> <p id="hierstand" role="status">Setzt deinen Standort als Ortscode in den Text.</p></div>
+    <section class="rechnung" id="schreibrechnung" aria-label="So rechnet deine Kapsel" hidden></section>
     <section class="funde" id="schreibfunde" aria-live="polite" aria-label="Im Text erkannt" hidden></section>
   </section>
   <section class="ausgabe" aria-label="QR-Code">
     <div id="leer">
       <p>Hier erscheint der QR-Code, sobald du etwas schreibst.</p>
       <button id="beispiel" type="button">Beispiel einsetzen</button>
+      <p>Oder ein Text, der rechnet und Fristen zeigt:</p>
+      <div class="knoepfe" id="vorlagen"></div>
     </div>
     <p id="schreibfehler" class="fehler" role="alert"></p>
     <div id="fertig" hidden>
@@ -69,7 +73,7 @@
       <p class="hilfe" id="t-langtext-hilfe">Zum Beispiel Hausanleitung oder Checkliste, bis etwa 4.000 Zeichen. Darf leer bleiben.</p>
       <textarea id="t-langtext" rows="6" aria-describedby="t-langtext-hilfe"></textarea></div>
     <div><label for="t-geprueft">Geprüft am</label>
-      <p class="hilfe" id="t-geprueft-hilfe">Der Tag, an dem jemand alle Angaben vor Ort geprüft hat.</p>
+      <p class="hilfe" id="t-geprueft-hilfe">Der Tag, an dem jemand alle Angaben vor Ort geprüft hat. Nach zwölf Monaten meldet die Tafel beim Scannen, dass die nächste Prüfung überfällig ist.</p>
       <input id="t-geprueft" type="date" min="2000-01-01" aria-describedby="t-geprueft-hilfe"></div>
   </section>
   <section class="vorschau" aria-label="Vorschau und Drucken">
@@ -91,7 +95,7 @@
           </div>
         </div>
         <footer>
-          <p><strong>Geprüft am <span id="b-geprueft"></span>.</strong> Kein amtlicher Rettungspunkt.</p>
+          <p><strong>Geprüft am <span id="b-geprueft"></span>. Nächste Prüfung: <span id="b-naechste"></span>.</strong> Kein amtlicher Rettungspunkt.</p>
           <p>Koordinaten bitte vor dem Aushängen auf der Karte prüfen.</p>
           <p>Beim Notruf die Koordinaten nennen, den Ortscode <span id="b-ortscode"></span> kennt die Leitstelle nicht.</p>
         </footer>
@@ -110,6 +114,7 @@
 
 <main id="lesen" hidden>
   <article id="text" dir="auto" tabindex="-1"></article>
+  <section class="rechnung" id="leserechnung" aria-label="Text zum Rechnen" tabindex="-1" hidden></section>
   <section class="funde" id="lesefunde" aria-label="Im Text erkannt" hidden></section>
   <p id="lesefehler" class="fehler" role="alert"></p>
   <div class="knoepfe" id="lesewerkzeug" hidden>

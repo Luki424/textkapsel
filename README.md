@@ -32,11 +32,31 @@ Alles rechnet auf dem Gerät, und ersetzt wird nur auf Knopfdruck.
 
 Grenzen: Orts- und Befundcodes zählen nur mit dem Wort davor. Erkannt werden nur deutsche IBANs und Orte in Deutschland samt Rand der Nachbarländer. Ob ein Konto dem richtigen Empfänger gehört, kann die Seite nicht prüfen. Leitstellen kennen den Ortscode nicht, beim Notruf also die Koordinaten nennen.
 
+## Texte, die rechnen
+
+Steht in einer Zeile ein Name, ein `=` und eine Formel, rechnet die Seite sie beim Lesen aus:
+
+```
+Benzin = 5? Liter
+Öl = Benzin * 1000 / 50 ml
+Säcke = aufrunden(Benzin / 2) Stück
+Wartung = 15.05.2026 + 6 Monate
+Haltbar = bis 31.03.2028
+```
+
+- `5?` ist eine Eingabe. Wer den Code scannt, kann sie ändern, und alles Weitere rechnet sich neu.
+- Erlaubt sind `+ - * /`, Klammern, `aufrunden`, `abrunden` und `runden`. Der Rechenweg bleibt sichtbar.
+- Fristen gehen mit Tagen, Wochen, Monaten und Jahren. Die Seite zeigt zum Beispiel „in 12 Tagen“ oder „seit 39 Tagen überfällig“.
+- Ohne Eingabe rechnet die Seite nur Fristen aus, ohne beides bleibt der Text, wie er ist.
+
+Grenzen: Einheiten werden nur angezeigt, nicht umgerechnet. Ergebnisse sind gerundet, ab 100 auf ganze Zahlen, ein Betrag von 149,97 € erscheint also als 150 €. Die Frist richtet sich nach der Uhr des Handys und erscheint erst beim Scannen, eine Erinnerung gibt es nicht. Prüf jede Formel vor dem Drucken von Hand. Nicht für Medikamente verwenden.
+
 ## Notfalltafel
 
 Der Knopf „Notfalltafel erstellen“ macht aus wenigen Angaben eine Seite A4 zum Aushängen, zum Beispiel für ein Vereinsheim, eine Hütte oder ein Ferienhaus. Ohne Handy lesbar sind 112, Name, Koordinaten, Anfahrt und was es vor Ort gibt. Im QR-Code stecken dieselben Angaben und auf Wunsch ein längerer Text, bis etwa 4.000 Zeichen.
 
 - Gedruckt wird nur mit gültigem Ortscode. Findet die Seite darin einen Tippfehler, muss der Vorschlag erst bestätigt werden.
+- Auf dem Papier steht auch das Datum der nächsten Prüfung, zwölf Monate nach „Geprüft am“. Ist es vorbei, meldet die Tafel das beim Scannen.
 - Passt der Text nicht auf eine Seite oder nicht in den QR-Code, sagt die Seite das und schneidet nichts ab.
 - Die Angaben bleiben auf dem Gerät und werden nicht gespeichert.
 

@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { pruefeOrt, pruefeTafel, kapselText, codeBreite } from '../tafel.js';
+import { pruefeOrt, pruefeTafel, kapselText, codeBreite, naechstePruefung } from '../tafel.js';
+import { alsText as rechne } from '../rechnen.js';
 import { finde } from '../bausteine.js';
 import { erstelle, lies } from '../code.js';
 import { Kapsel } from '../kapsel.js';
@@ -54,6 +55,23 @@ test('eine halb ausgefüllte Zeile wird gemeldet, mit ihrer Nummer im Formular',
   const nurWo = pruefe({ funde: [{ was: '', wo: 'im Flur' }] }).fehler;
   assert.deepEqual(nurWo.map(({ feld, zeile }) => ({ feld, zeile })), [{ feld: 'was', zeile: 0 }]);
   assert.match(nurWo[0].satz, /im Flur/);
+});
+
+test('Nächste Prüfung: zwölf Monate später, auf Papier und im Code dasselbe Datum', () => {
+  for (const [geprueft, soll, zeile] of [['2026-12-20', '20.12.2027', '20.12.2026'], ['2026-05-01', '1.5.2027', '01.05.2026'], ['2024-02-29', '28.2.2025', '29.02.2024']]) {
+    assert.equal(naechstePruefung(geprueft), soll);
+    const text = kapselText(pruefe({ geprueft }).angaben);
+    assert.ok(text.split('\n').includes(`Nächste Prüfung = ${zeile} + 12 Monate`), text);
+  }
+});
+
+test('Beim Scannen meldet die Tafel selbst, wenn sie zu alt ist, und ändert sonst nichts', () => {
+  const langtext = 'Arzt = 05321 / 4711\nTorcode = 0815\nÖffnungszeiten = 9 - 17 Uhr\nSchlüsselkasten = 4711';
+  const text = kapselText(pruefe({ langtext }).angaben);
+  const zeige = (tag) => rechne(text, new Map(), Date.parse(tag));
+  const erwarte = (satz) => text.replace('Nächste Prüfung = 20.12.2026 + 12 Monate', `Nächste Prüfung: ${satz}`);
+  assert.equal(zeige('2026-12-24'), erwarte('am 20.12.2027, in 361 Tagen'));
+  assert.equal(zeige('2028-01-01'), erwarte('seit 12 Tagen überfällig (20.12.2027)'));
 });
 
 test('Geprüft am: heute gilt, morgen und vertippte Jahre nicht', () => {
@@ -132,6 +150,7 @@ Defibrillator: im Flur links neben der Küche
 Strom aus: roter Schalter hinter der Eingangstür
 
 Geprüft am 20.12.2026. Kein amtlicher Rettungspunkt.
+Nächste Prüfung = 20.12.2026 + 12 Monate
 
 Heizung
 Der Druck soll zwischen 1 und 2 bar liegen.`);
@@ -141,7 +160,7 @@ test('ohne Fundstellen und Langtext bleiben keine leeren Überschriften stehen',
   const text = kapselText(pruefe({ funde: [], langtext: ' \n ' }).angaben);
   assert.doesNotMatch(text, /Das findest du hier/);
   assert.doesNotMatch(text, /\n\n\n|\s$/);
-  assert.match(text, /Kein amtlicher Rettungspunkt\.$/);
+  assert.match(text, /Kein amtlicher Rettungspunkt\.\nNächste Prüfung = 20\.12\.2026 \+ 12 Monate$/);
 });
 
 test('der Langtext bleibt Zeile für Zeile erhalten', () => {

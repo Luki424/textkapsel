@@ -82,7 +82,7 @@ textarea::placeholder { color: var(--leise); opacity: 1; }
 /* Lesen: groß und ruhig, auch bei schlechtem Licht */
 #lesen { max-width: 44rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 5vw, 2rem) 0; }
 #text { font-size: clamp(1.375rem, 1.1rem + 1.4vw, 1.75rem); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-#text:focus { outline: none; }
+#text:focus, #leserechnung:focus { outline: none; }
 #lesewerkzeug { position: sticky; bottom: 0; margin: 1.5rem 0 0; padding: .9rem 0 calc(.9rem + env(safe-area-inset-bottom)); background: var(--grund); }
 #lesewerkzeug button { flex: 1; min-height: 3.5rem; font-size: 1.25rem; }
 #stimmwahl { display: flex; align-items: center; gap: .75rem; padding: 1rem 0 .5rem; }

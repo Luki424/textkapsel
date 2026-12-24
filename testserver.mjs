@@ -17,7 +17,7 @@ const DATEIEN = new Map([
   ['schritt0/', 'schritt0/index.html'],
   ['schritt2/', 'schritt2/index.html'],
   ...['schritt0/codes.html', 'schritt0/testlink.js', 'schritt2/start.html',
-    'schritt2/pruefung.js', 'schritt2/pruefwerte.json', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'stimme.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'dienst.js', 'arbeiter.js', 'code.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt', 'test/heizung.txt', 'test/stromausfall.txt',
+    'schritt2/pruefung.js', 'schritt2/pruefwerte.json', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'stimme.js', 'rechnen.css', 'rechnen.js', 'rechenanzeige.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'dienst.js', 'arbeiter.js', 'code.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt', 'test/heizung.txt', 'test/stromausfall.txt',
     ...readdirSync(new URL('test/fremd/', import.meta.url)).filter((n) => n.endsWith('.txt')).map((n) => `test/fremd/${n}`),
   ].map((datei) => [datei, datei]),
 ]);
