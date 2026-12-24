@@ -14,13 +14,23 @@ Versuch, noch nicht für dauerhafte Aushänge. Das Format kann sich noch ändern
 
 Beide Seiten kennen denselben deutschen Beispieltext (`vorwissen.txt`, 300 kB). Ein Vorhersageverfahren lernt daraus, welches Zeichen wohl als Nächstes kommt, und speichert nur die Überraschungen. Es rechnet nur mit ganzen Zahlen, damit jeder Browser dieselben Bytes liefert.
 
-| Text | Original | brotli | Textkapsel |
-|---|---|---|---|
-| `test/heizung.txt` | 1.814 Bytes | 924 | 553 |
-| `test/stromausfall.txt` | 1.931 Bytes | 979 | 525 |
-| 18 Texte in `test/fremd/` | 20.077 Bytes | 10.100 | 5.908 |
+Verglichen an 40 ausgelosten Texten, 20 Kochrezepten und 20 Ortsbeschreibungen, zusammen 71.289 Bytes:
 
-Die ersten beiden Texte wurden für dieses Projekt geschrieben, die übrigen sind Gesetze, Märchen und Gedichte. Für andere Textsorten und andere Sprachen sagt die Tabelle wenig aus.
+| Packer | allein | mit demselben Beispieltext |
+|---|---|---|
+| brotli | 37.180 Bytes | 30.794 |
+| LZMA | 38.839 Bytes | 27.929 |
+| zstd | 38.878 Bytes | 30.904 |
+| **Textkapsel** | | **25.047** |
+
+Die Textkapsel war bei jedem der 40 Texte am kleinsten. Gegenüber brotli allein spart sie ein Drittel. Ein großer Teil davon kommt vom Beispieltext: Bekommt LZMA ihn auch, sind es noch gut 10 %.
+
+- Jeder Text wurde einzeln gepackt, bei den anderen Packern mit starken Einstellungen und ohne Kennung und Prüfsumme.
+- LZMA mit Beispieltext ist gerechnet: gemessen wurde, um wie viel die Packung wächst, wenn der Text dahinter steht.
+- Nicht verglichen sind Packer derselben Familie wie paq8 und Sprachmodelle. Sie packen vermutlich noch kleiner, brauchen aber mehr Zeit oder Speicher.
+- Für andere Textsorten und andere Sprachen sagt die Tabelle wenig aus.
+
+Auswahlregel und Skript zum Nachmessen stehen in [vergleich.mjs](vergleich/vergleich.mjs), die Einzelwerte in [ergebnis.json](vergleich/ergebnis.json). Die Texte stammen aus [Wikibooks](https://de.wikibooks.org) und [Wikivoyage](https://de.wikivoyage.org).
 
 ## Was die Seite im Text erkennt
 
@@ -69,6 +79,7 @@ Es braucht nur Node, keine Pakete.
 ```
 node --test            # alle Tests
 node testserver.mjs    # Seite im Heimnetz ausprobieren
+node vergleich/vergleich.mjs holen  # Texte für den Vergleich laden, danach ohne „holen“ messen
 node bausteine-holen.mjs  # neue Fassung aus ../patzercode holen, danach dienst-anlegen.mjs
 node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf den Geräten die alte Fassung
 ```
