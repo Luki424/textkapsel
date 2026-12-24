@@ -83,11 +83,11 @@ body[data-ansicht=tafel] #ohnenetz { max-width: 82rem; }
 
 @page tafel { size: A4 portrait; margin: 0; }
 @media print {
-  body[data-ansicht=tafel] { min-height: 0; background: #fff; }
+  body[data-ansicht=tafel] { page: tafel; min-height: 0; background: #fff; } /* page: weiter innen ergibt in Firefox leere Seiten */
   body[data-ansicht=tafel] > :not(#tafel), #tafel > :not(.vorschau, #t-sperre), .vorschau > :not(#rahmen) { display: none !important; }
   #tafel, .vorschau { display: block; max-width: none; margin: 0; padding: 0; }
   #rahmen { height: auto; overflow: visible; border: 0; }
-  #blatt { page: tafel; height: 296mm; min-height: 0; transform: none; break-inside: avoid; }
+  #blatt { height: 296mm; min-height: 0; transform: none; break-inside: avoid; }
   #blatt .b-mitte { padding-bottom: 0; }
   /* Ohne Freigabe kommt auch mit Strg+P keine Tafel aus dem Drucker. */
   body:not([data-druckbar]) #rahmen { display: none; }

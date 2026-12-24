@@ -155,11 +155,11 @@
 
 @page bogen { size: A4 portrait; margin: 0; }
 @media print {
-  body[data-ansicht=drucken] { min-height: 0; background: #fff; }
+  body[data-ansicht=drucken] { page: bogen; min-height: 0; background: #fff; } /* page: weiter innen ergibt in Firefox leere Seiten */
   body[data-ansicht=drucken] > :not(#drucken), #drucken > :not(#bogenrahmen, #d-sperre) { display: none !important; }
   #drucken { display: block; max-width: none; min-height: 0; margin: 0; padding: 0; }
   #bogenrahmen { height: auto; overflow: visible; visibility: visible; }
-  #bogen { page: bogen; height: 296mm; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #bogen { height: 296mm; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* Ohne Freigabe kommt auch mit Strg+P kein alter Aufkleber aus dem Drucker. */
   body:not([data-druckbar]) #bogenrahmen { display: none; }
   body:not([data-druckbar]) #d-sperre { display: block; color: #000; }

@@ -144,3 +144,13 @@ test('Absätze ohne Überschrift, für Text zwischen Rechenzeilen', () => {
   assert.deepEqual(arten('Kein Titel\n1. Eins', neu, false), ['p', 'punkt']);
   assert.deepEqual(arten('\n\nNach der Rechnung', neu, false), ['p']);
 });
+
+// Firefox beachtet page: nur am body. Weiter innen kommen der Seitenrand und leere Seiten dazu, gemessen in Firefox 162.
+test('das Druckblatt nennt seine Seite am body, sonst druckt Firefox leere Seiten', () => {
+  for (const [datei, ansicht, seite] of [['aufkleber.css', 'drucken', 'bogen'], ['tafel.css', 'tafel', 'tafel']]) {
+    const css = readFileSync(new URL(`../${datei}`, import.meta.url), 'utf8');
+    assert.ok(css.includes(`@page ${seite} { size: A4 portrait; margin: 0; }`), datei);
+    const regeln = [...css.matchAll(/^ *([^{}\n]+?) *\{([^{}]*[ ;]page: [^{}]*)\}/gm)].map(([, wer, was]) => [wer, /[ ;]page: *([\w-]+)/.exec(was)[1]]);
+    assert.deepEqual(regeln, [[`body[data-ansicht=${ansicht}]`, seite]], datei);
+  }
+});
