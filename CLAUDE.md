@@ -75,7 +75,7 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    **Erledigt 24.12.2026:** `vergleich/vergleich.mjs` und `vergleich/ergebnis.json`. Die Textkapsel ist bei allen 40 Texten am kleinsten: 33 % kleiner als brotli allein, 10 % kleiner als LZMA mit demselben Vorwissen (je Text 5 bis 16 %). Öffentlich immer beide Zahlen nennen, sonst klingt der Vorsprung des Verfahrens größer, als er ist.
 9. ✅ **Aufkleber, Blitzseite und SMS-Code:** neue Startseite, in zwei Schritten zum Aufkleber.
    **Erledigt 24.12.2026**, siehe die Abschnitte „Oberfläche und Aufkleber“, „Blitzseite“ und „SMS-Code“. Die Schreibseite aus Schritt 3 heißt jetzt „Mehr für Bastler“ (`#mehr`).
-   Geprüft in Chrome 159: beide Wege mit beiden Antworten, 320 bis 1.280 px, hell und dunkel, Tastatur, Kontraste ab 4,5, ausgeschalteter Server, alle sieben Codes aus dem Papiertest. 20 Druckblätter als PDF: immer genau eine Seite A4, und jeder Code ergibt mit zxing genau den Text. **Offen:** Firefox, Safari, Leseseite auf echten Handys, Papier.
+   Geprüft in Chrome 159: beide Wege mit beiden Antworten, 320 bis 1.280 px, hell und dunkel, Tastatur, Kontraste ab 4,5, ausgeschalteter Server, alle sieben Codes aus dem Papiertest. 20 Druckblätter als PDF: immer genau eine Seite A4, und jeder Code ergibt mit zxing genau den Text. Vom Papier und mit dem Handy am selben Tag von Luki geprüft, siehe unten. **Offen:** Firefox und Safari am PC, welche Handys und welche Aufklebergrößen Luki gescannt hat.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
 
@@ -107,7 +107,7 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 | 200 kbit/s | 10,6 s | 0,8 s |
 | 1,5 Mbit/s | 2,3 s | 0,2 s |
 
-- **Handytest 24.12.2026 mit der veröffentlichten Seite:** Über Mobilfunk las Luki den ersten Aufkleber sofort. Ein zweiter im Flugmodus ging erst beim zweiten Versuch. Wahrscheinlich war die Seite beim ersten Mal noch nicht gespeichert, nachgewiesen ist das am Handy nicht.
+- **Handytest 24.12.2026 mit der veröffentlichten Seite, vom Papier:** Über Mobilfunk las Luki den ersten Aufkleber sofort. Ein zweiter im Flugmodus ging erst beim zweiten Versuch. Wahrscheinlich war die Seite beim ersten Mal noch nicht gespeichert, nachgewiesen ist das am Handy nicht.
 - Gespeichert ist die Seite erst, wenn im gelben Kasten „Dein Handy kann solche Codes jetzt auch ohne Empfang lesen“ steht. Nachgestellt in Chrome dauert das nach dem Erscheinen des Textes 0,8 s (1,5 Mbit/s), 1,3 s (200 kbit/s) und 2,4 s (50 kbit/s). Flugmodus davor: Der nächste Scan scheitert. Beim nächsten Besuch mit Netz holt die Seite es nach.
 - Im Blockierungsmodus des iPhones geht es gar nicht: WebKit schaltet dort Service Worker, Cache API und Sprachausgabe ab (`disableInLockdownMode` in `UnifiedWebPreferences.yaml`, gelesen am 24.12.2026). Der Satz und der Knopf „Vorlesen“ fehlen dann. Am Gerät nicht geprüft.
 - Ohne Netz richtig prüfen: GitHub Pages erlaubt 10 Minuten Zwischenspeicher. So lange öffnet Chrome die Seite auch ohne den Dienst, und ein Test besteht zu Unrecht. Also vorher `Network.clearBrowserCache` und danach `fromServiceWorker()` abfragen.
@@ -115,7 +115,7 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 ## SMS-Code
 - Aufbau: `SMSTO:0000:<Text>`, Leerzeile, „Nur lesen, nicht senden.“ Die 0000 ist keine echte Nummer. Gesendet wird nichts.
 - `HOECHSTENS` in `sms.js` steht auf 1.304 Bytes, das sind rund 1.200 Zeichen Text. Umlaute zählen doppelt.
-- **Handytest 24.12.2026:** Luki hat im Flugmodus Codes mit 645, 977 und 1.304 Bytes vom Bildschirm gescannt, alle kamen vollständig an. Längere sind nicht getestet, also die Grenze ohne neuen Test nicht erhöhen. **Offen:** dieselbe Länge vom Papier.
+- **Handytest 24.12.2026:** Luki hat im Flugmodus Codes mit 645, 977 und 1.304 Bytes vom Bildschirm gescannt, alle kamen vollständig an. Längere sind nicht getestet, also die Grenze ohne neuen Test nicht erhöhen. Vom Papier ging am selben Tag ein Code mit 1.258 Bytes (großer Aufkleber, 0,64 mm je Kästchen).
 - Je länger die SMS, desto feiner der Code: Ab 426 Bytes fällt der kleine Aufkleber weg, ab 719 auch der mittlere.
 - Rechnen und Fristen gehen in der SMS nicht, dafür gibt es eine Meldung.
 
@@ -185,4 +185,5 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - Seit 23.12.2026 öffentlich unter https://luki424.github.io/textkapsel/. Konto und Projekt nie umbenennen oder löschen, sonst öffnen gedruckte Codes die Seite nicht mehr.
 - Eine eigene Domain geht später noch: GitHub Pages leitet die alte Adresse dorthin um. Vor dem Umstieg mit einem echten Code testen.
 - Noch ohne Lizenz, also alle Rechte vorbehalten. Offen ist, ob MIT folgt.
+- Luki hat am 24.12.2026 entschieden: Der Hinweis „noch nicht für dauerhafte Aushänge“ bleibt vorerst in der README.
 - Vor dem ersten dauerhaften Aushang: Papiertest, und danach Format und Vorwissen nie mehr ändern.
