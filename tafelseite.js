@@ -1,6 +1,6 @@
 // Notfalltafel: Formular, Vorschau und Drucken. Was gültig ist, entscheidet tafel.js.
 import { lade } from './bausteine.js';
-import { schriften } from './helfer.js';
+import { messbar } from './helfer.js';
 import { pruefeTafel, kapselText, codeBreite, alsDatum, naechstePruefung } from './tafel.js';
 
 const $ = (id) => document.getElementById(id);
@@ -142,7 +142,7 @@ export function richteTafelEin({ beauftrage, hierBinIch }) {
     sperre();
     try {
       await lade(['bausteine/patzercode.js', 'bausteine/ortscode.js']);
-      await schriften(); // vorher wäre die Höhe des Blatts falsch gemessen
+      await messbar(); // vorher wäre die Höhe des Blatts falsch gemessen
     } catch {
       if (meiner === lauf) zeigeStand([{ satz: 'Die Seite wurde nicht vollständig geladen. Prüfe die Verbindung und lade sie neu.' }]);
       return [];
@@ -160,6 +160,7 @@ export function richteTafelEin({ beauftrage, hierBinIch }) {
     zeigeStand(alle, 'Der QR-Code wird berechnet.');
     const text = kapselText(angaben);
     const antwort = await new Promise((fertig) => { beauftrage({ text, seite: location.origin + location.pathname }, fertig); });
+    await messbar(); // inzwischen kann die Druckansicht offen sein
     if (meiner !== lauf) return [];
     const zeichen = Array.from(text).length;
     const { mm, zuViel } = antwort.ergebnis ? codeBreite(antwort.ergebnis.kaestchen, zeichen) : {};

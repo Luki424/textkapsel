@@ -111,9 +111,11 @@ select { min-height: 3rem; padding: .4rem .8rem; color: inherit; background: var
 #ohnenetz { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem; color: var(--leise); }
 body:not([data-ansicht=mehr], [data-ansicht=tafel]) #ohnenetz { display: none; }
 
-#laden { position: fixed; left: 0; right: 0; bottom: 0; }
+#laden { position: fixed; left: 0; right: 0; bottom: 0; pointer-events: none; }
 #laden .wegweiser { width: calc(13.5rem + (100% - 13.5rem) * var(--anteil, 0)); white-space: nowrap; }
 body[data-ansicht=lesen] #laden { position: absolute; top: 38vh; bottom: auto; }
+/* Hier ist „Weiter“ der letzte Knopf. Der Balken läge genau darüber, deshalb nur eine schmale Linie. */
+body:is([data-ansicht=schreiben], [data-ansicht=drucken]) #laden .wegweiser { width: calc(100% * var(--anteil, 0)); height: 6px; min-height: 0; padding: 0; background: var(--schrift); clip-path: none; font-size: 0; }
 
 @media (max-width: 780px) {
   #mehr { grid-template: 'kopf' auto 'eingabe' auto 'ausgabe' auto / minmax(0, 1fr); }

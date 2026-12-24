@@ -43,5 +43,10 @@ export function sichere(svg, name) {
   setTimeout(() => URL.revokeObjectURL(adresse), 10000);
 }
 
-/** Vor dem Ausmessen eines Druckblatts abwarten: Mit der Ersatzschrift bricht der Text anders um. Fehlt eine Schrift, gilt die Ersatzschrift. */
-export const schriften = () => Promise.allSettled(['Lexend', "'Source Sans 3'"].map((name) => document.fonts.load(`600 1rem ${name}`)));
+/** Vor jedem Ausmessen eines Druckblatts abwarten.
+    Schriften: Mit der Ersatzschrift bricht der Text anders um. Fehlt eine Schrift, gilt die Ersatzschrift.
+    Druckansicht: Dort ist ein gesperrtes Blatt unsichtbar und misst 0 mm. Jeder Text würde scheinbar passen. */
+export async function messbar() {
+  await Promise.allSettled(['Lexend', "'Source Sans 3'"].map((name) => document.fonts.load(`600 1rem ${name}`)));
+  while (matchMedia('print').matches) await new Promise((weiter) => { setTimeout(weiter, 100); });
+}

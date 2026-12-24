@@ -1,19 +1,19 @@
 // Hält die Seite auf dem Gerät bereit, damit sie auch ohne Netz läuft.
 // Diese Liste schreibt dienst-anlegen.mjs. Eine neue Liste ist eine neue Fassung der Seite.
-const FASSUNG = 'b6dbedc93fe7';
+const FASSUNG = '10a8f82cc13b';
 const DATEIEN = {
   '': 'e5d826af330c16a66ee3d3bf2d352db9621b0ab6803b128514a35dce72ce0465',
-  'stil.css': 'ecca84bb6c7cb9d6647893e28fee7c60c0155c3878e973b6aff1bc3cb27d04f0',
+  'stil.css': '0a5985387d021ec9e0ad8224a0bb002df1be6aacb32345f48eee7ae255f4ff12',
   'tafel.css': '1dd0f28c9008ec5702d8e98a9bf17484687680778221b1e7e035d6a49cfc0177',
   'symbol.svg': 'e761356823065ba24e32ded342205fb364d8622f50cbb56d7230791c9412331a',
   'seite.js': '2b0f97ea798886534804cb5395d11a0f4de36765dba71fd7e3e14279216745fe',
   'tafel.js': 'a00bcc48af8f5a5351f7429f6f9a1e01c5d3e564c97b9f89e4fbf04bf03b35ce',
-  'tafelseite.js': '3e4814e012b0ea5f45a2127c6a4121ef1f62062875a1191e22b216047a701ca6',
+  'tafelseite.js': '0263c9cda2deb45ab94328ebfc8bdb98b896389845fd8b107bde3febcf5fa197',
   'aufkleber.css': '4755e3bd7155dc0d26af1a392962ae296b32e3b57a63031e9e1ea01a3382356d',
   'aufkleber.js': 'fb4e824e015ab22fbdc4395f6fd4227dba8ab18171125bf5c75598770f79c07b',
-  'aufkleberseite.js': 'c7c10534975accf98a1eb3124c8fdb553273f73885a10b7e4095dd61a3cb75ef',
+  'aufkleberseite.js': 'e9f29fa731ecb5183d8748a7430068f4b54fd9b016aff05b1089cf04427d077a',
   'funde.js': '59d43146d4fc44be1fa34acb36ab5af2f330bba3b4090788aa90a08dbded8c02',
-  'helfer.js': '56059007f29542ad0b80c0fea6abb938ec290916ac0462d1686b231d5b5457dd',
+  'helfer.js': '88a5dcb903a66a10b8c2d5a9a08ac6fae57c479a390f6cb94184c5e754496f7d',
   'absaetze.js': '41ca5f6284d46cf94b2bcc7569c87c4413394f4e8672137109eda664813aa721',
   'stimme.js': '1383b1652338243fe0b5862984ed408ece22ce64aa2dbf50277336bbe23eaece',
   'rechnen.css': '4ed9db4ea0a9c444b8247fc276457e1fb4241b26e2a3ff7018cfc5973c463016',

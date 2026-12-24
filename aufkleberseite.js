@@ -4,7 +4,7 @@ import { GERAET, ORT, alsText } from './vorlagen.js';
 import { waehle } from './wahl.js';
 import { nachricht } from './sms.js';
 import { zeigeFunde } from './funde.js';
-import { neu, zeichen, alsBild, kopiere, sichere, schriften } from './helfer.js';
+import { neu, zeichen, alsBild, kopiere, sichere, messbar } from './helfer.js';
 
 const $ = (id) => document.getElementById(id);
 const DENKPAUSE = 500; // erst prüfen, wenn das Tippen kurz ruht
@@ -198,7 +198,7 @@ export function richteAufkleberEin({ beauftrage }) {
 
   async function zeigeAufkleber() {
     const code = fertig;
-    await schriften();
+    await messbar();
     if (code !== fertig || document.body.dataset.ansicht !== 'drucken') return;
     const titel = stand().titel.trim();
     document.title = `Aufkleber ${titel}`; // so heißt auch das PDF
