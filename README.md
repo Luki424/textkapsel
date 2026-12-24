@@ -19,7 +19,7 @@ Vorlage wählen oder selbst schreiben, dann drucken. Auf dem Blatt A4 stehen bis
 
 Grenzen:
 
-- Der erste Scan einer Leseseite braucht wenigstens schwaches Netz. Danach liest dasselbe Handy solche Codes auch ohne.
+- Der erste Scan einer Leseseite braucht wenigstens schwaches Netz. Danach liest dasselbe Handy solche Codes auch ohne, sobald im gelben Kasten „Dein Handy kann solche Codes jetzt auch ohne Empfang lesen“ steht. Das dauert meist ein bis drei Sekunden. Im Blockierungsmodus des iPhones speichert Safari die Seite nicht.
 - Safari löscht gespeicherte Seiten laut Berichten, wenn man Safari sieben Tage lang benutzt, ohne die Seite zu besuchen. Dann braucht der nächste Scan wieder Netz. Wo es keins gibt, passt der SMS-Code.
 - In die SMS passen rund 1.200 Zeichen. Rechnen und Fristen zeigen kann sie nicht.
 - Auf den großen Aufkleber passen etwa 5.000 Zeichen, auf die kleineren weniger. Ist etwas zu lang, sagt die Seite das und schneidet nichts ab.

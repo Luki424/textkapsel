@@ -63,7 +63,7 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    Die Seite baut den Link aus ihrer eigenen Adresse. Codes aus dem Testserver zeigen also ins Heimnetz und sind nur zum Ausprobieren.
 4. ✅ **Offline:** Service Worker, damit die Leseseite nach dem ersten Besuch ohne Netz läuft.
    **Erledigt 23.12.2026:** `dienst.js` legt alle Dateien samt Prüfsummen auf dem Gerät ab. **Nach jeder Änderung an der Seite `node dienst-anlegen.mjs` ausführen**, sonst schlägt ein Test fehl und die Geräte behalten die alte Fassung. Geprüft in Chrome und WebKit mit ausgeschaltetem Server. **Offen:** echte Handys im Flugmodus.
-   Grenzen: Der erste Besuch braucht Netz. Safari löscht gespeicherte Seiten laut Berichten nach 7 Tagen Nutzung ohne Besuch der Seite. Ob es im Blockierungsmodus geht, ist unklar.
+   Grenzen: Der erste Besuch braucht Netz. Safari löscht gespeicherte Seiten laut Berichten nach 7 Tagen Nutzung ohne Besuch der Seite. Im Blockierungsmodus geht es nicht, siehe „Blitzseite“.
    Der Speicher gilt für alle Seiten unter `luki424.github.io`: nur Fächer anfassen, die mit `textkapsel-` beginnen.
 5. ✅ **Bausteine:** Die Seite erkennt im Text Ortscodes, deutsche IBANs, Befundcodes und Angaben zu Akkus, Lampen und Solarmodulen. „Hier bin ich“ setzt den eigenen Standort als Ortscode ein.
    **Erledigt 24.12.2026:** `bausteine.js` (Erkennung), `standort.js` (Messung), `bausteine/` (Kopien aus `patzercode`, siehe `HERKUNFT.md`), `bausteine-holen.mjs`, `test/bausteine.test.mjs`, `test/standort.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome mit Schreiben, Ersetzen, nachgestelltem Standort, Lesen ohne Netz und 320 bis 1.200 px Breite. **Offen:** Firefox, Safari, echte Handys: Standort im Freien messen und auf der Karte vergleichen, dann eine Kapsel im Flugmodus lesen.
@@ -107,7 +107,10 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 | 200 kbit/s | 10,6 s | 0,8 s |
 | 1,5 Mbit/s | 2,3 s | 0,2 s |
 
-- **Offen:** mit dem Handy über Mobilfunk scannen, danach einen zweiten Aufkleber im Flugmodus.
+- **Handytest 24.12.2026 mit der veröffentlichten Seite:** Über Mobilfunk las Luki den ersten Aufkleber sofort. Ein zweiter im Flugmodus ging erst beim zweiten Versuch. Wahrscheinlich war die Seite beim ersten Mal noch nicht gespeichert, nachgewiesen ist das am Handy nicht.
+- Gespeichert ist die Seite erst, wenn im gelben Kasten „Dein Handy kann solche Codes jetzt auch ohne Empfang lesen“ steht. Nachgestellt in Chrome dauert das nach dem Erscheinen des Textes 0,8 s (1,5 Mbit/s), 1,3 s (200 kbit/s) und 2,4 s (50 kbit/s). Flugmodus davor: Der nächste Scan scheitert. Beim nächsten Besuch mit Netz holt die Seite es nach.
+- Im Blockierungsmodus des iPhones geht es gar nicht: WebKit schaltet dort Service Worker, Cache API und Sprachausgabe ab (`disableInLockdownMode` in `UnifiedWebPreferences.yaml`, gelesen am 24.12.2026). Der Satz und der Knopf „Vorlesen“ fehlen dann. Am Gerät nicht geprüft.
+- Ohne Netz richtig prüfen: GitHub Pages erlaubt 10 Minuten Zwischenspeicher. So lange öffnet Chrome die Seite auch ohne den Dienst, und ein Test besteht zu Unrecht. Also vorher `Network.clearBrowserCache` und danach `fromServiceWorker()` abfragen.
 
 ## SMS-Code
 - Aufbau: `SMSTO:0000:<Text>`, Leerzeile, „Nur lesen, nicht senden.“ Die 0000 ist keine echte Nummer. Gesendet wird nichts.
