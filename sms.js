@@ -7,8 +7,11 @@ const RAND = 4;
 const SCHLUSS = 'Nur lesen, nicht senden.';
 export const HOECHSTENS = 325; // Bytes, so lang war der längste SMS-Code im Handytest vom 24.12.2026
 
-/** Aufbau wie im Handytest. Die 0000 ist keine echte Nummer. Der Schlusssatz steht unten, wo die Schreibmarke blinkt. */
-export const alsSms = (text) => `SMSTO:0000:${text.trim().replace(/\r\n|\r/g, '\n')}\n\n${SCHLUSS}`;
+/** Was in der SMS steht. Der Schlusssatz steht unten, wo die Schreibmarke blinkt. */
+export const nachricht = (text) => `${text.trim().replace(/\r\n|\r/g, '\n')}\n\n${SCHLUSS}`;
+
+/** Aufbau wie im Handytest. Die 0000 ist keine echte Nummer. */
+export const alsSms = (text) => `SMSTO:0000:${nachricht(text)}`;
 
 const laenge = (s) => new TextEncoder().encode(s).length;
 

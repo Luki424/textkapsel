@@ -3,7 +3,6 @@
 #tafel { max-width: 82rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.5rem); display: grid; gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
   grid-template: 'kopf kopf' auto 'formular vorschau' 1fr / minmax(0, 1fr) minmax(0, 1fr); }
 #tafel > header { grid-area: kopf; }
-#tafel > header h1 { margin-top: .5rem; }
 #zurtafel { margin-top: 1rem; }
 
 .formular { grid-area: formular; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-content: start; }
@@ -19,7 +18,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font: 600 1.125rem/1.3 var(--schild); }
 .fundzeile { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) auto; gap: .6rem; align-items: end; margin-top: .6rem; }
 .fundzeile label { font-size: 1rem; }
-.fundzeile input { margin-top: .2rem; font-family: system-ui, sans-serif; font-weight: 400; }
+.fundzeile input { margin-top: .2rem; font-family: var(--lauf); font-weight: 400; }
 #t-mehr { margin-top: .9rem; }
 .ort { display: grid; gap: .5rem; justify-items: start; font-variant-numeric: tabular-nums; }
 .ort.bestaetigen { padding: .9rem 1.1rem; background: var(--flaeche); border: 2px solid var(--rot); border-radius: 3px; }
@@ -34,7 +33,7 @@ body[data-ansicht=tafel] #ohnenetz { max-width: 82rem; }
 /* Das Blatt ist immer 210 mm breit und wird für die Vorschau nur verkleinert gezeigt. So bricht der Text wie im Druck um. */
 #rahmen { height: var(--hoehe, auto); overflow: hidden; border: 1px solid var(--rand); }
 #blatt { --code: 60mm; display: flex; flex-direction: column; width: 210mm; min-height: 296mm; color: #000; background: #fff; color-scheme: light;
-  font: 5.2mm/7.2mm system-ui, sans-serif; text-rendering: geometricPrecision; overflow-wrap: anywhere;
+  font: 5.2mm/7.2mm var(--lauf); text-rendering: geometricPrecision; overflow-wrap: anywhere;
   transform: scale(var(--mass, 1)); transform-origin: 0 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 #blatt :is(h2, h3, p, ol, dl, dd, figure) { margin: 0; }
 #blatt .leer { opacity: .35; }

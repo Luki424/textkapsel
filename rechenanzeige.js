@@ -1,4 +1,5 @@
 // Zeigt eine Rechenkapsel: Felder zum Ändern, Ergebnisse, Fristen und immer auch den Rechenweg.
+import { gliedere } from './absaetze.js';
 import { lies, zahl, alsFrist, alsWert, alsText, heute, VORLAGEN } from './rechnen.js';
 
 const neu = (art, eigenschaften = {}, ...inhalt) => {
@@ -55,7 +56,10 @@ export function zeigeRechnung(ziel, text, schreibt = false) {
   } else {
     const je = new Map(felder.filter((f) => f.art !== 'fehler').map((f) => [f.zeile, f]));
     let absatz = [];
-    const schliesse = () => { if (absatz.join('').trim()) ziel.append(neu('p', { className: 'rechentext', textContent: absatz.join('\n').replace(/^\n+|\s+$/g, '') })); absatz = []; };
+    const schliesse = () => {
+      if (absatz.join('').trim()) ziel.append(neu('div', { className: 'rechentext' }, ...gliedere(absatz.join('\n'), (art, ...inhalt) => neu(art, {}, ...inhalt), !ziel.childElementCount)));
+      absatz = [];
+    };
     text.split(/\r\n|\r|\n/).forEach((z, i) => {
       if (!je.has(i)) { absatz.push(z); return; }
       schliesse();

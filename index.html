@@ -3,20 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Ein QR-Code, der den ganzen Text selbst enthält.">
 <title>Textkapsel</title>
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="aufkleber.css">
 <link rel="stylesheet" href="tafel.css">
 <link rel="stylesheet" href="rechnen.css">
 </head>
 <body>
-<main id="schreiben" hidden>
+<svg hidden>
+  <symbol id="z-geraet" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 10h16 M8 7.5h.01 M12 7.5h4 M9 14.5a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></symbol>
+  <symbol id="z-ort" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5 M5.5 9.5V20h13V9.5 M10 20v-5.5h4V20"/></symbol>
+  <symbol id="z-weiter" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></symbol>
+  <symbol id="z-funkloch" viewBox="0 0 24 24"><path d="M4 18v-2 M9 18v-5 M14 18V9 M19 18V5 M3 3l18 18"/></symbol>
+  <symbol id="z-haken" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="z-kamera" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z M8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0"/></symbol>
+  <symbol id="z-drucker" viewBox="0 0 24 24"><path d="M7 9V4h10v5 M7 17H4V9h16v8h-3 M7 14h10v6H7z"/></symbol>
+  <symbol id="z-handy" viewBox="0 0 24 24"><path d="M7 3h10v18H7z M11 18h2"/></symbol>
+  <symbol id="z-senden" viewBox="0 0 24 24"><path d="M12 19V5 M6 11l6-6 6 6"/></symbol>
+</svg>
+
+<main id="start" hidden>
+  <p class="marke">Textkapsel</p>
   <header>
-    <h1>Textkapsel</h1>
+    <h1 tabindex="-1">Die ganze Anleitung steckt im Code</h1>
+    <p>Übliche QR-Codes öffnen nur eine Webseite. Fehlt der Empfang oder die Seite, steht man ohne Anleitung da.</p>
+  </header>
+  <section class="vergleich" aria-label="Vergleich">
+    <button id="empfang" type="button" role="switch" aria-checked="false"><span class="schalter"></span><span><span id="kein" aria-hidden="true">Kein </span>Empfang im Keller</span></button>
+    <div class="paar">
+      <div class="ueblich">
+        <p>Üblicher QR-Code <strong>Nur ein Link</strong></p>
+        <div class="handy" aria-live="polite">
+          <div id="linkda" class="anleitung" hidden><strong>Heizung entlüften</strong><span>1. Thermostat ganz aufdrehen.</span><span>2. Schüssel unter das Ventil halten.</span><span>3. Ventil öffnen.</span></div>
+          <div id="linkfort" class="fort"><svg class="zeichen" aria-hidden="true"><use href="#z-funkloch"/></svg><span>Keine Verbindung</span></div>
+        </div>
+      </div>
+      <div class="kapsel">
+        <p>Textkapsel <strong>Der ganze Text</strong></p>
+        <div class="handy"><div class="anleitung"><strong>Heizung entlüften</strong><span>1. Thermostat ganz aufdrehen.</span><span>2. Schüssel unter das Ventil halten.</span><span>3. Ventil öffnen.</span></div></div>
+      </div>
+    </div>
+    <p class="hilfe">Für Orte ohne Empfang gibt es einen Code, der gar keine Webseite öffnet.</p>
+  </section>
+  <nav aria-labelledby="wegfrage">
+    <h2 id="wegfrage">Was möchtest du aufhängen?</h2>
+    <a href="#geraet"><svg class="zeichen" aria-hidden="true"><use href="#z-geraet"/></svg><span><strong>Anleitung für ein Gerät</strong> Heizung, Motorsäge</span><svg class="zeichen" aria-hidden="true"><use href="#z-weiter"/></svg></a>
+    <a href="#ort"><svg class="zeichen" aria-hidden="true"><use href="#z-ort"/></svg><span><strong>Aushang für einen Ort</strong> Hütte, Vereinsheim</span><svg class="zeichen" aria-hidden="true"><use href="#z-weiter"/></svg></a>
+  </nav>
+  <p class="hilfe konto">Ohne Konto, ohne Abo.</p>
+  <p class="bastler"><a href="#mehr">Mehr für Bastler</a></p>
+</main>
+
+<main id="schreiben" class="schritt" hidden>
+  <div class="fortschritt"><a href="#">Zurück</a><span>Schritt 1 von 2</span><i class="getan"></i><i></i></div>
+  <h1 id="a-ueberschrift" tabindex="-1"></h1>
+  <div role="group" aria-labelledby="a-vorlagenname">
+    <p class="feldname" id="a-vorlagenname">Mit Vorlage anfangen</p>
+    <div class="auswahl" id="a-vorlagen"></div>
+    <div class="rueckfrage" id="a-rueckfrage" role="group" aria-labelledby="a-frage" hidden>
+      <p id="a-frage"></p>
+      <div class="auswahl"><button id="a-ersetzen" type="button">Ersetzen</button><button id="a-behalten" type="button">Meinen Text behalten</button></div>
+    </div>
+  </div>
+  <div>
+    <label class="feldname" for="a-titel">Überschrift</label>
+    <input id="a-titel" autocomplete="off" aria-describedby="a-titelfehler a-titelhilfe">
+    <p class="fehler" id="a-titelfehler" aria-live="polite"></p>
+    <p class="hilfe" id="a-titelhilfe">Steht groß auf dem Aufkleber.</p>
+    <div class="funde" id="a-titelfunde" aria-live="polite" hidden></div>
+  </div>
+  <div>
+    <label class="feldname" for="a-text" id="a-textname">Text</label>
+    <textarea id="a-text" aria-describedby="a-textfehler a-texthilfe"></textarea>
+    <p class="fehler" id="a-textfehler" aria-live="polite"></p>
+    <p class="hilfe" id="a-texthilfe">Der ganze Text kommt in den Code.</p>
+    <div class="funde" id="a-textfunde" aria-live="polite" hidden></div>
+  </div>
+  <div role="group" aria-labelledby="a-empfangfrage">
+    <p class="feldname" id="a-empfangfrage">Gibt es dort Handyempfang?</p>
+    <div class="auswahl zwei"><button id="a-ja" type="button">Ja, auch schwach</button><button id="a-nein" type="button">Nein oder unsicher</button></div>
+    <p class="hilfe" id="a-empfanghilfe" aria-live="polite"></p>
+  </div>
+  <button id="a-weiter" type="button" class="breit gelb">Weiter <svg class="zeichen" aria-hidden="true"><use href="#z-weiter"/></svg></button>
+</main>
+
+<main id="drucken" class="schritt" hidden>
+  <div class="fortschritt"><a id="d-zurueck" href="#geraet">Zurück</a><span>Schritt 2 von 2</span><i class="getan"></i><i class="getan"></i></div>
+  <div class="fertigkopf"><span id="d-haken" hidden><svg class="zeichen" aria-hidden="true"><use href="#z-haken"/></svg></span><h1 id="d-stand" tabindex="-1" aria-live="polite">Dein Aufkleber entsteht</h1></div>
+  <div id="d-fertig" hidden>
+    <div id="d-muster"></div>
+    <div class="knopfreihe">
+      <button id="d-drucken" type="button" class="breit gelb" disabled><svg class="zeichen" aria-hidden="true"><use href="#z-drucker"/></svg> Drucken</button>
+      <a id="d-ansehen" class="breit" rel="noopener"><svg class="zeichen" aria-hidden="true"><use href="#z-handy"/></svg> So sieht es auf dem Handy aus</a>
+    </div>
+    <section><h2>Vor dem Aufkleben</h2><div id="d-hinweise"></div></section>
+    <details><summary id="d-mehr">Mehr: Code sichern</summary>
+      <div class="auswahl"><button id="d-sichern" type="button">Code sichern (SVG)</button><button id="d-link" type="button">Link kopieren</button></div></details>
+  </div>
+  <div id="bogenrahmen" aria-hidden="true"><article id="bogen"></article></div>
+  <p id="d-sperre">Dieser Aufkleber ist noch nicht fertig. Warte, bis auf der Seite „Drucken“ freigegeben ist.</p>
+</main>
+
+<main id="sms" class="schritt" hidden>
+  <div class="fortschritt"><a href="#drucken">Zurück</a></div>
+  <h1 tabindex="-1">So sieht es auf dem Handy aus</h1>
+  <section class="smsbild" aria-label="Vorschau der SMS">
+    <div class="smskopf"><span>Abbrechen</span><strong>Neue Nachricht</strong></div>
+    <p class="smsan"><span>An:</span> 0000</p>
+    <div class="smsfeld"><p id="s-text"></p><span><svg class="zeichen" aria-hidden="true"><use href="#z-senden"/></svg></span></div>
+    <p class="tastatur" aria-hidden="true">Tastatur</p>
+  </section>
+  <p class="hilfe">Nur eine Ansicht, jedes Handy zeichnet die SMS etwas anders. Gesendet wird nichts, solange niemand auf Senden tippt.</p>
+</main>
+
+<main id="mehr" hidden>
+  <header>
+    <p><a href="#">Zurück</a></p>
+    <h1 tabindex="-1">Mehr für Bastler</h1>
     <p>Dein Text steckt vollständig im QR-Code. Er wird nirgends hochgeladen.</p>
     <button id="zurtafel" type="button">Notfalltafel erstellen</button>
   </header>
@@ -52,8 +160,8 @@
 
 <main id="tafel" hidden>
   <header>
-    <p><a href="#">Zurück zur Textkapsel</a></p>
-    <h1>Notfalltafel</h1>
+    <p><a href="#ort">Zurück</a></p>
+    <h1 tabindex="-1">Notfalltafel</h1>
     <p>Eine Seite A4 zum Aushängen, für Vereinsheim, Hütte oder Ferienhaus. Deine Angaben bleiben auf diesem Gerät und sind nach dem Schließen der Seite weg.</p>
   </header>
   <section class="formular" aria-label="Angaben">
@@ -122,13 +230,16 @@
     <button id="kopieren" type="button">Kopieren</button>
   </div>
   <p id="stimmwahl" hidden><label for="stimme">Stimme</label> <select id="stimme"></select></p>
-  <footer id="fuss">
-    <p>Dieser Text stammt aus dem QR-Code, nicht vom Betreiber der Seite.</p>
-    <p><a href="./">Eigene Kapsel schreiben</a></p>
-  </footer>
+  <section id="vorteil" hidden>
+    <h2>Dieser Text stand im Code</h2>
+    <p>Er lag auf keiner Webseite.<span class="ohnenetz" hidden> Dein Handy kann solche Codes jetzt auch ohne Empfang lesen.</span></p>
+    <p><a href="./">Eigenen Aufkleber machen</a></p>
+  </section>
+  <p id="fuss" hidden>Geschrieben hat ihn, wer den Aufkleber gemacht hat, nicht der Betreiber dieser Seite.</p>
+  <p id="lesestart" hidden><a href="./">Zur Startseite</a></p>
 </main>
 
-<p id="ohnenetz" role="status" hidden>Diese Seite funktioniert auf diesem Gerät jetzt auch ohne Netz.</p>
+<p id="ohnenetz" class="ohnenetz" role="status" hidden>Diese Seite funktioniert auf diesem Gerät jetzt auch ohne Netz.</p>
 <div id="laden" role="progressbar" aria-label="Wird vorbereitet" aria-valuemin="0" aria-valuemax="100" hidden><div class="wegweiser">Wird vorbereitet</div></div>
 <noscript><p class="fehler">Zum Lesen und Schreiben von Kapseln muss JavaScript eingeschaltet sein.</p></noscript>
 <script type="module" src="seite.js"></script>

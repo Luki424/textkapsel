@@ -1,5 +1,5 @@
 // Baut die Blitzseite: eine einzige kleine Datei zum Lesen (l/index.html) und ihren Dienst (l/dienst.js).
-// Nach jeder Änderung an blitz/, kapsel.js, basis43.js, link.js oder stimme.js ausführen:
+// Nach jeder Änderung an blitz/, kapsel.js, basis43.js, link.js, stimme.js oder absaetze.js ausführen:
 //   node blitz-anlegen.mjs, danach node dienst-anlegen.mjs
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,7 @@ function entkerne(quelle) {
 
 export function baue() {
   const starttext = `const STARTTEXT = ${JSON.stringify(lies('blitz/starttext.txt'))};`;
-  const skript = `\n'use strict';\n${[...['kapsel.js', 'basis43.js', 'link.js', 'stimme.js'].map((n) => entkerne(lies(n))), starttext, entkerne(lies('blitz/lesen.js'))].join('\n')}\n`;
+  const skript = `\n'use strict';\n${[...['kapsel.js', 'basis43.js', 'link.js', 'stimme.js', 'absaetze.js'].map((n) => entkerne(lies(n))), starttext, entkerne(lies('blitz/lesen.js'))].join('\n')}\n`;
   const stil = lies('blitz/stil.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n');
   if (/<\/script|<!--/i.test(skript)) throw new Error('Das Skript darf sein eigenes Ende nicht enthalten');
   const seite = setze(lies('blitz/seite.html'), {

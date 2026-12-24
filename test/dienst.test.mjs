@@ -64,12 +64,12 @@ test('alles, was die Seite lädt, steht in der Liste', () => {
   const sammle = (name) => {
     if (gefunden.has(name)) return;
     gefunden.add(name);
-    if (!/\.(html|js)$/.test(name)) return;
-    const muster = /(?:src|href)="([\w.-]+\.\w+)"|(?:from|Worker\(|fetch\()\s*'(?:\.\/)?([\w.-]+\.\w+)'/g;
-    for (const [, a, b] of lies(name).toString().matchAll(muster)) sammle(a ?? b);
+    if (!/\.(html|css|js)$/.test(name)) return;
+    const muster = /(?:src|href)="([\w.-]+\.\w+)"|(?:from|Worker\(|fetch\()\s*'(?:\.\/)?([\w.-]+\.\w+)'|url\(([\w./-]+)\)/g;
+    for (const [, a, b, c] of lies(name).toString().matchAll(muster)) sammle(a ?? b ?? c);
   };
   sammle('index.html');
-  assert.ok(gefunden.has('vorwissen.txt') && gefunden.has('stimme.js'), [...gefunden].join());
+  assert.ok(gefunden.has('vorwissen.txt') && gefunden.has('stimme.js') && gefunden.has('schrift/lexend.woff2'), [...gefunden].join());
   for (const name of gefunden) assert.ok(quelle.includes(`'${name === 'index.html' ? '' : name}': '`), name);
 });
 
@@ -117,4 +117,9 @@ test('eine neue Fassung übernimmt erst, wenn die Seite es sagt', async () => {
   assert.equal(d.uebernommen(), false);
   await d.melde('message', { data: 'übernimm' });
   assert.equal(d.uebernommen(), true);
+});
+
+test('der Testserver liefert alles aus, was der Dienst ablegt', () => {
+  const server = lies('testserver.mjs').toString();
+  for (const [, name] of quelle.matchAll(/^ {2}'([^']+)': '/gm)) assert.ok(server.includes(`'${name}'`), name);
 });

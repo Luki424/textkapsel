@@ -3,25 +3,14 @@
 import { Kapsel } from '../kapsel.js';
 import { lies } from '../link.js';
 import { deutsche, nurOnline, abschnitte } from '../stimme.js';
+import { gliedere } from '../absaetze.js';
 
 const $ = (id) => document.getElementById(id);
 const neu = (art, ...inhalt) => { const e = document.createElement(art); e.append(...inhalt); return e; }; // immer als Text, nie als HTML
 let text = '';
 
-/** Die erste Zeile wird zur Überschrift, „1.“ und „-“ zu Punkten. Verändert wird am Text nichts. */
 function zeige() {
-  const zeilen = text.trim().split(/\r\n|\r|\n/);
-  const teile = zeilen[0].length <= 80 ? [neu('h1', zeilen.shift())] : [];
-  let absatz = false;
-  for (const zeile of zeilen) {
-    if (!zeile.trim()) { absatz = true; continue; }
-    const punkt = /^(\d{1,2}[.)]|[-–•*])\s+(.*)$/.exec(zeile);
-    const e = punkt ? neu('p', neu('span', punkt[1]), neu('span', punkt[2])) : neu('p', zeile);
-    e.className = `${punkt ? 'punkt' : ''}${absatz ? ' absatz' : ''}`;
-    absatz = false;
-    teile.push(e);
-  }
-  $('text').replaceChildren(...teile);
+  $('text').replaceChildren(...gliedere(text, neu));
   document.title = text.trim().split('\n')[0].slice(0, 60) || 'Textkapsel';
 }
 

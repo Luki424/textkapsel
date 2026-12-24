@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const NAMEN = ['', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'stimme.js', 'rechnen.css', 'rechnen.js', 'rechenanzeige.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'arbeiter.js', 'code.js', 'link.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt', 'blitz/starttext.txt', 'l/', 'sms.js', 'wahl.js', 'vorlagen.js', 'schrift/lexend.woff2', 'schrift/source-sans-3.woff2'];
+const NAMEN = ['', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'aufkleber.css', 'aufkleber.js', 'aufkleberseite.js', 'funde.js', 'helfer.js', 'absaetze.js', 'stimme.js', 'rechnen.css', 'rechnen.js', 'rechenanzeige.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'arbeiter.js', 'code.js', 'link.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt', 'blitz/starttext.txt', 'l/', 'sms.js', 'wahl.js', 'vorlagen.js', 'schrift/lexend.woff2', 'schrift/source-sans-3.woff2'];
 const ENDE = '// --- Ende der Liste ---\n';
 
 const datei = (name) => new URL(/^$|\/$/.test(name) ? `${name}index.html` : name, import.meta.url);

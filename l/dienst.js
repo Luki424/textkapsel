@@ -1,7 +1,7 @@
 // Hält die Blitzseite auf dem Gerät bereit, damit sie auch ohne Netz läuft. Erzeugt von blitz-anlegen.mjs.
 // Das Fach heißt absichtlich nicht „textkapsel-…“: Solche Fächer räumt der Dienst der großen Seite weg.
 const EIGENE = 'blitzkapsel-';
-const SUMME = '85d37f7cc0534998dcf1df337d20c3e5cbcd4b5dc3aa4a5e6f5c56f1bfb0babe';
+const SUMME = 'efaa2ecd56d61b6b8b25117bfa2433ddcde1dcc566d603cfc197a685be0d3d1a';
 const FACH = EIGENE + SUMME.slice(0, 12);
 
 /** Passt die Seite nicht zur Summe, bleibt es bei der bisherigen Fassung. */

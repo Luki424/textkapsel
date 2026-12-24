@@ -1,5 +1,6 @@
 // Notfalltafel: Formular, Vorschau und Drucken. Was gültig ist, entscheidet tafel.js.
 import { lade } from './bausteine.js';
+import { schriften } from './helfer.js';
 import { pruefeTafel, kapselText, codeBreite, alsDatum, naechstePruefung } from './tafel.js';
 
 const $ = (id) => document.getElementById(id);
@@ -141,6 +142,7 @@ export function richteTafelEin({ beauftrage, hierBinIch }) {
     sperre();
     try {
       await lade(['bausteine/patzercode.js', 'bausteine/ortscode.js']);
+      await schriften(); // vorher wäre die Höhe des Blatts falsch gemessen
     } catch {
       if (meiner === lauf) zeigeStand([{ satz: 'Die Seite wurde nicht vollständig geladen. Prüfe die Verbindung und lade sie neu.' }]);
       return [];

@@ -214,7 +214,8 @@ test('die Tafel sendet und speichert nichts und setzt nie HTML ein', () => {
 });
 
 test('die Sicherheitsregeln der Seite sind nicht gelockert', () => {
-  assert.ok(datei('../index.html').includes(`content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"`));
+  assert.ok(datei('../index.html').includes(`content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"`));
+  assert.ok(!/ style=|<style|<script>/.test(datei('../index.html'))); // die Regeln würden das ohnehin sperren
 });
 
 test('auf dem Blatt stehen immer die Hinweise und die 112', () => {

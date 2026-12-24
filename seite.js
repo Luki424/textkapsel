@@ -1,8 +1,13 @@
 import { deutsche, nurOnline, kurzname, abschnitte } from './stimme.js';
-import { untersuche, lade } from './bausteine.js';
+import { lade } from './bausteine.js';
+import { zeigeFunde } from './funde.js';
+import { neu, kopiere, sichere, alsBild } from './helfer.js';
+import { gliedere } from './absaetze.js';
+import { dateiname } from './aufkleber.js';
 import { zeigeRechnung, zeigeVorlagen } from './rechenanzeige.js';
 import { miss, alsCode, setzeEin } from './standort.js';
 import { richteTafelEin } from './tafelseite.js';
+import { richteAufkleberEin } from './aufkleberseite.js';
 
 const $ = (id) => document.getElementById(id);
 const zahl = (n) => n.toLocaleString('de-DE');
@@ -46,7 +51,17 @@ function zeigeFortschritt(anteil) {
   $('laden').style.setProperty('--anteil', anteil);
 }
 
-// --- Schreiben ---
+// --- Startseite: Derselbe Vergleich mit und ohne Empfang ---
+
+$('empfang').addEventListener('click', () => {
+  const an = $('empfang').getAttribute('aria-checked') !== 'true';
+  $('empfang').setAttribute('aria-checked', an);
+  $('kein').hidden = an;
+  $('linkda').hidden = !an;
+  $('linkfort').hidden = an;
+});
+
+// --- Mehr für Bastler: Text zu QR-Code, SVG und Link ---
 
 let aktuell = null;
 let wartezeit;
@@ -57,7 +72,7 @@ function schreibe() {
   clearTimeout(wartezeit);
   clearTimeout(denkpause);
   // Erst prüfen, wenn das Tippen kurz ruht. Eine halbe IBAN ist noch kein Fehler.
-  denkpause = setTimeout(() => { zeigeFunde($('schreibfunde'), text); zeigeRechnung($('schreibrechnung'), text, true); }, text ? 800 : 0);
+  denkpause = setTimeout(() => { zeigeFunde($('schreibfunde'), text, { feld: $('eingabe'), danach: schreibe }); zeigeRechnung($('schreibrechnung'), text, true); }, text ? 800 : 0);
   $('leer').hidden = text !== '';
   if (text === '') {
     nr++; // laufende Aufträge verwerfen
@@ -71,8 +86,7 @@ function schreibe() {
     $('schreibfehler').textContent = fehler ?? '';
     $('fertig').hidden = !ergebnis;
     if (!ergebnis) return;
-    // Das SVG kommt aus code.js und enthält nur Zahlen, nie den Text.
-    $('code').replaceChildren(new DOMParser().parseFromString(ergebnis.svg, 'image/svg+xml').documentElement);
+    $('code').replaceChildren(alsBild(ergebnis.svg));
     $('zeichen').textContent = `${zahl(Array.from(text).length)} Zeichen`;
     $('bytes').textContent = `${zahl(ergebnis.bytes)} Bytes`;
     $('breite').textContent = `${zahl(Math.ceil(ergebnis.breite) / 10)} cm Breite`;
@@ -80,21 +94,10 @@ function schreibe() {
   }), 150);
 }
 
-function speichere() {
-  const name = $('eingabe').value.trim().split('\n')[0].slice(0, 40).toLowerCase()
-    .replace(/[äöüß]/g, (z) => ({ ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' })[z]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const adresse = URL.createObjectURL(new Blob([aktuell.svg], { type: 'image/svg+xml' }));
-  const a = document.createElement('a');
-  a.href = adresse;
-  a.download = `textkapsel${name && `-${name}`}.svg`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(adresse), 10000);
-}
-
 $('eingabe').addEventListener('input', schreibe);
 $('beispiel').addEventListener('click', () => { $('eingabe').value = BEISPIEL; schreibe(); $('eingabe').focus(); });
 zeigeVorlagen($('vorlagen'), (text) => { $('eingabe').value = text; schreibe(); $('eingabe').focus(); });
-$('speichern').addEventListener('click', speichere);
+$('speichern').addEventListener('click', () => sichere(aktuell.svg, dateiname($('eingabe').value)));
 $('linkkopieren').addEventListener('click', () => kopiere(aktuell.link, $('linkkopieren')));
 
 // --- Standort messen, für den Text und für die Notfalltafel ---
@@ -139,28 +142,38 @@ $('hier').addEventListener('click', () => hierBinIch($('hier'), $('hierstand'), 
 const tafel = richteTafelEin({ beauftrage, hierBinIch });
 $('zurtafel').addEventListener('click', () => { location.hash = 'tafel'; });
 
+// --- Aufkleber: Schreiben und Drucken ---
+
+const aufkleber = richteAufkleberEin({ beauftrage });
+
 // --- Lesen ---
 
 let rechnung = null;
-const lesetext = () => rechnung?.text() ?? $('text').textContent;
+let gelesen = '';
+const lesetext = () => rechnung?.text() ?? gelesen;
 
 function liesKapsel() {
   schweige();
-  $('text').textContent = '';
+  gelesen = '';
+  $('text').replaceChildren();
   zeigeFunde($('lesefunde'), '');
   rechnung = zeigeRechnung($('leserechnung'), '');
   $('text').hidden = false;
   $('lesefehler').textContent = '';
   $('lesewerkzeug').hidden = true;
   $('stimmwahl').hidden = true;
+  $('vorteil').hidden = true;
   $('fuss').hidden = true;
+  $('lesestart').hidden = true;
   beauftrage({ raute: location.hash }, ({ ergebnis, fehler }) => {
-    $('fuss').hidden = false;
+    $('vorteil').hidden = $('fuss').hidden = Boolean(fehler);
+    $('lesestart').hidden = !fehler;
     if (fehler) {
       $('lesefehler').textContent = fehler.includes('beschädigt') ? `${fehler} Scanne den QR-Code noch einmal.` : fehler;
       return;
     }
-    $('text').textContent = ergebnis; // immer als Text, nie als HTML
+    gelesen = ergebnis;
+    $('text').replaceChildren(...gliedere(ergebnis, (art, ...inhalt) => neu(art, {}, ...inhalt)));
     document.title = ergebnis.trim().split('\n')[0].slice(0, 60) || 'Textkapsel';
     $('lesewerkzeug').hidden = false;
     zeigeFunde($('lesefunde'), ergebnis);
@@ -220,64 +233,6 @@ if (sprecher) sprecher.onvoiceschanged = zeigeStimmen; // manche Browser liefern
 $('kopieren').addEventListener('click', () => kopiere(lesetext(), $('kopieren')));
 addEventListener('pagehide', schweige);
 
-// --- Bausteine: Orte, IBANs und Technikangaben im Text prüfen, alles auf dem Gerät ---
-
-const HOECHSTENS_FUNDE = 20;
-const neu = (art, eigenschaften = {}, ...inhalt) => {
-  const e = Object.assign(document.createElement(art), eigenschaften);
-  e.append(...inhalt);
-  return e;
-};
-let suche = 0;
-
-async function zeigeFunde(ziel, text) {
-  const meine = ++suche;
-  let funde = [];
-  let gescheitert = false;
-  try { funde = await untersuche(text); } catch { gescheitert = true; }
-  if (meine !== suche) return; // inzwischen gibt es einen neueren Text
-  const schreibt = ziel.id === 'schreibfunde';
-  const inhalt = funde.slice(0, HOECHSTENS_FUNDE).map((f) => fundkarte(f, schreibt));
-  if (funde.length > HOECHSTENS_FUNDE) inhalt.push(neu('p', { textContent: `Weitere ${funde.length - HOECHSTENS_FUNDE} Stellen werden hier nicht gezeigt.` }));
-  if (gescheitert) inhalt.push(neu('p', { textContent: 'Orte, IBANs und Technikangaben im Text konnten nicht geprüft werden. Lade die Seite neu.' }));
-  if (funde.some((f) => f.art === 'iban')) {
-    inhalt.push(neu('p', { className: 'klein', textContent: `Ob ein Konto dem richtigen Empfänger gehört, lässt sich hier nicht prüfen. Bankdaten: Quelle Deutsche Bundesbank, gültig bis ${ibanretter.bis.split('-').reverse().map(Number).join('.')}.` }));
-  }
-  if (!schreibt && funde.some((f) => f.art === 'ort')) {
-    inhalt.push(neu('p', { className: 'klein', textContent: 'Beim Notruf 112 die Koordinaten nennen. Den Ortscode kennt die Leitstelle nicht.' }));
-  }
-  ziel.replaceChildren(...inhalt);
-  ziel.hidden = !inhalt.length;
-}
-
-function fundkarte(f, schreibt) {
-  const karte = neu('div', { className: `fund ${f.stand}` }, neu('h2', { textContent: f.titel }), ...f.saetze.map((s) => neu('p', { textContent: s })));
-  if (f.ersatz.length > 1) karte.append(neu('p', { textContent: `${f.ersatz.length} Möglichkeiten, die wahrscheinlichste zuerst:` }));
-  for (const { text, grund } of f.ersatz) {
-    if (f.art === 'iban') karte.append(neu('p', {}, `${f.ersatz.length > 1 ? 'Möglich' : 'Vermutlich gemeint'}: `, neu('strong', { textContent: text })), neu('p', { textContent: `${grund}.` }));
-    // Nie von selbst ersetzen: Nur wer die Vorlage hat, kann den Vorschlag bestätigen.
-    if (schreibt) karte.append(neu('button', { type: 'button', textContent: f.ersatz.length > 1 ? 'Diese übernehmen' : 'Im Text ersetzen', onclick: () => ersetze(f, text) }));
-  }
-  if (f.ersatz.length) karte.append(neu('p', { textContent: schreibt ? 'Vergleiche den Vorschlag vorher mit der Vorlage.' : f.art === 'iban' ? 'Frag beim Empfänger nach, bevor du überweist.' : 'Frag im Zweifel nach.' }));
-  const werkzeug = neu('div', { className: 'knoepfe' });
-  if (f.kopie && !schreibt) {
-    const knopf = neu('button', { type: 'button', textContent: f.art === 'iban' ? 'IBAN kopieren' : 'Koordinaten kopieren' });
-    knopf.addEventListener('click', () => kopiere(f.kopie, knopf));
-    werkzeug.append(knopf);
-  }
-  if (f.karte) werkzeug.append(neu('a', { href: f.karte, target: '_blank', rel: 'noopener', textContent: 'Auf der Karte ansehen' }));
-  if (werkzeug.childElementCount) karte.append(werkzeug);
-  return karte;
-}
-
-function ersetze(f, ersatz) {
-  const feld = $('eingabe');
-  if (feld.value.slice(f.von, f.bis) !== f.roh) return; // der Text hat sich seit der Prüfung geändert
-  feld.setRangeText(ersatz, f.von, f.bis, 'end');
-  feld.focus();
-  schreibe();
-}
-
 // --- Ohne Netz: dienst.js legt die Seite auf dem Gerät ab, sobald sie fertig geladen ist. ---
 
 let angemeldet = false;
@@ -295,44 +250,38 @@ async function macheOffline() {
     beobachte();
     anmeldung.addEventListener('updatefound', beobachte);
     await dienst.ready;
-    $('ohnenetz').hidden = false;
+    for (const e of document.querySelectorAll('.ohnenetz')) e.hidden = false;
   } catch { /* dann läuft die Seite eben nur mit Netz */ }
 }
 
-// --- Gemeinsames ---
+// --- Ansichten: Die Adresse hinter '#' entscheidet. ---
 
-async function kopiere(text, knopf) {
-  const vorher = knopf.dataset.name ??= knopf.textContent;
-  let gut = true;
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch { // ohne https gibt es keine Zwischenablage, dann der alte Weg
-    const feld = document.createElement('textarea');
-    feld.value = text;
-    feld.className = 'kopierfeld';
-    document.body.append(feld);
-    feld.select();
-    gut = document.execCommand('copy');
-    feld.remove();
-    knopf.focus();
-  }
-  knopf.textContent = gut ? 'Kopiert' : 'Kopieren klappt hier nicht';
-  setTimeout(() => { knopf.textContent = vorher; }, 2000);
-}
+// Kein Name kann eine Kapsel sein, die beginnt immer mit der Formatversion.
+const ANSICHTEN = new Map([['', 'start'], ['geraet', 'schreiben'], ['ort', 'schreiben'], ['drucken', 'drucken'], ['sms', 'sms'], ['tafel', 'tafel'], ['mehr', 'mehr']]);
 
 function zeige() {
-  if (location.hash.startsWith('#2')) { location.replace(`l/${location.hash}`); return; } // liest die Blitzseite
-  // '#tafel' kann keine Kapsel sein, die beginnt immer mit der Formatversion.
-  const ansicht = location.hash === '#tafel' ? 'tafel' : location.hash.length > 1 ? 'lesen' : 'schreiben';
+  const name = location.hash.slice(1);
+  if (name.startsWith('2')) { location.replace(`l/${location.hash}`); return; } // liest die Blitzseite
+  const ansicht = ANSICHTEN.get(name) ?? 'lesen';
   messung?.abbrechen();
   clearTimeout(wartezeit); // sonst verdrängt ein später Auftrag den der neuen Ansicht
   tafel.halte();
-  if (ansicht !== document.body.dataset.ansicht) document.title = 'Textkapsel';
+  aufkleber.halte();
+  const umweg = aufkleber.umweg(ansicht);
+  if (umweg !== null) { location.replace(`#${umweg}`); return; }
+
+  const vorher = document.body.dataset.ansicht;
+  if (ansicht !== vorher) document.title = 'Textkapsel';
   document.body.dataset.ansicht = ansicht;
-  for (const name of ['schreiben', 'tafel', 'lesen']) $(name).hidden = name !== ansicht;
+  for (const seite of document.querySelectorAll('main')) seite.hidden = seite.id !== ansicht;
+  if (ansicht !== vorher && vorher) { // wie beim Laden einer neuen Seite: oben anfangen, auch für Vorleseprogramme
+    scrollTo(0, 0);
+    document.querySelector(`#${ansicht} h1`)?.focus({ preventScroll: true });
+  }
   if (ansicht === 'lesen') liesKapsel();
   else if (ansicht === 'tafel') tafel.zeige();
-  else schreibe();
+  else if (ansicht === 'mehr') schreibe();
+  else aufkleber.zeige(ansicht, name);
 }
 
 addEventListener('hashchange', zeige);
