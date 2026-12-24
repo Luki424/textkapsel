@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const NAMEN = ['', 'stil.css', 'symbol.svg', 'seite.js', 'stimme.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'arbeiter.js', 'code.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt'];
+const NAMEN = ['', 'stil.css', 'tafel.css', 'symbol.svg', 'seite.js', 'tafel.js', 'tafelseite.js', 'stimme.js', 'standort.js', 'bausteine.js', 'bausteine/patzercode.js', 'bausteine/ortscode.js', 'bausteine/kontopruefung.js', 'bausteine/bankliste.js', 'bausteine/ibanretter.js', 'bausteine/physikveto.js', 'bausteine/befundcode.js', 'arbeiter.js', 'code.js', 'basis43.js', 'qr.js', 'kapsel.js', 'vorwissen.txt'];
 const ENDE = '// --- Ende der Liste ---\n';
 
 const summe = (inhalt) => createHash('sha256').update(inhalt).digest('hex');

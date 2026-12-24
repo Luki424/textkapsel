@@ -10,12 +10,14 @@
 <title>Textkapsel</title>
 <link rel="icon" href="symbol.svg" type="image/svg+xml">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="tafel.css">
 </head>
 <body>
 <main id="schreiben" hidden>
   <header>
     <h1>Textkapsel</h1>
     <p>Dein Text steckt vollständig im QR-Code. Er wird nirgends hochgeladen.</p>
+    <button id="zurtafel" type="button">Notfalltafel erstellen</button>
   </header>
   <section class="eingabe">
     <label for="eingabe">Dein Text</label>
@@ -43,6 +45,68 @@
     </div>
   </section>
 </main>
+
+<main id="tafel" hidden>
+  <header>
+    <p><a href="#">Zurück zur Textkapsel</a></p>
+    <h1>Notfalltafel</h1>
+    <p>Eine Seite A4 zum Aushängen, für Vereinsheim, Hütte oder Ferienhaus. Deine Angaben bleiben auf diesem Gerät und sind nach dem Schließen der Seite weg.</p>
+  </header>
+  <section class="formular" aria-label="Angaben">
+    <div><label for="t-name">Name des Ortes</label>
+      <input id="t-name" autocomplete="off" placeholder="z. B. Vereinsheim am Eichberg"></div>
+    <div><label for="t-ortscode">Ortscode</label>
+      <input id="t-ortscode" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. NH3-T2B-SYX" aria-describedby="t-ort t-hierstand">
+      <div id="t-ort" class="ort" role="status" hidden></div>
+      <div class="standort"><button id="t-hier" type="button" aria-describedby="t-hierstand">Hier bin ich</button> <p id="t-hierstand" role="status">Misst deinen Standort und trägt ihn als Ortscode ein. Am besten im Freien mit dem Handy.</p></div></div>
+    <div><label for="t-anfahrt">Anfahrt in Schritten</label>
+      <p class="hilfe" id="t-anfahrt-hilfe">Je Zeile ein Schritt, die Nummern kommen von selbst.</p>
+      <textarea id="t-anfahrt" rows="4" aria-describedby="t-anfahrt-hilfe" placeholder="z. B. Von der Landstraße am Holzkreuz in den Feldweg abbiegen"></textarea></div>
+    <fieldset><legend>Was findest du hier?</legend>
+      <div id="t-funde"></div>
+      <button id="t-mehr" type="button">Weitere Zeile</button></fieldset>
+    <div><label for="t-langtext">Langtext, nur für den QR-Code</label>
+      <p class="hilfe" id="t-langtext-hilfe">Zum Beispiel Hausanleitung oder Checkliste, bis etwa 4.000 Zeichen. Darf leer bleiben.</p>
+      <textarea id="t-langtext" rows="6" aria-describedby="t-langtext-hilfe"></textarea></div>
+    <div><label for="t-geprueft">Geprüft am</label>
+      <p class="hilfe" id="t-geprueft-hilfe">Der Tag, an dem jemand alle Angaben vor Ort geprüft hat.</p>
+      <input id="t-geprueft" type="date" min="2000-01-01" aria-describedby="t-geprueft-hilfe"></div>
+  </section>
+  <section class="vorschau" aria-label="Vorschau und Drucken">
+    <p id="t-stand" role="status"></p>
+    <div class="knoepfe"><button id="t-drucken" type="button" class="wichtig">Drucken oder als PDF sichern</button></div>
+    <div id="rahmen">
+      <article id="blatt" aria-label="Vorschau der Notfalltafel">
+        <header class="b-kopf">
+          <div><h2 id="b-name"></h2><p>Im Notfall anrufen und diesen Ort nennen</p></div>
+          <p class="b-notruf">112</p>
+        </header>
+        <div class="b-mitte">
+          <section class="b-ort"><h3>Unsere Koordinaten</h3><p id="b-nord"></p><p id="b-ost"></p></section>
+          <section><h3>So finden uns die Retter</h3><ol id="b-anfahrt"></ol></section>
+          <div class="b-unten">
+            <section id="b-findest"><h3>Das findest du hier</h3><dl id="b-funde"></dl></section>
+            <figure><div id="b-code" role="img" aria-label="QR-Code mit allen Angaben"></div>
+              <figcaption id="b-legende"></figcaption></figure>
+          </div>
+        </div>
+        <footer>
+          <p><strong>Geprüft am <span id="b-geprueft"></span>.</strong> Kein amtlicher Rettungspunkt.</p>
+          <p>Koordinaten bitte vor dem Aushängen auf der Karte prüfen.</p>
+          <p>Beim Notruf die Koordinaten nennen, den Ortscode <span id="b-ortscode"></span> kennt die Leitstelle nicht.</p>
+        </footer>
+      </article>
+    </div>
+  </section>
+  <p id="t-sperre">Diese Notfalltafel ist noch nicht fertig. Auf der Seite steht, was fehlt.</p>
+</main>
+<template id="fundzeile">
+  <div class="fundzeile">
+    <label>Bezeichnung <input data-feld="was" autocomplete="off"></label>
+    <label>Stelle <input data-feld="wo" autocomplete="off"></label>
+    <button type="button" aria-label="Diese Zeile entfernen">Entfernen</button>
+  </div>
+</template>
 
 <main id="lesen" hidden>
   <article id="text" dir="auto" tabindex="-1"></article>

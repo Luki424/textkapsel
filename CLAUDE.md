@@ -66,7 +66,9 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    Der Speicher gilt für alle Seiten unter `luki424.github.io`: nur Fächer anfassen, die mit `textkapsel-` beginnen.
 5. ✅ **Bausteine:** Die Seite erkennt im Text Ortscodes, deutsche IBANs, Befundcodes und Angaben zu Akkus, Lampen und Solarmodulen. „Hier bin ich“ setzt den eigenen Standort als Ortscode ein.
    **Erledigt 24.12.2026:** `bausteine.js` (Erkennung), `standort.js` (Messung), `bausteine/` (Kopien aus `patzercode`, siehe `HERKUNFT.md`), `bausteine-holen.mjs`, `test/bausteine.test.mjs`, `test/standort.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome mit Schreiben, Ersetzen, nachgestelltem Standort, Lesen ohne Netz und 320 bis 1.200 px Breite. **Offen:** Firefox, Safari, echte Handys: Standort im Freien messen und auf der Karte vergleichen, dann eine Kapsel im Flugmodus lesen.
-6. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
+6. ✅ **Notfalltafel:** Der Knopf „Notfalltafel erstellen“ öffnet ein Formular (`#tafel`) mit Vorschau. Gedruckt wird genau eine Seite A4, die ohne Handy lesbar ist. Der QR-Code enthält alle Angaben und einen Langtext.
+   **Erledigt 24.12.2026:** `tafel.js` (Regeln und Kapseltext), `tafelseite.js` (Bedienung), `tafel.css` (Formular und Druckblatt), `test/tafel.test.mjs`. Das Kapselformat ist unberührt. Geprüft in Chrome 159: PDF mit genau einer Seite, auch randvoll und mit breiter Ersatzschrift. Der QR-Code daraus ergibt mit zxing wieder genau den Text, auch in Graustufen mit 150 dpi. Dazu 320 px Breite, ohne Netz und die Grenze von 50 m. Auf Papier gedruckt (HP DeskJet Plus 4100, 0,57 mm je Kästchen) ließ sich der Code mit dem Handy scannen. **Offen:** kleinste Kästchen mit 0,5 mm auf Papier, Drucken aus Safari, Firefox und vom Handy.
+7. **Ehrlicher Vergleich** mit LZMA, brotli und zstd an mindestens 20 fremden Texten. Dann README und Veröffentlichung.
 
 Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.js` in Node auf einem PC etwa 0,1 Sekunden. Zweite Fassung auf dem Handy noch messen, einen Ladebalken zeigen und bei Bedarf das Vorwissen kürzen (150 kB kosten nur rund 20 bis 40 Bytes je Text).
 
@@ -83,6 +85,18 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - Der Standort geht nur über https. Aus dem Testserver im Heimnetz (http) gibt das Handy ihn nicht heraus.
 - Die Bankliste gilt bis zum 7.3.2027. Danach im Projekt `patzercode` erneuern, holen und veröffentlichen. Die Seite weist sonst selbst auf die veraltete Liste hin.
 - Die Offline-Ablage wächst um rund 190 kB. Geladen werden die Bausteine nur, wenn der Text sie braucht.
+
+## Notfalltafel
+- Drucken geht nur, solange `data-druckbar` am `body` steht. Das setzt `tafelseite.js` erst, wenn alle Pflichtfelder stimmen, der Text auf die Seite passt und der QR-Code zu genau diesem Stand gehört. Jede Eingabe nimmt es sofort weg. `tafel.css` sperrt damit auch Strg+P.
+- Pflicht sind Name, Ortscode, mindestens ein Schritt der Anfahrt und „Geprüft am“. Das Datum nie vorbelegen, sonst behauptet das Blatt eine Prüfung, die niemand gemacht hat.
+- Ein reparierter Ortscode ist nur ein Vorschlag. Erst der Knopf „Ja, … übernehmen“ setzt ihn ein.
+- Das Blatt ist in mm gebaut, 296 mm hoch (1 mm Luft gegen eine zweite Seite) und wird für die Vorschau nur verkleinert. So bricht der Text dort wie im Druck um. 8 mm Reserve gibt es nur auf dem Bildschirm.
+- Text und QR-Code bleiben oben und seitlich mindestens 5 mm und unten 14 mm vom Papierrand weg. Ein HP DeskJet Plus 4100 druckt die untersten 12,7 mm nicht, und im PDF fällt das nicht auf.
+- Reicht der Platz nicht, schaltet `tafelseite.js` die engere Stufe `.eng` ein. Reicht auch die nicht, kommt eine Meldung. Nie abschneiden und die Schrift nie weiter verkleinern.
+- QR-Code: 60 mm mit Rand, höchstens 65 mm, mindestens 0,5 mm je Kästchen. Das reicht für etwa 4.000 Zeichen.
+- Die 112 und die Pflichthinweise stehen fest in `index.html`. Kein Grün, kein weißes Kreuz und keine Nummern wie bei amtlichen Rettungspunkten.
+- Eine ausgehängte Tafel ist ein dauerhafter Aushang: Ab dann gelten die Regeln unter „Veröffentlichung“ für Format und Vorwissen.
+- Den Weg vom PDF zurück zum Text prüft kein Test im Projekt, weil das einen QR-Leser bräuchte. Nach Änderungen am Blatt in Chrome ein PDF erzeugen und den Code auslesen.
 
 ## Vorlesen
 - `stimme.js` wählt die beste deutsche Stimme auf dem Gerät und lässt Apples acht blecherne Stimmen (Eddy, Flo, Großmutter …) weg. Bei mehreren gibt es eine Auswahl.

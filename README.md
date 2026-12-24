@@ -32,6 +32,16 @@ Alles rechnet auf dem Gerät, und ersetzt wird nur auf Knopfdruck.
 
 Grenzen: Orts- und Befundcodes zählen nur mit dem Wort davor. Erkannt werden nur deutsche IBANs und Orte in Deutschland samt Rand der Nachbarländer. Ob ein Konto dem richtigen Empfänger gehört, kann die Seite nicht prüfen. Leitstellen kennen den Ortscode nicht, beim Notruf also die Koordinaten nennen.
 
+## Notfalltafel
+
+Der Knopf „Notfalltafel erstellen“ macht aus wenigen Angaben eine Seite A4 zum Aushängen, zum Beispiel für ein Vereinsheim, eine Hütte oder ein Ferienhaus. Ohne Handy lesbar sind 112, Name, Koordinaten, Anfahrt und was es vor Ort gibt. Im QR-Code stecken dieselben Angaben und auf Wunsch ein längerer Text, bis etwa 4.000 Zeichen.
+
+- Gedruckt wird nur mit gültigem Ortscode. Findet die Seite darin einen Tippfehler, muss der Vorschlag erst bestätigt werden.
+- Passt der Text nicht auf eine Seite oder nicht in den QR-Code, sagt die Seite das und schneidet nichts ab.
+- Die Angaben bleiben auf dem Gerät und werden nicht gespeichert.
+
+Die Tafel ist kein amtlicher Rettungspunkt, und die Leitstelle kennt sie nicht. Vor dem Aushängen die Koordinaten auf der Karte prüfen und den gedruckten Code zur Probe scannen. Beim ersten Öffnen einer Kapsel braucht ein Handy Netz.
+
 ## Entwickeln
 
 Es braucht nur Node, keine Pakete.

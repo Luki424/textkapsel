@@ -1,11 +1,14 @@
 // Hält die Seite auf dem Gerät bereit, damit sie auch ohne Netz läuft.
 // Diese Liste schreibt dienst-anlegen.mjs. Eine neue Liste ist eine neue Fassung der Seite.
-const FASSUNG = 'af0fb5033938';
+const FASSUNG = 'a96e7b6cf779';
 const DATEIEN = {
-  '': '8c01235ddd69ff36c07f7fb8ec961bc8ccf550f05069c3bdb9269535c32fc1b4',
+  '': 'd0d058d8b585fed1318cd9df40d1b1f33a0cce875b1d55f45ef85f3e4c77651a',
   'stil.css': '8508c79d442444ac54ce4d31f945f5a0d0d47f1eb011935379724ba672ce9c8b',
+  'tafel.css': '40700e2accefe1a66b44afb9441498b9e64ee85c5a892fb762a2d439615048d0',
   'symbol.svg': 'e761356823065ba24e32ded342205fb364d8622f50cbb56d7230791c9412331a',
-  'seite.js': 'e084dc508f39b42e6d1d1dcc226518cfe73f786f2d45895aab9b36b456fbf4d0',
+  'seite.js': '9d883e2572747cd1fecd1b3f53dfb6dc66e2efa7aa51cc408eaff0e947f6106d',
+  'tafel.js': 'eb54644c336fb8582e7a409da72d5754e4e54924e91501cf9e1e87f44ec31968',
+  'tafelseite.js': '2b7c2f9379fc8e5149b80e7044a2fd42ea1880ba64d2ba864c82432644a8df4d',
   'stimme.js': '1383b1652338243fe0b5862984ed408ece22ce64aa2dbf50277336bbe23eaece',
   'standort.js': '63da688c19ce01ba9310a444dcb783516f444baedbe16fe835ea45a1959d92d2',
   'bausteine.js': '28e552b9ee418dccede580319754d48dd0a65f963d4d8c43cd2c5195be990366',

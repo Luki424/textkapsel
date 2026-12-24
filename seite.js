@@ -1,6 +1,7 @@
 import { deutsche, nurOnline, kurzname, abschnitte } from './stimme.js';
 import { untersuche, lade } from './bausteine.js';
 import { miss, alsCode, setzeEin } from './standort.js';
+import { richteTafelEin } from './tafelseite.js';
 
 const $ = (id) => document.getElementById(id);
 const zahl = (n) => n.toLocaleString('de-DE');
@@ -94,38 +95,47 @@ $('beispiel').addEventListener('click', () => { $('eingabe').value = BEISPIEL; s
 $('speichern').addEventListener('click', speichere);
 $('linkkopieren').addEventListener('click', () => kopiere(aktuell.link, $('linkkopieren')));
 
-// --- Standort beim Schreiben einsetzen ---
+// --- Standort messen, für den Text und für die Notfalltafel ---
 
 let messung = null;
 
-async function hierBinIch() {
+/** Misst nach einem Druck auf den Knopf und übergibt den Ortscode an nimm(). Ein zweiter Druck bricht ab. */
+async function hierBinIch(knopf, stand, nimm) {
   if (messung) { messung.abbrechen(); return; }
-  const sag = (text, fehler = false) => { $('hierstand').textContent = text; $('hierstand').className = fehler ? 'fehler' : ''; };
+  const sag = (text, fehler = false) => { stand.textContent = text; stand.className = fehler ? 'fehler' : ''; };
   if (!isSecureContext || !navigator.geolocation) {
     sag('Dieser Browser gibt hier keinen Standort heraus. Öffne die Seite über https.', true);
     return;
   }
   sag('Fragt der Browser nach dem Standort, dann erlaube ihn.');
-  $('hier').textContent = 'Abbrechen';
+  knopf.textContent = 'Abbrechen';
   messung = miss(navigator.geolocation, (genau) => sag(`Messe noch, bisher auf ±${zahl(Math.ceil(genau))} m genau.`));
   try {
     const ort = await messung.versprechen;
     if (!ort) { sag('Abgebrochen.'); return; }
     await lade(['bausteine/patzercode.js', 'bausteine/ortscode.js']).catch(() => { throw new Error('Der Ortscode ließ sich nicht laden. Lade die Seite neu.'); });
-    const feld = $('eingabe');
-    const neu = setzeEin(feld.value, feld.selectionEnd, alsCode(ort, ortscode));
-    feld.value = neu.text;
-    feld.setSelectionRange(neu.stelle, neu.stelle);
-    schreibe();
+    nimm(alsCode(ort, ortscode));
     sag(`Eingesetzt, auf ±${zahl(Math.ceil(ort.genau))} m gemessen. Prüf die Stelle vor dem Drucken auf der Karte.`);
   } catch (fehler) {
     sag(fehler.message, true);
   } finally {
     messung = null;
-    $('hier').textContent = 'Hier bin ich';
+    knopf.textContent = 'Hier bin ich';
   }
 }
-$('hier').addEventListener('click', hierBinIch);
+
+$('hier').addEventListener('click', () => hierBinIch($('hier'), $('hierstand'), (code) => {
+  const feld = $('eingabe');
+  const neu = setzeEin(feld.value, feld.selectionEnd, code);
+  feld.value = neu.text;
+  feld.setSelectionRange(neu.stelle, neu.stelle);
+  schreibe();
+}));
+
+// --- Notfalltafel ---
+
+const tafel = richteTafelEin({ beauftrage, hierBinIch });
+$('zurtafel').addEventListener('click', () => { location.hash = 'tafel'; });
 
 // --- Lesen ---
 
@@ -299,12 +309,17 @@ async function kopiere(text, knopf) {
 }
 
 function zeige() {
-  const liest = location.hash.length > 1;
-  if (liest) messung?.abbrechen();
-  document.body.dataset.ansicht = liest ? 'lesen' : 'schreiben';
-  $('lesen').hidden = !liest;
-  $('schreiben').hidden = liest;
-  if (liest) liesKapsel(); else schreibe();
+  // '#tafel' kann keine Kapsel sein, die beginnt immer mit der Formatversion.
+  const ansicht = location.hash === '#tafel' ? 'tafel' : location.hash.length > 1 ? 'lesen' : 'schreiben';
+  messung?.abbrechen();
+  clearTimeout(wartezeit); // sonst verdrängt ein später Auftrag den der neuen Ansicht
+  tafel.halte();
+  if (ansicht !== document.body.dataset.ansicht) document.title = 'Textkapsel';
+  document.body.dataset.ansicht = ansicht;
+  for (const name of ['schreiben', 'tafel', 'lesen']) $(name).hidden = name !== ansicht;
+  if (ansicht === 'lesen') liesKapsel();
+  else if (ansicht === 'tafel') tafel.zeige();
+  else schreibe();
 }
 
 addEventListener('hashchange', zeige);
