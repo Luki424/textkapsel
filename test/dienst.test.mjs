@@ -51,6 +51,14 @@ test('die Liste in dienst.js passt zu den Dateien (sonst: node dienst-anlegen.mj
   assert.ok(quelle.startsWith(kopf()), 'Eine Datei hat sich geändert. Führe `node dienst-anlegen.mjs` aus.');
 });
 
+// GitHub liefert LF aus. Stehen auf dem PC andere Zeilenenden, passt keine Prüfsumme und die Seite läuft nie ohne Netz.
+test('keine Textdatei der Liste hat Windows-Zeilenenden', () => {
+  for (const [, name] of quelle.matchAll(/^ {2}'([^']*)': '/gm)) {
+    if (/\.(woff2|txt)$/.test(name)) continue; // die sind in .gitattributes vor jeder Änderung geschützt
+    assert.ok(!richtig(name).includes('\r\n'), `${name || 'index.html'} hat CRLF. Speichere die Datei mit LF und führe node dienst-anlegen.mjs aus.`);
+  }
+});
+
 test('alles, was die Seite lädt, steht in der Liste', () => {
   const gefunden = new Set();
   const sammle = (name) => {
