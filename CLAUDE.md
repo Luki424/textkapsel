@@ -58,7 +58,7 @@ Bitweises Context Mixing, verwandt mit lpaq, plus arithmetische Kodierung:
    Das iPhone brauchte 10,5 s zum Lernen, das Android-Handy 1,4 s. WebKit ohne JIT kommt am PC auf 10,9 s, vermutlich war am iPhone der Blockierungsmodus an. Die zweite Fassung braucht ohne JIT 2,1 s, mit JIT 0,2 bis 0,3 s.
    `schritt2/pruefwerte.json` ab dem ersten gedruckten Code nie mehr ändern: Weichen die Bytes ab, sind gedruckte Codes unlesbar. Dann braucht es eine neue Formatversion.
 3. ✅ **Seite:** Text eingeben, QR-Code sehen und als SVG speichern. Beim Öffnen einer Kapsel den Text groß anzeigen, vorlesen lassen und kopieren.
-   **Erledigt 23.12.2026:** `index.html`, `stil.css`, `seite.js` (Bedienung), `arbeiter.js` (rechnet im Hintergrund), `code.js` (Text zu Link und QR-Code und zurück), `basis43.js`, `qr.js`. Der ganze Weg ist in Chrome und WebKit geprüft. **Offen:** Bedienung in Firefox, echte Handys, Papierausdruck. Die Druckbreite (0,5 mm je Kästchen) ist eine ungetestete Faustregel.
+   **Erledigt 23.12.2026:** `index.html`, `stil.css`, `seite.js` (Bedienung), `arbeiter.js` (rechnet im Hintergrund), `code.js` (Text zu Link und QR-Code und zurück), `basis43.js`, `qr.js`. Der ganze Weg ist in Chrome und WebKit geprüft. **Offen:** Bedienung in Firefox, echte Handys, Papierausdruck. Die Druckbreite (0,5 mm je Kästchen) ist eine ungetestete Faustregel, siehe „Papiertest“.
    Die Seite baut den Link aus ihrer eigenen Adresse. Codes aus dem Testserver zeigen also ins Heimnetz und sind nur zum Ausprobieren.
 4. ✅ **Offline:** Service Worker, damit die Leseseite nach dem ersten Besuch ohne Netz läuft.
    **Erledigt 23.12.2026:** `dienst.js` legt alle Dateien samt Prüfsummen auf dem Gerät ab. **Nach jeder Änderung an der Seite `node dienst-anlegen.mjs` ausführen**, sonst schlägt ein Test fehl und die Geräte behalten die alte Fassung. Geprüft in Chrome und WebKit mit ausgeschaltetem Server. **Offen:** echte Handys im Flugmodus.
@@ -110,6 +110,12 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - Der Hinweis „Nicht für Medikamente verwenden“ bleibt stehen, und es gibt keine Vorlagen dafür.
 - Die Schreibweise nach dem ersten gedruckten Aufkleber nur noch erweitern, nie ändern. Sonst rechnen gedruckte Aufkleber falsch.
 - Einheiten werden nur angezeigt, nicht umgerechnet. Die Frist richtet sich nach der Uhr des Handys und erscheint erst beim Scannen.
+
+## Papiertest
+- `papiertest/papiertest.pdf`: zwei Seiten A4 zum Drucken bei 100 % und Ankreuzen, für zwei Handys. Seite 1 prüft, wie klein (A1 bis A4: 0,7 / 0,5 / 0,4 / 0,3 mm je Kästchen) und wie lang (B1 bis B3: 230, 1.899 und 5.100 Zeichen) ein Code sein darf. Seite 2: ohne Netz, wenig Licht, schräg, gebogen, Folie, Schmutz und der Standort im Freien.
+- Am 24.12.2026 vom PDF ausgelesen: Alle sieben Codes ergeben den richtigen Text, die Maße stimmen, und `code.js` erzeugt noch dieselben Links. B1 ist eine Rechenkapsel.
+- **Offen:** Ausdruck und Ergebnisse. Danach die Grenzen anpassen: `KAESTCHEN_MM` in `code.js` und `tafel.js` und `GRENZE_M` in `standort.js`. Kleiner als 0,5 mm nur, wenn A3 auch im Härtetest auf beiden Handys klappt.
+- Das Blatt enthält gedruckte Codes. Bei einer neuen Formatversion braucht es ein neues Blatt.
 
 ## Vorlesen
 - `stimme.js` wählt die beste deutsche Stimme auf dem Gerät und lässt Apples acht blecherne Stimmen (Eddy, Flo, Großmutter …) weg. Bei mehreren gibt es eine Auswahl.

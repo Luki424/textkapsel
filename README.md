@@ -73,6 +73,10 @@ node bausteine-holen.mjs  # neue Fassung aus ../patzercode holen, danach dienst-
 node dienst-anlegen.mjs   # nach jeder Änderung an der Seite, sonst bleibt auf den Geräten die alte Fassung
 ```
 
+## Auf Papier prüfen
+
+[papiertest.pdf](papiertest/papiertest.pdf) zeigt, wie klein und wie lang ein Code auf deinem Drucker und mit deinem Handy sein darf. In Originalgröße drucken, jeden Code scannen und ankreuzen. Ergebnisse gibt es hier noch nicht.
+
 ## Vorarbeiten
 
 - [Itty Bitty](https://github.com/arfct/itty-bitty) steckt seit 2018 ganze Webseiten in Links, gepackt mit LZMA.
