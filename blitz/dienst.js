@@ -4,11 +4,22 @@ const EIGENE = 'blitzkapsel-';
 const SUMME = '{{SEITENSUMME}}';
 const FACH = EIGENE + SUMME.slice(0, 12);
 
-/** Passt die Seite nicht zur Summe, bleibt es bei der bisherigen Fassung. */
-async function richteEin() {
-  const antwort = await fetch('./', { cache: 'no-cache' });
+async function passt(antwort) {
   const summe = new Uint8Array(await crypto.subtle.digest('SHA-256', await antwort.clone().arrayBuffer()));
-  if (!antwort.ok || Array.from(summe, (b) => b.toString(16).padStart(2, '0')).join('') !== SUMME) throw new Error('Die Seite passt nicht zu diesem Dienst');
+  return antwort.ok && Array.from(summe, (b) => b.toString(16).padStart(2, '0')).join('') === SUMME;
+}
+
+/** Der Browser hat die Seite gerade erst geladen, also zuerst von dort. Das spart langsamen Netzen einen zweiten Abruf. */
+async function holeSeite() {
+  for (const cache of ['force-cache', 'no-cache']) {
+    const antwort = await fetch('./', { cache });
+    if (await passt(antwort)) return antwort;
+  }
+  throw new Error('Die Seite passt nicht zu diesem Dienst'); // dann bleibt es bei der bisherigen Fassung
+}
+
+async function richteEin() {
+  const antwort = await holeSeite();
   await (await caches.open(FACH)).put('./', antwort);
   await skipWaiting();
 }

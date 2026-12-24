@@ -15,6 +15,7 @@ const SEITE = 'https://luki424.github.io/textkapsel/l/';
 const seite = lies('l/index.html').toString();
 const starttext = lies('blitz/starttext.txt');
 const kapsel = new Kapsel(starttext);
+const skripte = [...seite.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]); // das letzte zeigt den Text
 const raute = (text) => { const { link } = erstelle(kapsel, text, SEITE, '2'); return link.slice(link.indexOf('#')); };
 
 /** Führt das Skript aus l/index.html mit nachgebautem Browser aus. oeffne(raute) wirkt wie ein gescannter Code. */
@@ -28,7 +29,7 @@ function starte(hash, sprecher) {
   const alle = new Map();
   const hoert = {};
   const location = { hash, replace(ziel) { this.ziel = ziel; } };
-  runInNewContext(/<script>([\s\S]*)<\/script>/.exec(seite)[1], {
+  runInNewContext(skripte.at(-1), {
     TextEncoder, TextDecoder, location, navigator: {},
     SpeechSynthesisUtterance: class { constructor(t) { this.text = t; } },
     document: { getElementById: (id) => alle.get(id) ?? alle.set(id, element(id)).get(id), createElement: element },
@@ -120,11 +121,20 @@ test('die Seite ist klein und lädt nichts nach', () => {
   assert.deepEqual([...seite.matchAll(/(?:src|href)="([^"]*)"/g)].map((m) => m[1]), ['data:,', '../']);
 });
 
-test('nur genau dieses Skript und dieser Stil dürfen laufen', () => {
-  for (const [art, inhalt] of [['script', /<script>([\s\S]*)<\/script>/], ['style', /<style>([\s\S]*)<\/style>/]]) {
-    const summe = createHash('sha256').update(inhalt.exec(seite)[1]).digest('base64');
-    assert.ok(seite.includes(`${art}-src 'sha256-${summe}'`), art);
-  }
+test('nur genau diese Skripte und dieser Stil dürfen laufen', () => {
+  const summen = (inhalte) => inhalte.map((i) => `'sha256-${createHash('sha256').update(i).digest('base64')}'`).join(' ');
+  assert.ok(seite.includes(`script-src ${summen(skripte)};`), 'script');
+  assert.ok(seite.includes(`style-src ${summen([/<style>([\s\S]*)<\/style>/.exec(seite)[1]])}`), 'style');
+});
+
+test('das Speichern beginnt, bevor die Seite fertig geladen ist', () => {
+  assert.equal(skripte.length, 2);
+  assert.ok(seite.indexOf(skripte[0]) < 1000, 'muss mit den ersten Bytes ankommen');
+  const angemeldet = [];
+  runInNewContext(skripte[0], { navigator: { serviceWorker: { register: async (pfad) => { angemeldet.push(pfad); } } } });
+  assert.deepEqual(angemeldet, ['dienst.js']);
+  runInNewContext(skripte[0], { navigator: {} }); // Blockierungsmodus: kein Dienst, kein Fehler
+  assert.ok(!skripte[1].includes('.register('), 'nur einmal anmelden');
 });
 
 test('typische Anleitungen bleiben kleine Codes', () => {
@@ -143,7 +153,7 @@ function dienst(netz, lager = new Map()) {
     registration: { scope: SEITE },
     addEventListener: (was, tue) => { hoert[was] = tue; },
     skipWaiting: async () => {},
-    fetch: async (adresse) => { const inhalt = netz(new URL(adresse.url ?? adresse, SEITE).href); if (inhalt === undefined) throw new TypeError('Failed to fetch'); return new Response(inhalt); },
+    fetch: async (adresse, { cache } = {}) => { const inhalt = netz(new URL(adresse.url ?? adresse, SEITE).href, cache); if (inhalt === undefined) throw new TypeError('Failed to fetch'); return new Response(inhalt); },
     caches: {
       open: async (name) => {
         if (!lager.has(name)) lager.set(name, new Map());
@@ -167,6 +177,20 @@ test('nach dem ersten Scan öffnet sich jeder weitere Code ohne Netz', async () 
   for (const pfad of ['#2ABC', '#2XYZ', '?x=1#2ABC']) assert.equal(await (await d.hole(pfad)).text(), seite);
   assert.equal(await d.hole('../seite.js'), undefined); // geht ihn nichts an
   assert.equal(await d.hole('', 'POST'), undefined);
+});
+
+test('die eben geladene Seite wird nicht noch einmal aus dem Netz geholt', async () => {
+  const geholt = [];
+  await dienst((adresse, cache) => { geholt.push(cache); return seite; }).melde('install');
+  assert.deepEqual(geholt, ['force-cache']); // so nimmt der Browser, was er gerade geladen hat
+});
+
+test('liegt im Zwischenspeicher noch eine alte Fassung, kommt die neue aus dem Netz', async () => {
+  let netz = true;
+  const d = dienst((adresse, cache) => (cache === 'force-cache' ? '<p>alte Fassung</p>' : netz ? seite : undefined));
+  await d.melde('install');
+  netz = false;
+  assert.equal(await (await d.hole('#2ABC')).text(), seite);
 });
 
 test('eine halb geladene oder andere Fassung wird nicht abgelegt', async () => {

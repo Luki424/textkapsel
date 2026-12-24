@@ -67,7 +67,5 @@ addEventListener('hashchange', start);
 start();
 
 // Erst wenn die Seite wirklich auf dem Gerät liegt, steht das auch da.
-navigator.serviceWorker?.register('dienst.js')
-  .then(() => navigator.serviceWorker.ready)
-  .then(() => { $('ohnenetz').hidden = false; })
-  .catch(() => { /* dann läuft die Seite eben nur mit Netz */ });
+// Angemeldet wird der Dienst schon ganz oben in der Seite, siehe anmelden.js.
+navigator.serviceWorker?.ready.then(() => { $('ohnenetz').hidden = false; });

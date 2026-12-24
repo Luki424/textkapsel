@@ -92,7 +92,7 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 - Gemessen an fremden Texten passen auf den großen Aufkleber 5.450 bis 5.850 Zeichen, auf den mittleren 1.700 bis 2.000, auf den kleinen 950 bis 1.150 (Blitzseite).
 
 ## Blitzseite
-- `l/index.html` ist eine einzige Datei, gepackt rund 9 kB, erzeugt aus `blitz/`, `kapsel.js`, `basis43.js`, `link.js`, `stimme.js` und `absaetze.js`. Nie von Hand ändern.
+- `l/index.html` ist eine einzige Datei, gepackt rund 9 kB, erzeugt aus `blitz/` (`anmelden.js` als eigenes kleines Skript im Kopf), `kapsel.js`, `basis43.js`, `link.js`, `stimme.js` und `absaetze.js`. Nie von Hand ändern.
 - Reihenfolge nach jeder Änderung: `node blitz-anlegen.mjs`, dann `node dienst-anlegen.mjs`, dann `node --test`.
 - `l/` ist ab dem ersten gedruckten Aufkleber eine Adresse für immer. Ordner nie umbenennen.
 - `blitz/starttext.txt` (3 kB) ist Teil des Formats, `blitz/pruefwerte.json` hält es fest. Nach dem ersten Druck beides nie mehr ändern.
@@ -108,7 +108,17 @@ Das Lernen des Vorwissens dauert als C-Programm etwa 1,5 Sekunden, mit `kapsel.j
 | 1,5 Mbit/s | 2,3 s | 0,2 s |
 
 - **Handytest 24.12.2026 mit der veröffentlichten Seite, vom Papier:** Über Mobilfunk las Luki den ersten Aufkleber sofort. Ein zweiter im Flugmodus ging erst beim zweiten Versuch. Wahrscheinlich war die Seite beim ersten Mal noch nicht gespeichert, nachgewiesen ist das am Handy nicht.
-- Gespeichert ist die Seite erst, wenn im gelben Kasten „Dein Handy kann solche Codes jetzt auch ohne Empfang lesen“ steht. Nachgestellt in Chrome dauert das nach dem Erscheinen des Textes 0,8 s (1,5 Mbit/s), 1,3 s (200 kbit/s) und 2,4 s (50 kbit/s). Flugmodus davor: Der nächste Scan scheitert. Beim nächsten Besuch mit Netz holt die Seite es nach.
+- Gespeichert ist die Seite erst, wenn im gelben Kasten „Dein Handy kann solche Codes jetzt auch ohne Empfang lesen“ steht. Flugmodus davor: Der nächste Scan scheitert. Beim nächsten Besuch mit Netz holt die Seite es nach.
+- **Schneller bereit seit der Fassung nach dem Handytest:** `blitz/anmelden.js` steht ganz oben in der Seite und meldet den Dienst an, während der Rest noch lädt. Der Dienst nimmt die eben geladene Seite aus dem Zwischenspeicher des Browsers (`force-cache`) und holt sie nur dann neu, wenn die Prüfsumme nicht passt. Beides nicht zurückbauen.
+- Zeit vom Text bis „gespeichert“, am PC mit gedrosseltem Netz nachgestellt am 24.12.2026 (Median aus 2 bis 3 Läufen). Der Text selbst erscheint praktisch gleich schnell. Am Handy noch nicht gemessen:
+
+| Netz | Chrome vorher | Chrome jetzt | WebKit vorher | WebKit jetzt |
+|---|---|---|---|---|
+| 50 kbit/s | 1,23 s | 0,16 s | 1,26 s | 0,18 s |
+| 200 kbit/s | 0,68 s | 0,04 s | 0,73 s | 0,05 s |
+| 1,5 Mbit/s | 0,26 s | 0,03 s | 0,29 s | 0,03 s |
+
+- WebKit ohne festes Profil (ähnlich einem privaten Tab) teilt den Zwischenspeicher nicht mit dem Dienst und lädt die Seite ein zweites Mal: 2,3 s bei 50 kbit/s.
 - Im Blockierungsmodus des iPhones geht es gar nicht: WebKit schaltet dort Service Worker, Cache API und Sprachausgabe ab (`disableInLockdownMode` in `UnifiedWebPreferences.yaml`, gelesen am 24.12.2026). Der Satz und der Knopf „Vorlesen“ fehlen dann. Am Gerät nicht geprüft.
 - Ohne Netz richtig prüfen: GitHub Pages erlaubt 10 Minuten Zwischenspeicher. So lange öffnet Chrome die Seite auch ohne den Dienst, und ein Test besteht zu Unrecht. Also vorher `Network.clearBrowserCache` und danach `fromServiceWorker()` abfragen.
 

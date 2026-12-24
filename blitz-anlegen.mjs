@@ -26,8 +26,10 @@ export function baue() {
   const starttext = `const STARTTEXT = ${JSON.stringify(lies('blitz/starttext.txt'))};`;
   const skript = `\n'use strict';\n${[...['kapsel.js', 'basis43.js', 'link.js', 'stimme.js', 'absaetze.js'].map((n) => entkerne(lies(n))), starttext, entkerne(lies('blitz/lesen.js'))].join('\n')}\n`;
   const stil = lies('blitz/stil.css').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n');
-  if (/<\/script|<!--/i.test(skript)) throw new Error('Das Skript darf sein eigenes Ende nicht enthalten');
+  const anmelden = entkerne(lies('blitz/anmelden.js'));
+  if (/<\/script|<!--/i.test(anmelden + skript)) throw new Error('Das Skript darf sein eigenes Ende nicht enthalten');
   const seite = setze(lies('blitz/seite.html'), {
+    ANMELDESUMME: `sha256-${summe(anmelden, 'base64')}`, ANMELDEN: anmelden,
     SKRIPTSUMME: `sha256-${summe(skript, 'base64')}`, STILSUMME: `sha256-${summe(stil, 'base64')}`, STIL: stil, SKRIPT: skript,
   });
   return { 'l/index.html': seite, 'l/dienst.js': setze(lies('blitz/dienst.js'), { SEITENSUMME: summe(seite, 'hex') }) };

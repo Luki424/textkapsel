@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-89nAsy4UBsh1FbatzmmksW0SZoLXKtUjTaR5hPsnUqM='; style-src 'sha256-qAcQcdVXTboXgiAUxg4ZlKMmvBMhogKqSVZUWuLRRkw='; img-src data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AfTVgL0SoGOWsR4Glqi2H/h2XdzJ92PRHoT/HtthVmo=' 'sha256-CMk8gnufgzNSMrwkx5l3uM70l/gxGv3gazGEHQGRMu4='; style-src 'sha256-qAcQcdVXTboXgiAUxg4ZlKMmvBMhogKqSVZUWuLRRkw='; img-src data:; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<script>navigator.serviceWorker?.register('dienst.js').catch(() => {});</script>
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <title>Textkapsel</title>
@@ -458,10 +459,7 @@ pruefeStimmen();
 }
 addEventListener('hashchange', start);
 start();
-navigator.serviceWorker?.register('dienst.js')
-.then(() => navigator.serviceWorker.ready)
-.then(() => { $('ohnenetz').hidden = false; })
-.catch(() => { /* dann läuft die Seite eben nur mit Netz */ });
+navigator.serviceWorker?.ready.then(() => { $('ohnenetz').hidden = false; });
 </script>
 </body>
 </html>

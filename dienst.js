@@ -1,6 +1,6 @@
 // Hält die Seite auf dem Gerät bereit, damit sie auch ohne Netz läuft.
 // Diese Liste schreibt dienst-anlegen.mjs. Eine neue Liste ist eine neue Fassung der Seite.
-const FASSUNG = 'd4c2b928013a';
+const FASSUNG = 'f79cf74ab2a4';
 const DATEIEN = {
   '': 'e5d826af330c16a66ee3d3bf2d352db9621b0ab6803b128514a35dce72ce0465',
   'stil.css': 'ecca84bb6c7cb9d6647893e28fee7c60c0155c3878e973b6aff1bc3cb27d04f0',
@@ -36,7 +36,7 @@ const DATEIEN = {
   'kapsel.js': '878ac64a49e179dd214043825ffcfd3029eef7cf2a880538d47f37a352915a9f',
   'vorwissen.txt': '98dd877b2875ff1cdce304388dab02463611af2ae34d6266a785293c483070d0',
   'blitz/starttext.txt': 'fdc674766878e6ab1b1a26cbd36448131c4008221fe6e2123c45818724374bfa',
-  'l/': 'efaa2ecd56d61b6b8b25117bfa2433ddcde1dcc566d603cfc197a685be0d3d1a',
+  'l/': 'bdc0aff81474d1900310bb1b6f19dd15a6896b0be4ad5c2600ab3ce3720bdf37',
   'sms.js': 'a95086c4f338682385ada20b5032688782624f17e92312d75d0e4cce6dedb0de',
   'wahl.js': '785383cd89a52671c7e29353fec703afd3791f937ac383fe9001003a2ccda031',
   'vorlagen.js': '3833fd6207688030d7d54289563ec0f9bb63913d6b83a28672cacec9cfe24337',

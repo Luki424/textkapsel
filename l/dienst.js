@@ -1,14 +1,25 @@
 // Hält die Blitzseite auf dem Gerät bereit, damit sie auch ohne Netz läuft. Erzeugt von blitz-anlegen.mjs.
 // Das Fach heißt absichtlich nicht „textkapsel-…“: Solche Fächer räumt der Dienst der großen Seite weg.
 const EIGENE = 'blitzkapsel-';
-const SUMME = 'efaa2ecd56d61b6b8b25117bfa2433ddcde1dcc566d603cfc197a685be0d3d1a';
+const SUMME = 'bdc0aff81474d1900310bb1b6f19dd15a6896b0be4ad5c2600ab3ce3720bdf37';
 const FACH = EIGENE + SUMME.slice(0, 12);
 
-/** Passt die Seite nicht zur Summe, bleibt es bei der bisherigen Fassung. */
-async function richteEin() {
-  const antwort = await fetch('./', { cache: 'no-cache' });
+async function passt(antwort) {
   const summe = new Uint8Array(await crypto.subtle.digest('SHA-256', await antwort.clone().arrayBuffer()));
-  if (!antwort.ok || Array.from(summe, (b) => b.toString(16).padStart(2, '0')).join('') !== SUMME) throw new Error('Die Seite passt nicht zu diesem Dienst');
+  return antwort.ok && Array.from(summe, (b) => b.toString(16).padStart(2, '0')).join('') === SUMME;
+}
+
+/** Der Browser hat die Seite gerade erst geladen, also zuerst von dort. Das spart langsamen Netzen einen zweiten Abruf. */
+async function holeSeite() {
+  for (const cache of ['force-cache', 'no-cache']) {
+    const antwort = await fetch('./', { cache });
+    if (await passt(antwort)) return antwort;
+  }
+  throw new Error('Die Seite passt nicht zu diesem Dienst'); // dann bleibt es bei der bisherigen Fassung
+}
+
+async function richteEin() {
+  const antwort = await holeSeite();
   await (await caches.open(FACH)).put('./', antwort);
   await skipWaiting();
 }
